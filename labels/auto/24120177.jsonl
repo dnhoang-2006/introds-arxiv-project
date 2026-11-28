@@ -1957,8 +1957,7 @@
 {"arxiv_id": "2503.16416", "citation_key": "zhu2025establishing", "groundtruth_arxiv_id": "2507.02825", "labeler": "24120177", "method": "auto", "rule": "title", "score": 0.963}
 {"arxiv_id": "2503.16416", "citation_key": "zhuge2024agent", "groundtruth_arxiv_id": "2410.10934", "labeler": "24120177", "method": "auto", "rule": "arxiv_url", "score": 1.0}
 {"arxiv_id": "2503.14128", "citation_key": "Bednorz1988", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
-{"arxiv_id": "2503.14128", "citation_key": "Boothroyd2011", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
-{"arxiv_id": "2503.14128", "citation_key": "Boothroyd2011_v2", "groundtruth_arxiv_id": "1102.2205", "labeler": "24120177", "method": "auto", "rule": "title", "score": 1.0}
+{"arxiv_id": "2503.14128", "citation_key": "Boothroyd2011", "groundtruth_arxiv_id": "1102.2205", "labeler": "24120177", "method": "auto", "rule": "title", "score": 1.0}
 {"arxiv_id": "2503.14128", "citation_key": "Campi2015", "groundtruth_arxiv_id": "1509.05002", "labeler": "24120177", "method": "auto", "rule": "title", "score": 1.0}
 {"arxiv_id": "2503.14128", "citation_key": "Chen2024", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
 {"arxiv_id": "2503.14128", "citation_key": "Chen20242", "groundtruth_arxiv_id": "2401.12657", "labeler": "24120177", "method": "auto", "rule": "title", "score": 0.9495}
@@ -1973,14 +1972,14 @@
 {"arxiv_id": "2503.14128", "citation_key": "Honda1910", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
 {"arxiv_id": "2503.14128", "citation_key": "Jiang2025", "groundtruth_arxiv_id": "2409.17861", "labeler": "24120177", "method": "auto", "rule": "title", "score": 1.0}
 {"arxiv_id": "2503.14128", "citation_key": "Khasanov2", "groundtruth_arxiv_id": "2503.04400", "labeler": "24120177", "method": "auto", "rule": "arxiv_url", "score": 1.0}
-{"arxiv_id": "2503.14128", "citation_key": "Khasanov2025", "groundtruth_arxiv_id": "2402.10485", "labeler": "24120177", "method": "auto", "rule": "title", "score": 0.9669}
+{"arxiv_id": "2503.14128", "citation_key": "Khasanov2025", "groundtruth_arxiv_id": "2402.10485", "labeler": "24120177", "method": "auto", "rule": "title", "score": 0.9542}
 {"arxiv_id": "2503.14128", "citation_key": "Ko2025", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
 {"arxiv_id": "2503.14128", "citation_key": "Kokanova2021", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
 {"arxiv_id": "2503.14128", "citation_key": "Le1993", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
 {"arxiv_id": "2503.14128", "citation_key": "Li2024", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
 {"arxiv_id": "2503.14128", "citation_key": "Li20242", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
 {"arxiv_id": "2503.14128", "citation_key": "Li2025", "groundtruth_arxiv_id": "2403.05012", "labeler": "24120177", "method": "auto", "rule": "title", "score": 1.0}
-{"arxiv_id": "2503.14128", "citation_key": "Liu2022", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
+{"arxiv_id": "2503.14128", "citation_key": "Liu2022", "groundtruth_arxiv_id": "2205.00950", "labeler": "24120177", "method": "auto", "rule": "title", "score": 0.9451}
 {"arxiv_id": "2503.14128", "citation_key": "Liu2023", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
 {"arxiv_id": "2503.14128", "citation_key": "Liu2024", "groundtruth_arxiv_id": "2307.02950", "labeler": "24120177", "method": "auto", "rule": "title", "score": 0.9669}
 {"arxiv_id": "2503.14128", "citation_key": "Maeno1994", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
@@ -1990,7 +1989,7 @@
 {"arxiv_id": "2503.14128", "citation_key": "Ricci2011", "groundtruth_arxiv_id": "1107.0412", "labeler": "24120177", "method": "auto", "rule": "title", "score": 1.0}
 {"arxiv_id": "2503.14128", "citation_key": "SM", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
 {"arxiv_id": "2503.14128", "citation_key": "Sun2023", "groundtruth_arxiv_id": "2305.09586", "labeler": "24120177", "method": "auto", "rule": "title", "score": 1.0}
-{"arxiv_id": "2503.14128", "citation_key": "Suter2012", "groundtruth_arxiv_id": "1111.1569", "labeler": "24120177", "method": "auto", "rule": "title", "score": 1.0}
+{"arxiv_id": "2503.14128", "citation_key": "Suter2012", "groundtruth_arxiv_id": "1111.1569", "labeler": "24120177", "method": "auto", "rule": "title", "score": 0.9706}
 {"arxiv_id": "2503.14128", "citation_key": "Tranquada1994", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
 {"arxiv_id": "2503.14128", "citation_key": "Wang2015", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
 {"arxiv_id": "2503.14128", "citation_key": "Wang2024", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
@@ -1999,7 +1998,7 @@
 {"arxiv_id": "2503.14128", "citation_key": "Zhang2020", "groundtruth_arxiv_id": "2004.07897", "labeler": "24120177", "method": "auto", "rule": "title", "score": 1.0}
 {"arxiv_id": "2503.14128", "citation_key": "Zhang2024", "groundtruth_arxiv_id": "2307.14819", "labeler": "24120177", "method": "auto", "rule": "title", "score": 0.9758}
 {"arxiv_id": "2503.14128", "citation_key": "Zhang20243", "groundtruth_arxiv_id": "2309.05726", "labeler": "24120177", "method": "auto", "rule": "title", "score": 0.9861}
-{"arxiv_id": "2503.14128", "citation_key": "Zhang20244", "groundtruth_arxiv_id": "2307.15276", "labeler": "24120177", "method": "auto", "rule": "title", "score": 0.9796}
+{"arxiv_id": "2503.14128", "citation_key": "Zhang20244", "groundtruth_arxiv_id": "2307.15276", "labeler": "24120177", "method": "auto", "rule": "title", "score": 0.9717}
 {"arxiv_id": "2503.14128", "citation_key": "Zhang20245", "groundtruth_arxiv_id": "2309.01651", "labeler": "24120177", "method": "auto", "rule": "title", "score": 0.9524}
 {"arxiv_id": "2503.14128", "citation_key": "Zhou2025", "groundtruth_arxiv_id": "2412.16622", "labeler": "24120177", "method": "auto", "rule": "title", "score": 0.9733}
 {"arxiv_id": "2503.14128", "citation_key": "Zhu2024", "groundtruth_arxiv_id": "2311.07353", "labeler": "24120177", "method": "auto", "rule": "title", "score": 0.9669}
@@ -12645,7 +12644,7 @@
 {"arxiv_id": "2503.15360", "citation_key": "Muthusamy.Owerko.ea2024", "groundtruth_arxiv_id": "2409.19829", "labeler": "24120177", "method": "auto", "rule": "arxiv_url", "score": 1.0}
 {"arxiv_id": "2503.15360", "citation_key": "Nakatsukasa2017", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
 {"arxiv_id": "2503.15360", "citation_key": "Nino.Patil.ea2024", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
-{"arxiv_id": "2503.15360", "citation_key": "Patil.Griffis.ea2023", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
+{"arxiv_id": "2503.15360", "citation_key": "Patil.Griffis.ea2023", "groundtruth_arxiv_id": "2311.13056", "labeler": "24120177", "method": "auto", "rule": "doi", "score": 1.0}
 {"arxiv_id": "2503.15360", "citation_key": "Patil.Le.ea.2022", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
 {"arxiv_id": "2503.15360", "citation_key": "Patil.Le.ea2022", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
 {"arxiv_id": "2503.15360", "citation_key": "Peng.Wang.ea2013", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
@@ -16591,9 +16590,9 @@
 {"arxiv_id": "2503.12456", "citation_key": "Williams2000UsingTN", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
 {"arxiv_id": "2503.12456", "citation_key": "YAO201556", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
 {"arxiv_id": "2503.12456", "citation_key": "ZHANG2020107738", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
-{"arxiv_id": "2503.12456", "citation_key": "pmlr-v22-kar12", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
-{"arxiv_id": "2503.12456", "citation_key": "pmlr-v32-hamid14", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
-{"arxiv_id": "2503.12456", "citation_key": "pmlr-v38-li15c", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
+{"arxiv_id": "2503.12456", "citation_key": "pmlr-v22-kar12", "groundtruth_arxiv_id": "1201.6530", "labeler": "24120177", "method": "auto", "rule": "title", "score": 1.0}
+{"arxiv_id": "2503.12456", "citation_key": "pmlr-v32-hamid14", "groundtruth_arxiv_id": "1312.4626", "labeler": "24120177", "method": "auto", "rule": "title", "score": 1.0}
+{"arxiv_id": "2503.12456", "citation_key": "pmlr-v38-li15c", "groundtruth_arxiv_id": "1408.2504", "labeler": "24120177", "method": "auto", "rule": "title", "score": 1.0}
 {"arxiv_id": "2503.12456", "citation_key": "pr8010024", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
 {"arxiv_id": "2503.16601", "citation_key": "10.1143/PTP.22.128", "groundtruth_arxiv_id": null, "labeler": "24120177", "method": "auto", "rule": null, "score": null}
 {"arxiv_id": "2503.16601", "citation_key": "Abreu:2020jxa", "groundtruth_arxiv_id": "2005.04195", "labeler": "24120177", "method": "auto", "rule": "title", "score": 1.0}
