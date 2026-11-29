@@ -192,6 +192,114 @@ trong `url`/`journal`, rồi `doi`, rồi độ giống tiêu đề (họ tác g
 `arxiv_url`/`doi`, độ giống tiêu đề với `title`, `null` khi không khớp). Thêm `--dry-run`
 để xem thống kê mà không ghi file.
 
+### Bước 7c — Đặc trưng và model (Milestone 3)
+
+```bash
+# 1. Số liệu biện minh từng đặc trưng, in ra bảng Markdown
+python scripts/feature_report.py
+
+# 2. Baseline bắt buộc có, để biết model có học được gì thật không
+python src/match_main.py --model baseline --n-test 1 --n-valid 1
+
+# 3. Model
+python src/match_main.py --model logreg --n-test 1 --n-valid 1
+
+# 4. Kết quả phụ: che định danh (thầy duyệt ở Q&A M3 câu 7)
+python src/match_main.py --model logreg --n-test 1 --n-valid 1 --mask-ids
+```
+
+`--n-test 1 --n-valid 1` là **con số đề quy định cho một thành viên**: đề mục Data
+Modeling ghi Test và Validation mỗi tập gồm 1 publication gán tay + 1 publication gán
+tự động, và *"the one-publication counts ... are per-member quantities"*. Nhóm 5 người
+gộp lại thành 5 + 5 mỗi tập. Bỏ hai cờ này khi chạy trên nhãn gộp của cả nhóm.
+
+#### Bài toán được phát biểu thành dạng gì
+
+Đề yêu cầu chọn một dạng học có giám sát cụ thể. Nhóm chọn **phân loại nhị phân trên
+từng cặp (entry, reference), rồi dùng xác suất dự đoán để xếp hạng**.
+
+Một publication có `m` entry BibTeX và `n` reference có arXiv ID sinh ma trận `m × n`.
+Mỗi entry đã gán nhãn cho **một hàng** gồm `n` cặp, trong đó nhiều nhất một cặp mang
+nhãn 1. Entry không khớp reference nào cho hàng toàn 0 — vẫn là dữ liệu huấn luyện hợp
+lệ. Entry chưa gán nhãn không sinh hàng nào.
+
+Khi đánh giá, `n` cặp của một entry được chấm điểm rồi sắp giảm dần, lấy 5 cái đầu làm
+`cand_1`…`cand_5`. Chọn phân loại thay vì học xếp hạng trực tiếp vì số ứng viên mỗi
+entry rất lệch nhau — trung vị 13, trung bình 20, cao nhất 177 — nên một mô hình chấm
+điểm từng cặp độc lập xử lý gọn hơn.
+
+`class_weight="balanced"` là **bắt buộc**: tỉ lệ cặp dương chỉ vài phần trăm, nên đoán
+"không khớp" cho mọi hàng đã đạt hơn 93% accuracy mà MRR bằng 0.
+
+#### 12 đặc trưng và lý do có mặt
+
+Thứ tự trong `FEATURE_NAMES` (`src/matching/features.py`) là **cố định** — đổi thứ tự
+thì model đã lưu đọc sai đặc trưng.
+
+| Đặc trưng | Ý tưởng | Vì sao cần |
+|---|---|---|
+| `title_sim` | `SequenceMatcher` trên tiêu đề đã chuẩn hoá | Tín hiệu mạnh nhất. Chịu được sai khác nhỏ về dấu và viết hoa. |
+| `title_jaccard` | giao / hợp tập từ | Bỏ qua thứ tự từ, nên không bị phạt khi `.bbl` đảo cụm từ |
+| `title_containment` | giao / tập nhỏ hơn | Entry bóc từ `.bbl` **hay bị cắt cụt tiêu đề**; tiêu đề ngắn nằm trọn trong tiêu đề dài vẫn là dấu hiệu khớp mạnh, mà Jaccard lại phạt nặng ca này |
+| `title_missing` | cờ thiếu tiêu đề | Ba đặc trưng trên bằng 0 vì "không giống" khác hẳn vì "không có dữ liệu". Không tách ra thì model học nhầm. |
+| `first_author_match` | `clean.first_author_matches()` | Phân biệt các bài cùng chủ đề, cùng hội nghị, tiêu đề na ná |
+| `author_overlap` | giao / tập nhỏ hơn, trên khoá tác giả | Danh sách tác giả hay bị cắt bằng `et al.`, nên chia cho bên nhỏ hơn |
+| `author_missing` | cờ thiếu tác giả | như `title_missing` |
+| `year_match` | năm trùng khít | Rẻ, và loại nhanh các bản in lại |
+| `year_diff` | `min(\|Δ\|, 5) / 5` | Preprint và bản tạp chí thường lệch 1 năm; chặn ở 5 vì lệch hơn thế thì mức độ không còn ý nghĩa |
+| `year_missing` | cờ thiếu năm | như trên |
+| `arxiv_in_url` | arXiv ID của ứng viên nằm trong `url` của entry | Gần như chắc chắn khi có. Bị che khi `--mask-ids`. |
+| `arxiv_in_doi` | tương tự với `doi` | Bị che khi `--mask-ids`. **Xem ghi chú bên dưới — đặc trưng này gần như luôn bằng 0.** |
+
+Ba cờ `*_missing` tồn tại vì một lý do chung: nếu không có chúng, "hai tiêu đề không
+giống nhau" và "entry không có tiêu đề" cùng cho `title_sim = 0`, và model không phân
+biệt được hai tình huống rất khác nhau đó.
+
+Đề cho phép dựng đặc trưng từ hệ thống phân cấp của Milestone 2; nhóm **chưa dùng**,
+ghi lại ở đây để không ai tưởng là bỏ sót.
+
+#### Số liệu biện minh
+
+`scripts/feature_report.py` đo trên chính nhãn của nhóm và in bảng dán thẳng vào đây:
+
+- `TB(+)` / `TB(−)` — giá trị trung bình trên cặp đúng và cặp sai
+- `AUC` — xác suất một cặp đúng ngẫu nhiên có giá trị cao hơn một cặp sai ngẫu nhiên.
+  0,5 là vô dụng, 1,0 là tách hoàn toàn. Tính bằng thống kê hạng Mann–Whitney.
+- `phủ` — tỉ lệ cặp có giá trị khác 0. Phủ 0% nghĩa là đặc trưng chết trên dữ liệu này.
+
+`AUC < 0,5` **không phải lỗi**: `year_diff` đo khoảng cách nên giá trị **nhỏ** mới là
+khớp. Sức phân biệt là `|AUC − 0,5|`, và model tự học hệ số âm cho nó.
+
+> Chạy lại script và dán bảng vào đây sau khi cả nhóm gán xong nhãn.
+
+#### Hai điều đã biết về dữ liệu, phải đọc kèm bảng trên
+
+**`arxiv_in_doi` là đặc trưng chết.** `bib.py::_find_arxiv()` bóc được arXiv ID của bài
+*được trích* từ trường `eprint`, nhưng bảng `bibtex` của Milestone 2 chỉ có 9 cột và cột
+`arxiv_id` ở đó là bài *đang parse*, nên `parse_main.py::_bibtex_row()` ghi đè mất. ID
+chỉ còn đọc được khi nó tình cờ nằm trong `url` hoặc `doi`. Đo trên 506 publication đủ
+điều kiện của dải 24120053: **3.634 / 22.722 entry (16,0%)** còn arXiv ID đọc được, và
+đây là cận dưới. Hệ số `arxiv_in_doi = 0,000` trong mọi lần chạy khớp với điều này.
+
+**Tỉ lệ có arXiv ID phụ thuộc mạnh vào ngành.** Đo bằng `scripts/pick_pubs.py rank`:
+
+```
+2507.11538  22/30 entry (73%)  How Many Instructions Can LLMs Follow at Once?   cs.CL
+2507.07199   0/32 entry ( 0%)  Correlators from Amplitubes                      hep-th
+```
+
+Dân LLM trích `arXiv:2301.xxxxx` gần như mọi mục; dân vật lý lý thuyết trích theo kiểu
+tạp chí truyền thống. Đây là lý do `scripts/pick_pubs.py check` kiểm độ chồng lấn
+reference giữa 5 bài gán tay: chọn toàn bài cùng ngành thì đặc trưng định danh trông
+như vàng hoặc như vô dụng, tuỳ ngành nào.
+
+#### Vì sao luôn chạy baseline
+
+`TitleBaseline` trong `src/matching/model.py` xếp hạng bằng đúng `title_sim`, và `fit()`
+**cố ý không làm gì** — baseline phải độc lập với dữ liệu huấn luyện, nếu không nó
+không còn là mốc so sánh trung thực. Không có baseline thì con số MRR của model không
+chứng minh được điều gì.
+
 ### Bước 8 — Xuất và đẩy dataset lên Hugging Face (Milestone 3)
 
 ```bash
