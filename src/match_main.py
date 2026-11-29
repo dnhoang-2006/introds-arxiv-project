@@ -251,6 +251,7 @@ def run(
         }
     if isinstance(ranker, LogisticRanker) and ranker.coefficients:
         metrics["coefficients"] = {k: round(v, 3) for k, v in ranker.coefficients.items()}
+    metrics["split_warnings"] = _split_warnings(metrics, trained=bool(train_pairs))
 
     written = {}
     if write:
@@ -308,6 +309,52 @@ def write_predictions(
 #  CLI
 # --------------------------------------------------------------------------- #
 
+#: Dưới ngưỡng này thì MRR dao động quá mạnh để kết luận được gì.
+MIN_TEST_QUERIES = 30
+
+
+def _split_warnings(m: dict[str, Any], *, trained: bool) -> list[str]:
+    """Những điều PHẢI nói khi tập chia ra không dùng được.
+
+    Lý do tồn tại: với 5 publication và mặc định n_test=5, cả 5 bài rơi vào
+    test, train rỗng — nhưng bảng kết quả vẫn in ra `test MRR@5 = 1.0000` trông
+    như một thành công. Con số đó rất dễ bị dán thẳng vào poster. Hàm này bắt
+    buộc dòng cảnh báo xuất hiện ngay dưới bảng.
+    """
+    out: list[str] = []
+    n_train, n_valid = m["train"]["n_publications"], m["valid"]["n_publications"]
+    n_test, n_test_q = m["test"]["n_publications"], m["test"]["n_scorable"]
+
+    if n_train == 0:
+        out.append(
+            f"TRAIN RỖNG — cả {m['n_publications']} publication rơi vào test/valid. "
+            f"Nguyên nhân: --n-test cộng --n-valid lớn hơn số bài đang có. "
+            f"schema_m3 mục 6 chia 5 test / 5 valid trên 25 bài của CẢ NHÓM, "
+            f"không phải trên 5 bài của một người."
+        )
+        if trained:
+            out.append("Model vẫn được huấn luyện trên tập rỗng — không thể xảy ra, báo lỗi.")
+        elif m["model"] == "baseline-title":
+            out.append(
+                "Baseline không cần huấn luyện nên con số vẫn tính đúng, NHƯNG test = "
+                "toàn bộ dữ liệu. Nó mô tả tập nhãn hiện có, KHÔNG đo khả năng tổng "
+                "quát hoá. Không đưa con số này vào báo cáo như MRR của model."
+            )
+        else:
+            out.append(
+                "Model KHÔNG được huấn luyện: không có cả hai lớp nên nó trả điểm hằng "
+                "số, thứ hạng chỉ là thứ tự reference gốc. Con số dưới đây vô nghĩa."
+            )
+    elif n_valid == 0 or n_test == 0:
+        out.append(f"Thiếu tập: train={n_train}, valid={n_valid}, test={n_test} publication. "
+                   f"Giảm --n-test / --n-valid, hoặc chờ đủ nhãn của cả nhóm.")
+
+    if n_train and 0 < n_test_q < MIN_TEST_QUERIES:
+        out.append(f"Test chỉ có {n_test_q} entry tính điểm (dưới {MIN_TEST_QUERIES}). "
+                   f"MRR sẽ dao động mạnh theo seed — chạy thử thì được, báo cáo thì chưa.")
+    return out
+
+
 def _print(res: dict[str, Any]) -> None:
     m = res["metrics"]
     masked = " (đã che url/doi/arXiv ID)" if m["mask_ids"] else ""
@@ -320,6 +367,11 @@ def _print(res: dict[str, Any]) -> None:
               f"{s['n_scorable']:>11}{s['mrr@5']:>9.4f}{s['recall@5']:>10.4f}")
     print("\nMRR chỉ tính trên entry có nhãn khác null (M3 câu 4 ý 2); "
           "cột 'entry' trừ cột 'tính điểm' là số entry không khớp reference nào.")
+
+    # Ngay dưới bảng, trước mọi thứ khác: người đọc copy con số ở bảng trên ra
+    # poster thì phải thấy dòng này trước.
+    for w in m.get("split_warnings", []):
+        print(f"\n!! {w}")
 
     if m.get("coefficients"):
         print("\nHệ số (dấu + nghĩa là đặc trưng đẩy ứng viên lên hạng cao):")
