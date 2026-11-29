@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 # Milestone 1 — Data Crawling
 # Python >= 3.10 (arxiv 4.x yêu cầu)
 
