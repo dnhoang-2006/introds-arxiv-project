@@ -269,8 +269,9 @@ def prediction_rows(
 ) -> dict[str, list[dict[str, Any]]]:
     """Hàng `predictions` gom theo MSSV người gán nhãn.
 
-    Đúng 8 cột. Entry `groundtruth_arxiv_id = null` **vẫn có hàng** — đó là dữ
-    liệu âm hợp lệ, chỉ không vào mẫu số MRR.
+    Đúng 9 cột theo bảng trong đề: arxiv_id, partition, citation_key,
+    groundtruth_arxiv_id, cand_1..cand_5. Entry `groundtruth_arxiv_id = null`
+    **vẫn có hàng** — đó là dữ liệu âm hợp lệ, chỉ không vào mẫu số MRR.
     """
     out: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for name in PARTITIONS:
