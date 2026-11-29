@@ -177,6 +177,33 @@ def recall_at_k(results: list[tuple[Query, list[str]]]) -> float:
     return sum(hits) / len(hits) if hits else 0.0
 
 
+def _split_by_method(
+    results: list[tuple[Query, list[str]]],
+) -> dict[str, list[tuple[Query, list[str]]]]:
+    """Tách kết quả theo nguồn nhãn: `manual` và `auto`.
+
+    Vì sao cần tách
+    ---------------
+    Một nhóm đã hỏi thầy (FAQ M3 câu 4, ý hỏi thứ 4): nếu tập Test chứa paper gán
+    nhãn tự động bằng chính thuật toán của nhóm thì đánh giá MRR trên paper đó có
+    phải circular evaluation không. Thầy trả lời về phía HUẤN LUYỆN — matcher phải
+    là luật định trước, không phải model đã huấn luyện (M3 câu 4 ý 4).
+
+    Phía ĐÁNH GIÁ thì vòng lặp vẫn còn, ở mức nhẹ hơn: luật của matcher
+    (arXiv ID trong url, độ giống tiêu đề) là tập con đặc trưng của model, nên
+    model tái tạo lại quyết định của luật gần như y hệt. MRR trên publication gán
+    tự động vì thế cao hơn thực chất.
+
+    Đây không phải thực nghiệm mới — vẫn đúng chỉ số MRR@5 trên tập Test mà đề yêu
+    cầu, chỉ tách ra để nhìn. Chênh lệch giữa hai dòng `manual` và `auto` đo được
+    mức độ vòng lặp đó bằng số, thay vì phán đoán.
+    """
+    out: dict[str, list[tuple[Query, list[str]]]] = defaultdict(list)
+    for q, top in results:
+        out[q.method or "unknown"].append((q, top))
+    return dict(out)
+
+
 # --------------------------------------------------------------------------- #
 #  Chạy
 # --------------------------------------------------------------------------- #
@@ -248,6 +275,17 @@ def run(
             "n_scorable": n_q,
             "mrr@5": round(mrr, 4),
             "recall@5": round(recall_at_k(results[name]), 4),
+            # Tách theo nguồn nhãn. Xem _split_by_method để biết vì sao.
+            "by_method": {
+                m: {
+                    "n_publications": len({q.arxiv_id for q, _ in sub}),
+                    "n_queries": len(sub),
+                    "n_scorable": mrr_at_k(sub)[1],
+                    "mrr@5": round(mrr_at_k(sub)[0], 4),
+                    "recall@5": round(recall_at_k(sub), 4),
+                }
+                for m, sub in _split_by_method(results[name]).items()
+            },
         }
     if isinstance(ranker, LogisticRanker) and ranker.coefficients:
         metrics["coefficients"] = {k: round(v, 3) for k, v in ranker.coefficients.items()}
@@ -366,8 +404,20 @@ def _print(res: dict[str, Any]) -> None:
         s = m[name]
         print(f"{name:<8}{s['n_publications']:>6}{s['n_queries']:>9}"
               f"{s['n_scorable']:>11}{s['mrr@5']:>9.4f}{s['recall@5']:>10.4f}")
+        # Thụt vào, chỉ in khi tập đó thật sự trộn cả hai nguồn nhãn.
+        bm = s.get("by_method", {})
+        if len(bm) > 1:
+            for meth in sorted(bm):
+                b = bm[meth]
+                print(f"  └ {meth:<6}{b['n_publications']:>4}{b['n_queries']:>9}"
+                      f"{b['n_scorable']:>11}{b['mrr@5']:>9.4f}{b['recall@5']:>10.4f}")
     print("\nMRR chỉ tính trên entry có nhãn khác null (M3 câu 4 ý 2); "
           "cột 'entry' trừ cột 'tính điểm' là số entry không khớp reference nào.")
+    if any(len(m[n].get("by_method", {})) > 1 for n in PARTITIONS):
+        print("Dòng `manual` / `auto` tách theo nguồn nhãn. Luật của matcher tự động "
+              "là tập con đặc trưng của model, nên dòng `auto` cao hơn dòng `manual` "
+              "là dấu hiệu đánh giá bị vòng lặp một phần — chênh lệch đó chính là "
+              "mức độ, và nên báo cáo thay vì chỉ nêu con số gộp.")
 
     # Ngay dưới bảng, trước mọi thứ khác: người đọc copy con số ở bảng trên ra
     # poster thì phải thấy dòng này trước.

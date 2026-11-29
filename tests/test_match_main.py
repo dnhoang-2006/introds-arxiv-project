@@ -16,8 +16,9 @@ from pathlib import Path
 import pytest
 
 from src.match_main import (
-    DEFAULT_N_TEST, K, Query, _print, _split_warnings, collect_queries, mrr_at_k,
-    prediction_rows, rank_query, reciprocal_rank, run, split_publications,
+    DEFAULT_N_TEST, K, PARTITIONS, Query, _print, _split_by_method,
+    _split_warnings, collect_queries, mrr_at_k, prediction_rows, rank_query,
+    reciprocal_rank, run, split_publications,
 )
 from src.matching.features import FEATURE_NAMES, ID_FEATURES, pair_features
 from src.matching.label_io import Label, Pair, load_labels
@@ -270,6 +271,70 @@ def test_labels_without_parsed_data_is_a_clear_error(tmp_path, tree):
 
 def test_default_split_sizes_match_the_group_decision():
     assert DEFAULT_N_TEST == 5, "schema_m3: Test = 5 pub tay + 5 pub tự động"
+
+
+# ---------------------------------------------------------------------------
+#  Tách MRR theo nguồn nhãn (manual / auto)
+# ---------------------------------------------------------------------------
+
+def _res(method: str, n: int, hit_rank: int | None):
+    """n query cùng nguồn nhãn, đáp án đúng nằm ở hạng `hit_rank` (None = trượt)."""
+    out = []
+    for i in range(n):
+        q = Query(arxiv_id=f"2507.{i:05d}", citation_key=f"k{i}", labeler="24120053",
+                  method=method, groundtruth="2301.00001", pairs=[])
+        top = [f"2399.{j:05d}" for j in range(5)]
+        if hit_rank is not None:
+            top[hit_rank - 1] = "2301.00001"
+        out.append((q, top))
+    return out
+
+
+def test_split_by_method_gom_dung_hai_nhom():
+    got = _split_by_method(_res("manual", 3, 1) + _res("auto", 2, 1))
+    assert sorted(got) == ["auto", "manual"]
+    assert len(got["manual"]) == 3 and len(got["auto"]) == 2
+
+
+def test_split_by_method_nhan_thieu_method_vao_unknown():
+    q = Query(arxiv_id="2507.1", citation_key="k", labeler="x", method="",
+              groundtruth="2301.1", pairs=[])
+    assert list(_split_by_method([(q, [])])) == ["unknown"]
+
+
+def test_run_gan_by_method_vao_moi_tap_va_cong_lai_dung(tree):
+    root = tree(n_pub=6, method="manual")
+    res = _run(root, model_name="baseline")
+    for part in PARTITIONS:
+        s = res["metrics"][part]
+        bm = s["by_method"]
+        assert set(bm) <= {"manual", "auto"}
+        assert sum(b["n_queries"] for b in bm.values()) == s["n_queries"]
+        assert sum(b["n_scorable"] for b in bm.values()) == s["n_scorable"]
+
+
+def test_by_method_tong_so_query_bang_tong_cua_tap():
+    results = _res("manual", 4, 1) + _res("auto", 6, 2)
+    sub = _split_by_method(results)
+    assert sum(len(v) for v in sub.values()) == len(results)
+
+
+def test_by_method_mrr_tach_rieng_khac_mrr_gop():
+    manual = _res("manual", 4, 2)      # RR = 0.5
+    auto = _res("auto", 4, 1)          # RR = 1.0
+    sub = _split_by_method(manual + auto)
+    assert mrr_at_k(sub["manual"])[0] == pytest.approx(0.5)
+    assert mrr_at_k(sub["auto"])[0] == pytest.approx(1.0)
+    assert mrr_at_k(manual + auto)[0] == pytest.approx(0.75)
+
+
+def test_print_khong_in_dong_tach_khi_chi_co_mot_nguon(tree, capsys):
+    """5 bài toàn nhãn tay -> không có gì để so, đừng làm rối bảng."""
+    root = tree(n_pub=6, method="manual")
+    _print(_run(root, model_name="baseline"))
+    out = capsys.readouterr().out
+    assert "└" not in out
+    assert "vòng lặp" not in out
 
 
 # ---------------------------------------------------------------------------
