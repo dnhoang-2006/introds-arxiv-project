@@ -589,6 +589,16 @@ def test_collect_bib_bib_entry_keeps_fields_from_bbl(tmp_path: Path):
     assert e["entry_type"] == "misc"                # trường .bib có giá trị vẫn thắng
 
 
+def test_read_bib_file_non_utf8(tmp_path: Path):
+    """File .bib Latin-1 hoặc UTF-8 lẫn byte hỏng vẫn đọc được, không bỏ cả file."""
+    latin = tmp_path / "latin.bib"
+    latin.write_bytes("@article{a, title={T}, author={Gouaisbaut, Frédéric}}\n".encode("cp1252"))
+    broken = tmp_path / "broken.bib"
+    broken.write_bytes("@article{b, title={Hochschulbücher}}\n".encode("utf-8") + b"@misc{c, note={\x81}}\n")
+    assert read_bib_file(latin)[0]["authors"] == ["Gouaisbaut, Frédéric"]
+    assert [e["title"] for e in read_bib_file(broken, lenient=True)][0] == "Hochschulbücher"
+
+
 def test_read_bib_file_normalizes_doi_url_and_year(tmp_path: Path):
     """doi bỏ tiền tố URL, url bỏ chữ thừa phía trước, year không nhận số > MAX_YEAR (đo 27/11)."""
     bib = tmp_path / "refs.bib"

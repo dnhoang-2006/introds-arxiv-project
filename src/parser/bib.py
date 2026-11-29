@@ -215,6 +215,17 @@ def _find_arxiv(fields: dict[str, Any]) -> str | None:
     return None
 
 
+def _read_bib_text(path: Path) -> str:
+    """Đọc .bib: UTF-8 -> cp1252 (file Latin-1 cũ) -> UTF-8 thay byte lỗi (UTF-8 lẫn vài byte hỏng)."""
+    data = path.read_bytes()
+    for enc in ("utf-8-sig", "cp1252"):
+        try:
+            return data.decode(enc)
+        except UnicodeDecodeError:
+            pass
+    return data.decode("utf-8", errors="replace")
+
+
 def read_bib_file(
     path: Path | str,
     lenient: bool = False,
@@ -232,7 +243,7 @@ def read_bib_file(
     if not path.is_file():
         return []
 
-    lib = bibtexparser.parse_file(str(path))
+    lib = bibtexparser.parse_string(_read_bib_text(path))
     if lib.failed_blocks:
         if failed_blocks_out is not None:
             failed_blocks_out.extend(lib.failed_blocks)
