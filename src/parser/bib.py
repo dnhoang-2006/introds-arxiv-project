@@ -547,17 +547,70 @@ _CITE_PAT = re.compile(
     r"\\[a-zA-Z]*[Cc]ite[a-zA-Z]*\s*(?:\[[^\]]*\]\s*)*\{([^{}]*)\}"
 )
 _NOCITE_ALL = re.compile(r"\\nocite\s*\{\s*\*\s*\}")
+_BIB_RESOURCE_PAT = re.compile(
+    r"\\(?:bibliography|addbibresource)\s*(?:\[[^\]]*\]\s*)?\{([^{}]+)\}"
+)
 
 
-def _collect_cited_keys(vdir: Path) -> set[str] | None:
-    """Khoá xuất hiện trong lệnh trích dẫn của các file .tex trong version.
+def _referenced_bib_files(vdir: Path, tex_files: list[Path]) -> list[Path]:
+    """Tìm các file .bib được tham chiếu bởi \\bibliography / \\addbibresource
+    trong các file .tex trên đường biên dịch. Trả về [] nếu không xác định được."""
+    names: list[str] = []
+    for p in tex_files:
+        try:
+            tex = p.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        tex = COMMENT_PAT.sub("", tex)
+        for group in _BIB_RESOURCE_PAT.findall(tex):
+            for raw_name in group.split(","):
+                name = raw_name.strip().strip('"').strip("'")
+                if name:
+                    names.append(name)
+    if not names:
+        return []
+
+    found: list[Path] = []
+    seen: set[Path] = set()
+    vdir_resolved = vdir.resolve()
+    all_bibs = [
+        b.resolve() for b in vdir.rglob("*.bib")
+        if b.is_file() and not b.name.startswith(".")
+    ]
+    by_rel = {b.relative_to(vdir_resolved).as_posix().lower(): b for b in all_bibs}
+    by_name: dict[str, list[Path]] = {}
+    for b in all_bibs:
+        by_name.setdefault(b.name.lower(), []).append(b)
+
+    for name in names:
+        norm = name.replace("\\", "/").lstrip("./")
+        if not norm.lower().endswith(".bib"):
+            norm += ".bib"
+        key = norm.lower()
+        matches: list[Path] = []
+        if key in by_rel:
+            matches.append(by_rel[key])
+        else:
+            base = Path(key).name
+            if base in by_name:
+                matches.extend(sorted(by_name[base]))
+        for m in matches:
+            if m not in seen:
+                seen.add(m)
+                found.append(m)
+    return found
+
+
+def _collect_cited_keys(vdir: Path, tex_files: list[Path] | None = None) -> set[str] | None:
+    """Khoá xuất hiện trong lệnh trích dẫn của các file .tex được xét.
 
     Trả về None khi KHÔNG được lọc:
       - gặp \\nocite{*}: bài cố ý in toàn bộ thư mục
       - không tìm thấy lệnh trích dẫn nào: có thể do định dạng lạ, lọc sẽ xoá nhầm
     """
     keys: set[str] = set()
-    for p in sorted(vdir.rglob("*.tex")):
+    candidates = tex_files if tex_files is not None else list(vdir.rglob("*.tex"))
+    for p in sorted(Path(p) for p in candidates):
         if not p.is_file() or p.name.startswith("."):
             continue
         try:
@@ -579,6 +632,7 @@ def collect_bib(
     vdir: Path | str,
     failed_blocks_out: list[Any] | None = None,
     errors_out: list[str] | None = None,
+    compile_tex_files: list[Path] | None = None,
 ) -> list[dict[str, Any]]:
     """Gom toàn bộ reference của MỘT version từ cả hai nguồn (.bib và \\bibitem).
 
@@ -589,6 +643,10 @@ def collect_bib(
         vdir: Thư mục version (ví dụ corpus/2503-12000/v1)
         failed_blocks_out: Nếu truyền list, các block lỗi cú pháp .bib sẽ được thêm vào đây.
         errors_out: Nếu truyền list, thông báo ngoại lệ khi đọc file .bib sẽ được thêm vào đây.
+        compile_tex_files: Danh sách .tex nằm trên đường biên dịch chính (từ gather).
+                           Khi được truyền vào, bỏ qua các file .tex thừa trong thư mục,
+                           ưu tiên file .bib/.bbl gắn với đường biên dịch và chỉ lấy
+                           citation từ các file này.
     """
     vdir = Path(vdir)
     if not vdir.is_dir():
@@ -598,10 +656,19 @@ def collect_bib(
     logger = logging.getLogger("parser.bib")
 
     # 1. Bóc từ \bibitem trong các file .tex (đưa vào trước)
-    tex_files = sorted(
-        p for p in vdir.rglob("*.tex")
-        if p.is_file() and not p.name.startswith(".")
-    )
+    if compile_tex_files is None:
+        tex_files = sorted(
+            p for p in vdir.rglob("*.tex")
+            if p.is_file() and not p.name.startswith(".")
+        )
+    else:
+        seen_tex: set[Path] = set()
+        tex_files = []
+        for raw_p in compile_tex_files:
+            p = Path(raw_p).resolve()
+            if p not in seen_tex and p.is_file() and p.suffix.lower() == ".tex" and not p.name.startswith("."):
+                seen_tex.add(p)
+                tex_files.append(p)
     for p in tex_files:
         try:
             tex = p.read_text(encoding="utf-8", errors="ignore")
@@ -616,10 +683,15 @@ def collect_bib(
     # 1b. Bóc \bibitem trong các file .bbl — bản đã dàn trang, sinh khi compile
     # từ .bib. Đặt SAU .tex và TRƯỚC .bib để hai nguồn chuẩn hơn vẫn ghi đè được.
     # Trường bóc ra kém chính xác hơn .bib vì .bbl không còn cấu trúc trường.
-    bbl_files = sorted(
+    all_bbls = sorted(
         p for p in vdir.rglob("*.bbl")
         if p.is_file() and not p.name.startswith(".")
     )
+    if compile_tex_files is not None and tex_files:
+        root_bbl = tex_files[0].with_suffix(".bbl")
+        bbl_files = [root_bbl] if root_bbl.is_file() else all_bbls
+    else:
+        bbl_files = all_bbls
     for p in bbl_files:
         try:
             bbl = p.read_text(encoding="utf-8", errors="ignore")
@@ -630,10 +702,18 @@ def collect_bib(
                 collected[key] = parse_bibitem(key, raw)
 
     # 2. Đọc từ các file .bib (đưa vào sau để ghi đè khi trùng key)
-    bib_files = sorted(
-        p for p in vdir.rglob("*.bib")
-        if p.is_file() and not p.name.startswith(".")
-    )
+    if compile_tex_files is not None:
+        bib_files = _referenced_bib_files(vdir, tex_files)
+        if not bib_files:
+            bib_files = sorted(
+                p for p in vdir.rglob("*.bib")
+                if p.is_file() and not p.name.startswith(".")
+            )
+    else:
+        bib_files = sorted(
+            p for p in vdir.rglob("*.bib")
+            if p.is_file() and not p.name.startswith(".")
+        )
     for p in bib_files:
         cur_failed: list[tuple[str, str]] = []
         try:
@@ -672,7 +752,7 @@ def collect_bib(
     # Đo 26/11 trên dải 2507: 20 bài kiểu này chiếm 74,1% toàn bảng bibtex.
     # Entry không được trích dẫn không phải tham khảo của bài, và ở M3 không
     # bao giờ khớp được với reference nào.
-    cited = _collect_cited_keys(vdir)
+    cited = _collect_cited_keys(vdir, tex_files=tex_files)
     if cited is not None:
         kept = {k: v for k, v in collected.items() if k in cited}
         if kept:                            # chốt chặn: không bao giờ trả về rỗng

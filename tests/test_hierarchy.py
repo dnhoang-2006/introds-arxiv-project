@@ -466,3 +466,16 @@ def test_tree_only_valid_kinds():
 def test_tree_child_file_without_document_env():
     root = build_tree(r"\section{Only} Child file text.")
     assert root.children[0].children[0].content == "Child file text."
+
+
+def test_strip_references_subsection_keeps_following_subsection_acknowledgements():
+    tex = _doc(
+        r"\section{Body} Intro."
+        r"\subsection*{References} \begin{thebibliography}{1}\bibitem{a} Ref.\end{thebibliography}"
+        r"\subsection*{Acknowledgements} Thank you."
+    )
+    cleaned = strip_references(tex)
+    assert "bibitem" not in cleaned
+    assert "Acknowledgements" in cleaned
+    assert "Thank you." in cleaned
+

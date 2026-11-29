@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import logging
 import os
 import re
 import sys
@@ -35,6 +36,8 @@ from tex_prescan import (
     clean_tex_comments,
     read_text_safe,
 )
+
+_LOG = logging.getLogger("parse_main")
 
 # Định dạng ở docs/schema_m2.md mục 8 — đổi ở đây thì phải đổi cả ở đó.
 PARSE_LOG_FIELDS = (
@@ -87,6 +90,7 @@ def parse_one(arxiv_id: str, out_root: Path) -> list[dict[str, Any]]:
     norm_text: dict[int, str] = {}
     bib_entries: dict[int, list[dict[str, Any]]] = {}
     empty: list[int] = []
+    missing_includes: dict[int, int] = {}
 
     def fail(v: int, exc: Exception) -> None:
         rows[v] = {"version": v, "status": "fail", "error_type": type(exc).__name__}
@@ -111,13 +115,19 @@ def parse_one(arxiv_id: str, out_root: Path) -> list[dict[str, Any]]:
                 rows[v] = {"version": v, "status": "fail",
                            "error_type": g.error_type or "no_root"}
                 continue
+            if g.n_missing_includes:
+                missing_includes[v] = g.n_missing_includes
+                _LOG.warning(
+                    "%s v%d: thiếu %d file \\input/\\include trên đường biên dịch; tiếp tục parse phần đọc được",
+                    arxiv_id, v, g.n_missing_includes,
+                )
             raw_text = read_compile_path(g.compile_path, vdir)
             # Bước 3: chuẩn hoá — ĐÚNG thứ tự clean_latex rồi mới normalize_math.
             norm_text[v] = normalize_math(clean_latex(raw_text))
             # Bước 4: reference của version này. Gắn version để merge_group chọn
             # key chuẩn tất định ("version nhỏ nhất trước").
             bib_entries[v] = [{**e, "version": e.get("version", v)}
-                              for e in collect_bib(vdir)]
+                              for e in collect_bib(vdir, compile_tex_files=g.compile_path)]
         except NotImplementedError:
             raise
         except Exception as exc:  # noqa: BLE001 — lỗi một version không giết cả bài
@@ -173,7 +183,8 @@ def parse_one(arxiv_id: str, out_root: Path) -> list[dict[str, Any]]:
         ids = per_version[v]
         kinds = [kind_of[i] for i in ids]
         rows[v] = {
-            "version": v, "status": "ok", "error_type": "",
+            "version": v, "status": "ok",
+            "error_type": f"missing_include:{missing_includes[v]}" if v in missing_includes else "",
             "n_elements": len(ids) + 1,                  # + node gốc
             "n_sentences": kinds.count("sentence"),
             "n_formulas": kinds.count("formula"),
