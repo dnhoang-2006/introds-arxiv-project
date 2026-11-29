@@ -398,9 +398,9 @@ def _table_schemas(pa: Any) -> dict[str, Any]:
             pa.field("journal", string, nullable=True),
             pa.field("url", string, nullable=True),
         ]),
-        # Đúng 8 cột. `groundtruth_arxiv_id` null là dữ liệu âm hợp lệ — entry
-        # không khớp reference nào vẫn có hàng, chỉ không vào mẫu số MRR
-        # (M3 câu 4 ý 2).
+        # Đúng 9 cột theo bảng trong đề: 4 cột đầu cộng cand_1..cand_5.
+        # `groundtruth_arxiv_id` null là dữ liệu âm hợp lệ — entry không khớp
+        # reference nào vẫn có hàng, chỉ không vào mẫu số MRR (M3 câu 4 ý 2).
         PREDICTIONS_TABLE: pa.schema([
             pa.field("arxiv_id", string, nullable=False),
             pa.field("partition", dictionary, nullable=False),
