@@ -216,14 +216,27 @@ def _find_arxiv(fields: dict[str, Any]) -> str | None:
 
 
 def _read_bib_text(path: Path) -> str:
-    """Đọc .bib: UTF-8 -> cp1252 (file Latin-1 cũ) -> UTF-8 thay byte lỗi (UTF-8 lẫn vài byte hỏng)."""
+    """Đọc .bib: UTF-8 -> (UTF-8 lẫn vài byte hỏng | cp1252 cho file Latin-1 cũ).
+
+    Không thử cp1252 ngay sau UTF-8: cp1252 giải mã được gần hết mọi byte (chỉ trừ
+    0x81 0x8D 0x8F 0x90 0x9D), nên file UTF-8 lẫn một byte hỏng sẽ bị mojibake toàn
+    bộ (`Müller` -> `MÃ¼ller`). Phân biệt bằng số ký tự non-ASCII giải mã UTF-8 hợp lệ
+    so với số byte hỏng: file Latin-1 thật thì gần như mọi byte non-ASCII đều hỏng
+    (đo 30/11 trên 16 file .bib không phải UTF-8 của dải 24120177: tách rõ, không ca hoà).
+    Hoà thì nghiêng về UTF-8, vì đã có ít nhất một chuỗi UTF-8 hợp lệ.
+    """
     data = path.read_bytes()
-    for enc in ("utf-8-sig", "cp1252"):
-        try:
-            return data.decode(enc)
-        except UnicodeDecodeError:
-            pass
-    return data.decode("utf-8", errors="replace")
+    try:
+        return data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        pass
+    repl = data.decode("utf-8-sig", errors="replace")
+    n_bad = repl.count("�")
+    n_ok = sum(1 for c in repl if ord(c) > 127 and c != "�")
+    if n_ok >= n_bad:
+        return repl
+    # Latin-1 thật; byte cp1252 không định nghĩa (nếu có) mới thành U+FFFD.
+    return data.decode("cp1252", errors="replace")
 
 
 def read_bib_file(
