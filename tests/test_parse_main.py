@@ -298,7 +298,7 @@ def corpus(tmp_path, monkeypatch):
     monkeypatch.setattr(pm.config, "CORPUS_ROOT", root)
     monkeypatch.setattr(pm, "clean_latex", lambda s: s)
     monkeypatch.setattr(pm, "normalize_math", lambda s: s)
-    monkeypatch.setattr(pm, "collect_bib", lambda vdir: [])
+    monkeypatch.setattr(pm, "collect_bib", lambda vdir, **kwargs: [])
     monkeypatch.setattr(pm, "unify_publication", _fake_unify)
 
     def write(version: int, files: dict[str, str] | None = None) -> Path:
@@ -523,3 +523,19 @@ def test_parse_one_through_run_writes_log(corpus, tmp_path):
     counts = run([AID], tmp_path / "parsed", verbose=False, log_path=log)
     assert counts == {"ok": 1, "empty": 1, "fail": 0, "skipped": 0}
     assert [(r["version"], r["status"]) for r in _read_log(log)] == [("1", "ok"), ("2", "empty")]
+
+
+def test_parse_one_records_missing_include_warning(corpus, tmp_path, caplog):
+    import logging
+
+    corpus(1, {
+        "main.tex": _PREAMBLE + "\\section{Intro} First.\n\\input{missing}\n\\input{ok}" + _END,
+        "ok.tex": "\\section{OK} Kept text.",
+    })
+    with caplog.at_level(logging.WARNING, logger="parse_main"):
+        [row] = pm.parse_one(AID, tmp_path / "parsed")
+    assert row["status"] == "ok"
+    assert row["error_type"] == "missing_include:1"
+    elements, _, _ = _tables(tmp_path / "parsed")
+    assert any(e["content"] == "Kept text." for e in elements)
+    assert "thiếu 1 file" in caplog.text

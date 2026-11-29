@@ -34,6 +34,7 @@ import statistics
 import sys
 import time
 from collections import Counter, defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any, Iterable
@@ -63,6 +64,10 @@ _ID_SHAPE = re.compile(
 _REPEATABLE_NONLEAF_KINDS = frozenset({"section", "subsection", "subsubsection",
                                       "paragraph", "itemize", "item"})
 
+# 9 cột bắt buộc của bảng bibtex — docs/schema_m2.md mục 1.3
+BIBTEX_FIELDS = ("arxiv_id", "citation_key", "entry_type", "title", "authors",
+                 "year", "doi", "journal", "url")
+
 CHECKS: dict[str, tuple[str, str, str]] = {
     "V1": ("one_root", "Mỗi version có đúng một gốc, kind document",
            "schema_m2 mục 1.2: gốc = set(parent_id) - set(element_id)"),
@@ -78,6 +83,9 @@ CHECKS: dict[str, tuple[str, str, str]] = {
            "cùng version nhận hậu tố ~k để giữ cây"),
     "V6": ("version_cover", "Mọi version 1..n_versions có cây hoặc là bản ghi rỗng đúng quy ước",
            "đề: ghi version rỗng, không bỏ qua; schema_m2 mục 6"),
+    "V7": ("bibtex", "File bibtex.jsonl đọc được; đủ 9 cột đúng kiểu; arxiv_id bản gốc; "
+                     "citation_key duy nhất",
+           "schema_m2 mục 1.3: bảng bibtex sau khi gộp và khử trùng lặp"),
 }
 
 
@@ -139,6 +147,7 @@ class ValidatorM2:
         owner: str = "",
         path: str = "",
         discovery_versions: set[int] | None = None,
+        bibtex: list[dict] | None = None,
     ) -> list[Issue]:
         """Kiểm một publication; trả về các vấn đề của riêng publication này.
 
@@ -411,6 +420,89 @@ class ValidatorM2:
         unused = sorted(e for e, r in elem.items() if e not in used and r.get("kind") != "document")
         if unused:
             warn("V5", None, f"{len(unused)} element không nằm trong cây của version nào: {_sample(unused)}")
+
+        # ---------------- V7: bảng bibtex (9 cột theo schema_m2 1.3) ------- #
+        if bibtex is not None:
+            touch("V7")
+            seen_keys: set[str] = set()
+            dup_keys: list[str] = []
+            missing_cols = missing_bib_arxiv = bad_bib_arxiv = 0
+            bad_key = bad_etype = bad_title = bad_authors = bad_year = bad_str_opt = 0
+            n_with_title = n_with_authors = n_with_year = 0
+            for row in bibtex:
+                if any(f not in row for f in BIBTEX_FIELDS):
+                    missing_cols += 1
+                aid = row.get("arxiv_id")
+                if aid in (None, ""):
+                    missing_bib_arxiv += 1
+                elif aid != arxiv_id:
+                    bad_bib_arxiv += 1
+
+                key = row.get("citation_key")
+                if not isinstance(key, str) or not key.strip():
+                    bad_key += 1
+                elif key in seen_keys:
+                    dup_keys.append(key)
+                else:
+                    seen_keys.add(key)
+
+                etype = row.get("entry_type")
+                if not isinstance(etype, str) or not etype.strip():
+                    bad_etype += 1
+
+                title = row.get("title")
+                if title is not None and not isinstance(title, str):
+                    bad_title += 1
+                elif isinstance(title, str) and title.strip():
+                    n_with_title += 1
+
+                authors = row.get("authors")
+                if authors is not None and (not isinstance(authors, list) or not all(isinstance(a, str) for a in authors)):
+                    bad_authors += 1
+                elif isinstance(authors, list) and any(a.strip() for a in authors):
+                    n_with_authors += 1
+
+                year = row.get("year")
+                if year is not None and (isinstance(year, bool) or not isinstance(year, int)):
+                    bad_year += 1
+                elif year is not None:
+                    n_with_year += 1
+
+                for opt_f in ("doi", "journal", "url"):
+                    val = row.get(opt_f)
+                    if val is not None and not isinstance(val, str):
+                        bad_str_opt += 1
+
+            if missing_cols:
+                err("V7", None, f"{missing_cols} hàng bibtex thiếu cột trong 9 cột bắt buộc ({', '.join(BIBTEX_FIELDS)})")
+            if missing_bib_arxiv:
+                err("V7", None, f"{missing_bib_arxiv} hàng bibtex thiếu arxiv_id (null hoặc rỗng)")
+            if bad_bib_arxiv:
+                err("V7", None, f"{bad_bib_arxiv} hàng bibtex có arxiv_id khác '{arxiv_id}' (bản gốc)")
+            if bad_key:
+                err("V7", None, f"{bad_key} hàng bibtex thiếu citation_key hoặc không phải chuỗi")
+            if dup_keys:
+                err("V7", None, f"citation_key lặp trong bibtex: {_sample(dup_keys)}")
+            if bad_etype:
+                err("V7", None, f"{bad_etype} hàng bibtex thiếu entry_type hoặc không phải chuỗi")
+            if bad_title:
+                err("V7", None, f"{bad_title} hàng bibtex có title không phải chuỗi/null")
+            if bad_authors:
+                err("V7", None, f"{bad_authors} hàng bibtex có authors không phải list[str]/null")
+            if bad_year:
+                err("V7", None, f"{bad_year} hàng bibtex có year không phải int/null")
+            if bad_str_opt:
+                err("V7", None, f"{bad_str_opt} giá trị doi/journal/url trong bibtex không phải chuỗi/null")
+
+            self.stats["bibtex_entries"] += len(bibtex)
+            self.stats["bibtex_with_title"] += n_with_title
+            self.stats["bibtex_with_authors"] += n_with_authors
+            self.stats["bibtex_with_year"] += n_with_year
+            if bibtex:
+                self.stats["bibtex_papers_nonempty"] += 1
+            if len(bibtex) >= 5 and n_with_title == 0:
+                warn("V7", None, f"bài có {len(bibtex)} entry bibtex nhưng 0 entry có title")
+
         return self.issues[start:]
 
     # ---- đọc từ đĩa ------------------------------------------------------- #
@@ -437,9 +529,21 @@ class ValidatorM2:
         if config.pub_key(arxiv_id) != folder:
             self._add("error", "V5", arxiv_id, None,
                       f"tên thư mục '{folder}' không khớp pub_key của arxiv_id '{arxiv_id}'", owner, str(pub_dir))
+
+        bibtex: list[dict] | None = None
+        bib_path = pub_dir / "bibtex.jsonl"
+        if not bib_path.is_file():
+            self.checked["V7"].add((arxiv_id, None))
+            self._add("error", "V7", arxiv_id, None, "thiếu file bibtex.jsonl", owner, str(pub_dir))
+        else:
+            bibtex, bib_errs = read_jsonl(bib_path)
+            for e in bib_errs:
+                self._add("error", "V7", arxiv_id, None, f"bibtex.jsonl: {e}", owner, str(pub_dir))
+
         self.validate(elements, hierarchy, arxiv_id, pub_key=folder, n_versions=n_versions,
                       owner=owner, path=str(pub_dir),
-                      discovery_versions=(discovery or {}).get(arxiv_id))
+                      discovery_versions=(discovery or {}).get(arxiv_id),
+                      bibtex=bibtex)
         return self.issues[start:]
 
     def missing_publication(self, folder: str, owner: str, path: str) -> None:
@@ -482,13 +586,35 @@ class ValidatorM2:
         else:
             dedup_stats = {"mean": 0.0, "median": 0.0, "max": 0.0, "min": 0.0}
 
+        dedup_zero_warning = any(
+            i.check == "V5" and i.severity == "warning" and "dedup_ratio = 0.0" in i.message
+            for i in issues
+        )
+        dedup_error = any(
+            i.check == "V5" and i.severity == "error" and "dedup" in i.message
+            for i in issues
+        )
         named_checks = {
             "single_root": "pass" if checks["V1"]["status"] == "pass" else "fail",
             "no_orphan": "pass" if checks["V2"]["status"] == "pass" else "fail",
             "no_cycle": "pass" if checks["V3"]["status"] == "pass" else "fail",
             "unique_element_id": "pass" if (checks["V4"]["status"] == "pass" and checks["V5"]["status"] == "pass") else "fail",
-            "dedup_effective": "pass" if not any(i.check == "V5" and "dedup" in i.message for i in issues if i.severity == "error") else "fail",
+            "dedup_effective": "fail" if dedup_error else "warn" if dedup_zero_warning else "pass",
             "version_coverage": "pass" if checks["V6"]["status"] == "pass" else "fail",
+            "bibtex_valid": "pass" if checks["V7"]["status"] == "pass" else "fail",
+        }
+
+        n_bib = self.stats["bibtex_entries"]
+        n_title = self.stats["bibtex_with_title"]
+        bibtex_stats = {
+            "n_entries": n_bib,
+            "n_papers_nonempty": self.stats["bibtex_papers_nonempty"],
+            "n_with_title": n_title,
+            "title_ratio": round(n_title / n_bib, 4) if n_bib > 0 else 0.0,
+            "n_with_authors": self.stats["bibtex_with_authors"],
+            "authors_ratio": round(self.stats["bibtex_with_authors"] / n_bib, 4) if n_bib > 0 else 0.0,
+            "n_with_year": self.stats["bibtex_with_year"],
+            "year_ratio": round(self.stats["bibtex_with_year"] / n_bib, 4) if n_bib > 0 else 0.0,
         }
 
         return {
@@ -497,6 +623,7 @@ class ValidatorM2:
             "checks": named_checks,
             "detailed_checks": checks,
             "dedup_ratio": dedup_stats,
+            "bibtex": bibtex_stats,
             "failures": [asdict(i) for i in issues if i.severity == "error"],
             "validator_version": VALIDATOR_M2_VERSION,
             "generated_at": config.now_iso(),
@@ -506,7 +633,8 @@ class ValidatorM2:
                 "n_versions": self.stats["versions"], "n_errors": n_err,
                 "n_warnings": len(issues) - n_err, "elapsed_seconds": round(elapsed, 2),
             },
-            "stats": {k: self.stats[k] for k in ("versions", "empty_versions", "elements", "edges", "missing_papers")},
+            "stats": {k: self.stats[k] for k in ("versions", "empty_versions", "elements", "edges", "missing_papers",
+                                                "bibtex_entries", "bibtex_with_title")},
             "by_owner": dict(sorted(by_owner.items())),
             "errors": [asdict(i) for i in issues],
         }
@@ -514,10 +642,11 @@ class ValidatorM2:
 
 def validate_publication(elements: list[dict], hierarchy: list[dict], arxiv_id: str,
                          pub_key: str | None = None, n_versions: int | None = None,
-                         discovery_versions: set[int] | None = None) -> list[Issue]:
+                         discovery_versions: set[int] | None = None,
+                         bibtex: list[dict] | None = None) -> list[Issue]:
     """Tiện ích cho test: kiểm một publication, trả về danh sách vấn đề."""
     return ValidatorM2().validate(elements, hierarchy, arxiv_id, pub_key, n_versions,
-                                  discovery_versions=discovery_versions)
+                                  discovery_versions=discovery_versions, bibtex=bibtex)
 
 
 # --------------------------------------------------------------------------- #
@@ -584,6 +713,11 @@ def print_summary(report: dict, out: Path, max_lines: int) -> None:
     if "dedup_ratio" in report:
         dr = report["dedup_ratio"]
         print(f"Dedup ratio: mean={dr['mean']:.4f}, median={dr['median']:.4f}, max={dr['max']:.4f}")
+    if report.get("bibtex", {}).get("n_entries", 0) > 0:
+        b = report["bibtex"]
+        print(f"BibTeX: {b['n_entries']} entries ({b['n_papers_nonempty']} bài có bib) | "
+              f"title: {b['n_with_title']} ({b['title_ratio']:.1%}) | "
+              f"authors: {b['authors_ratio']:.1%} | year: {b['year_ratio']:.1%}")
     detailed = report.get("detailed_checks", report.get("checks", {}))
     for cid, c in detailed.items():
         if isinstance(c, dict):
@@ -605,6 +739,27 @@ def default_parsed_root() -> Path:
     return Path(os.environ.get("PARSED_ROOT", config.PROJECT_ROOT / "parsed"))
 
 
+_WORKER_DISCOVERY: dict[str, set[int]] | None = None
+
+
+def _init_worker(discovery: dict[str, set[int]] | None) -> None:
+    global _WORKER_DISCOVERY
+    _WORKER_DISCOVERY = discovery
+
+
+def _run_one_folder(
+    task: tuple[str, Path, Path, str],
+) -> tuple[list[Issue], dict[str, set], Counter, list[float]]:
+    folder, parsed_root, corpus_root, owner = task
+    v = ValidatorM2()
+    pub_dir = parsed_root / folder
+    if not pub_dir.is_dir():
+        v.missing_publication(folder, owner, str(pub_dir))
+    else:
+        v.validate_dir(pub_dir, n_versions_from_corpus(corpus_root, folder), owner, _WORKER_DISCOVERY)
+    return v.issues, v.checked, v.stats, v.dedup_ratios
+
+
 def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -618,6 +773,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="discovery.csv của M1: đối chiếu V6, mỗi (arxiv_id, version) trong đó phải có cây "
                          "hoặc bản ghi rỗng ở parsed/")
     ap.add_argument("--limit", type=int, default=None, help="Giới hạn số bài kiểm tra (vd: --limit 20)")
+    ap.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1),
+                    help="Số tiến trình chạy song song (mặc định: min(4, số CPU))")
     ap.add_argument("--out", type=Path, default=config.REPORTS_ROOT / "validation_m2.json")
     ap.add_argument("--strict", action="store_true", help="Coi cảnh báo như lỗi khi tính exit code")
     ap.add_argument("--max-print", type=int, default=40, help="Số lỗi in ra console")
@@ -647,14 +804,29 @@ def main(argv: list[str] | None = None) -> int:
                          | {config.pub_key(a) for a in (discovery or {})})
     if args.limit and args.limit > 0:
         folders = folders[:args.limit]
-    for n, folder in enumerate(folders, 1):
-        pub_dir = args.parsed / folder
-        if not pub_dir.is_dir():
-            v.missing_publication(folder, owner, str(pub_dir))
-            continue
-        v.validate_dir(pub_dir, n_versions_from_corpus(args.corpus, folder), owner, discovery)
-        if n % 500 == 0:
-            print(f"  [{n}/{len(folders)}] {len(v.issues)} vấn đề tới giờ", flush=True)
+
+    workers = max(1, args.workers)
+    if workers > 1 and len(folders) >= 20:
+        tasks = [(folder, args.parsed, args.corpus, owner) for folder in folders]
+        chunk = max(1, min(64, len(tasks) // (workers * 4) or 1))
+        with ProcessPoolExecutor(max_workers=workers, initializer=_init_worker, initargs=(discovery,)) as pool:
+            for n, (iss, chk, st, dr) in enumerate(pool.map(_run_one_folder, tasks, chunksize=chunk), 1):
+                v.issues.extend(iss)
+                for cid, s_set in chk.items():
+                    v.checked[cid].update(s_set)
+                v.stats.update(st)
+                v.dedup_ratios.extend(dr)
+                if n % 500 == 0:
+                    print(f"  [{n}/{len(folders)}] {len(v.issues)} vấn đề tới giờ", flush=True)
+    else:
+        for n, folder in enumerate(folders, 1):
+            pub_dir = args.parsed / folder
+            if not pub_dir.is_dir():
+                v.missing_publication(folder, owner, str(pub_dir))
+                continue
+            v.validate_dir(pub_dir, n_versions_from_corpus(args.corpus, folder), owner, discovery)
+            if n % 500 == 0:
+                print(f"  [{n}/{len(folders)}] {len(v.issues)} vấn đề tới giờ", flush=True)
 
     report = v.build_report(time.perf_counter() - started, len(folders), args.parsed)
     out = write_report(report, args.out)

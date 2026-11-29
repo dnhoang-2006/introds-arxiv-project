@@ -599,6 +599,72 @@ def test_read_bib_file_non_utf8(tmp_path: Path):
     assert [e["title"] for e in read_bib_file(broken, lenient=True)][0] == "Hochschulbücher"
 
 
+def test_collect_bib_compile_path_ignores_unused_tex(tmp_path: Path):
+    """Chỉ bóc \\bibitem và \\cite trong các file .tex nằm trên đường biên dịch."""
+    main_tex = tmp_path / "main.tex"
+    main_tex.write_text(
+        "\\documentclass{article}\n\\begin{document}\n"
+        "We cite \\cite{kept_key}.\n"
+        "\\begin{thebibliography}{1}\n"
+        "\\bibitem{kept_key} Author One. ``Kept Title''. 2024.\n"
+        "\\bibitem{uncited_key} Author Two. ``Uncited''. 2023.\n"
+        "\\end{thebibliography}\n\\end{document}\n",
+        encoding="utf-8",
+    )
+    unused_tex = tmp_path / "draft_unused.tex"
+    unused_tex.write_text(
+        "Old draft citing \\cite{uncited_key} and \\cite{draft_only}.\n"
+        "\\begin{thebibliography}{1}\n"
+        "\\bibitem{draft_only} Ghost Author. ``Draft Paper''. 2020.\n"
+        "\\end{thebibliography}\n",
+        encoding="utf-8",
+    )
+    entries = collect_bib(tmp_path, compile_tex_files=[main_tex])
+    keys = {e["citation_key"] for e in entries}
+    assert keys == {"kept_key"}
+
+
+def test_collect_bib_compile_path_prefers_referenced_bib_over_unused(tmp_path: Path):
+    """Khi \\bibliography{used} có mặt, bỏ qua file .bib thừa không được nạp."""
+    main_tex = tmp_path / "main.tex"
+    main_tex.write_text(
+        "\\documentclass{article}\n\\begin{document}\n"
+        "See \\cite{a} and \\cite{b}.\n"
+        "\\bibliography{used}\n\\end{document}\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "used.bib").write_text(
+        "@article{a, title={Used Title}, author={Alice}, year={2024}}\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "unused.bib").write_text(
+        "@article{b, title={Unused Bib Entry}, author={Bob}, year={2021}}\n",
+        encoding="utf-8",
+    )
+    entries = collect_bib(tmp_path, compile_tex_files=[main_tex])
+    assert [e["citation_key"] for e in entries] == ["a"]
+
+
+def test_collect_bib_compile_path_prefers_root_bbl(tmp_path: Path):
+    """Khi có nhiều file .bbl, ưu tiên đúng <root>.bbl gắn với đường biên dịch."""
+    main_tex = tmp_path / "main.tex"
+    main_tex.write_text(
+        "\\documentclass{article}\n\\begin{document}\nSee \\cite{k1} and \\cite{k2}.\n\\end{document}\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "main.bbl").write_text(
+        "\\begin{thebibliography}{1}\n\\bibitem{k1} A. ``From Main BBL''. 2024.\n\\end{thebibliography}\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "draft.bbl").write_text(
+        "\\begin{thebibliography}{1}\n\\bibitem{k2} B. ``From Draft BBL''. 2020.\n\\end{thebibliography}\n",
+        encoding="utf-8",
+    )
+    entries = collect_bib(tmp_path, compile_tex_files=[main_tex])
+    assert [e["citation_key"] for e in entries] == ["k1"]
+
+
+
 def test_read_bib_file_normalizes_doi_url_and_year(tmp_path: Path):
     """doi bỏ tiền tố URL, url bỏ chữ thừa phía trước, year không nhận số > MAX_YEAR (đo 27/11)."""
     bib = tmp_path / "refs.bib"

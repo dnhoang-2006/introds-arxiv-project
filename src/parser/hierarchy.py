@@ -104,16 +104,33 @@ _REF_TITLES = r"(?:References?|Bibliography|Literature\s+Cited|Works\s+Cited|Tà
 
 # Tiêu đề section/chapter mang tên References
 _REF_HEADING = re.compile(
-    r"\\(?:chapter|section|subsection)\*?\s*(?:\[[^\]]*\]\s*)?\{\s*" + _REF_TITLES + r"\s*\}",
+    r"\\(chapter|section|subsection)\*?\s*(?:\[[^\]]*\]\s*)?\{\s*" + _REF_TITLES + r"\s*\}",
     re.IGNORECASE,
 )
 
-# Điểm kết thúc của một section References: heading cùng cấp trở lên, \appendix,
-# hoặc hết tài liệu. Phần sau điểm này (Appendix, Acknowledgements) được GIỮ.
-_REF_SECTION_END = re.compile(
-    r"\\(?:part|chapter|section)\*?\s*(?:\[[^\]]*\]\s*)?\{|\\appendix\b|"
-    r"\\begin\{appendix\}|\\end\{document\}"
+# Thứ tự cấp heading chuẩn: một References ở cấp nào thì kết thúc ở heading
+# cùng cấp hoặc cấp cao hơn. Ví dụ subsection References không nuốt subsection kế.
+_HEADING_RANK = {
+    "part": 1, "chapter": 2, "section": 3, "subsection": 4,
+    "subsubsection": 5, "paragraph": 6, "subparagraph": 7,
+}
+_ANY_HEADING = re.compile(
+    r"\\(part|chapter|section|subsection|subsubsection|paragraph|subparagraph)"
+    r"\*?\s*(?:\[[^\]]*\]\s*)?\{",
+    re.IGNORECASE,
 )
+_REF_TERMINAL = re.compile(r"\\appendix\b|\\begin\{appendix\}|\\end\{document\}", re.IGNORECASE)
+
+
+def _reference_section_end(tex: str, start: int, level: int) -> re.Match[str] | None:
+    """Tìm heading cùng cấp/trên cấp kế tiếp, appendix hoặc hết document."""
+    end = _REF_TERMINAL.search(tex, start)
+    for heading in _ANY_HEADING.finditer(tex, start):
+        if _HEADING_RANK[heading.group(1).lower()] <= level:
+            if end is None or heading.start() < end.start():
+                end = heading
+            break
+    return end
 
 # Các môi trường danh mục tài liệu: thebibliography (chuẩn), references (AAS/MNRAS)
 _BIB_ENV = re.compile(
@@ -162,7 +179,8 @@ def strip_references(tex: str) -> str:
         body_start = m.end()
         env = _BIB_ENV.match(tex, body_start + _leading_ws(tex, body_start))
         search_from = env.end() if env else body_start
-        end = _REF_SECTION_END.search(tex, search_from)
+        level = _HEADING_RANK[m.group(1).lower()]
+        end = _reference_section_end(tex, search_from, level)
         pos = end.start() if end else len(tex)
     tex = " ".join(p for p in pieces if p)
 

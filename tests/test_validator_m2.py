@@ -63,11 +63,13 @@ def test_cli_on_disk(tmp_path):
     d = fx.GOOD_REAL
     (pub / "elements.jsonl").write_text("\n".join(json.dumps(r) for r in d["elements"]), encoding="utf-8")
     (pub / "hierarchy.jsonl").write_text("\n".join(json.dumps(r) for r in d["hierarchy"]), encoding="utf-8")
+    (pub / "bibtex.jsonl").write_text("", encoding="utf-8")
     out = tmp_path / "r.json"
     assert main(["--parsed", str(parsed), "--corpus", str(tmp_path / "nocorpus"), "--out", str(out)]) == 0
     data = json.loads(out.read_text(encoding="utf-8"))
     assert data["summary"]["passed"] is True
     assert data["checks"]["single_root"] == "pass"
+    assert data["checks"]["bibtex_valid"] == "pass"
     assert "dedup_ratio" in data
     assert "failures" in data
     # hỏng một dòng JSON -> lỗi, exit 1
@@ -83,6 +85,7 @@ def test_cli_ids_alias_and_limit(tmp_path):
     d = fx.GOOD_REAL
     (pub / "elements.jsonl").write_text("\n".join(json.dumps(r) for r in d["elements"]), encoding="utf-8")
     (pub / "hierarchy.jsonl").write_text("\n".join(json.dumps(r) for r in d["hierarchy"]), encoding="utf-8")
+    (pub / "bibtex.jsonl").write_text("", encoding="utf-8")
     ids_file = tmp_path / "ids.txt"
     ids_file.write_text(f"{fx.AID}\n9999.99999\n", encoding="utf-8")
     out = tmp_path / "r.json"
@@ -98,6 +101,7 @@ def test_cli_ids_alias_and_limit(tmp_path):
     assert data["checks"]["unique_element_id"] == "pass"
     assert data["checks"]["dedup_effective"] == "pass"
     assert data["checks"]["version_coverage"] == "pass"
+    assert data["checks"]["bibtex_valid"] == "pass"
     assert len(data["failures"]) == 0
 
 
@@ -122,6 +126,7 @@ def test_cli_discovery_csv(tmp_path):
     d = fx.GOOD_REAL
     (pub / "elements.jsonl").write_text("\n".join(json.dumps(r) for r in d["elements"]), encoding="utf-8")
     (pub / "hierarchy.jsonl").write_text("\n".join(json.dumps(r) for r in d["hierarchy"]), encoding="utf-8")
+    (pub / "bibtex.jsonl").write_text("", encoding="utf-8")
     disc = tmp_path / "discovery.csv"
     disc.write_text(f"arxiv_id,version\n{fx.AID},1\n{fx.AID},2\n", encoding="utf-8")
     assert read_discovery(disc) == {fx.AID: {1, 2}}
@@ -133,3 +138,85 @@ def test_cli_discovery_csv(tmp_path):
     assert main(args + ["--discovery", str(disc)]) == 1
     data = json.loads(out.read_text(encoding="utf-8"))
     assert data["checks"]["version_coverage"] == "fail"
+
+
+# ---- V7 bảng bibtex (9 cột theo schema_m2 mục 1.3) ------------------------------------------- #
+_UNSET = object()
+
+
+def _bib_row(key="ref1", title="A Paper", authors=_UNSET, year=2024, arxiv_id=fx.AID):
+    return {
+        "arxiv_id": arxiv_id,
+        "citation_key": key,
+        "entry_type": "article",
+        "title": title,
+        "authors": ["Alice", "Bob"] if authors is _UNSET else authors,
+        "year": year,
+        "doi": None,
+        "journal": "NeurIPS",
+        "url": None,
+    }
+
+
+def test_bibtex_valid_and_ratios():
+    d = fx.GOOD_REAL
+    v = ValidatorM2()
+    bib = [
+        _bib_row("k1", title="Title 1", authors=["A"], year=2024),
+        _bib_row("k2", title=None, authors=None, year=None),
+    ]
+    issues = v.validate(d["elements"], d["hierarchy"], d["arxiv_id"], n_versions=d["n_versions"], bibtex=bib)
+    assert error_checks(issues) == set()
+    rep = v.build_report(0.1, 1)
+    assert rep["checks"]["bibtex_valid"] == "pass"
+    assert rep["bibtex"]["n_entries"] == 2
+    assert rep["bibtex"]["n_with_title"] == 1
+    assert rep["bibtex"]["title_ratio"] == 0.5
+    assert rep["bibtex"]["authors_ratio"] == 0.5
+    assert rep["bibtex"]["year_ratio"] == 0.5
+
+
+def test_bibtex_schema_errors():
+    d = fx.GOOD_REAL
+    bad_bib = [
+        {"arxiv_id": fx.AID, "citation_key": "k1", "entry_type": "misc"},  # thiếu 6 cột
+        _bib_row("k1", year=True, authors="not a list", arxiv_id="9999.99999"),
+    ]
+    issues = validate_publication(d["elements"], d["hierarchy"], d["arxiv_id"],
+                                  n_versions=d["n_versions"], bibtex=bad_bib)
+    assert error_checks(issues) == {"V7"}
+    msgs = " ".join(i.message for i in issues)
+    assert "thiếu cột" in msgs
+    assert "citation_key lặp" in msgs
+    assert "year không phải int" in msgs
+    assert "authors không phải list[str]" in msgs
+    assert "arxiv_id khác" in msgs
+
+
+def test_bibtex_all_null_titles_warns():
+    d = fx.GOOD_REAL
+    bib = [_bib_row(f"k{i}", title=None) for i in range(5)]
+    issues = validate_publication(d["elements"], d["hierarchy"], d["arxiv_id"],
+                                  n_versions=d["n_versions"], bibtex=bib)
+    assert error_checks(issues) == set()
+    assert any(i.check == "V7" and i.severity == "warning" and "0 entry có title" in i.message for i in issues)
+
+
+def test_dedup_effective_warns_when_zero():
+    aid = fx.AID
+    pk = fx.PK
+    elems = [
+        {"element_id": f"{pk}#doc_00000001", "arxiv_id": aid, "kind": "document", "content": f"{aid}v1"},
+        {"element_id": f"{pk}#doc_00000002", "arxiv_id": aid, "kind": "document", "content": f"{aid}v2"},
+        {"element_id": f"{pk}#snt_11111111", "arxiv_id": aid, "kind": "sentence", "content": "Only v1."},
+        {"element_id": f"{pk}#snt_22222222", "arxiv_id": aid, "kind": "sentence", "content": "Only v2."},
+    ]
+    hier = [
+        {"arxiv_id": aid, "version": 1, "element_id": f"{pk}#snt_11111111", "parent_id": f"{pk}#doc_00000001"},
+        {"arxiv_id": aid, "version": 2, "element_id": f"{pk}#snt_22222222", "parent_id": f"{pk}#doc_00000002"},
+    ]
+    v = ValidatorM2()
+    issues = v.validate(elems, hier, aid, n_versions=2)
+    assert error_checks(issues) == set()
+    rep = v.build_report(0.01, 1)
+    assert rep["checks"]["dedup_effective"] == "warn"
