@@ -248,8 +248,8 @@ thì model đã lưu đọc sai đặc trưng.
 | `year_match` | năm trùng khít | Rẻ, và loại nhanh các bản in lại |
 | `year_diff` | `min(\|Δ\|, 5) / 5` | Preprint và bản tạp chí thường lệch 1 năm; chặn ở 5 vì lệch hơn thế thì mức độ không còn ý nghĩa |
 | `year_missing` | cờ thiếu năm | như trên |
-| `arxiv_in_url` | arXiv ID của ứng viên nằm trong `url` của entry | Gần như chắc chắn khi có. Bị che khi `--mask-ids`. |
-| `arxiv_in_doi` | tương tự với `doi` | Bị che khi `--mask-ids`. **Xem ghi chú bên dưới — đặc trưng này gần như luôn bằng 0.** |
+| `arxiv_in_url` | arXiv ID của ứng viên nằm trong `url` của entry | Gần như chắc chắn khi có — hệ số **10,698**, cao nhất. Bị che khi `--mask-ids`. Xem ghi chú về vòng lặp bên dưới. |
+| `arxiv_in_doi` | tương tự với `doi` | Bị che khi `--mask-ids`. Thưa (chỉ 151/9.575 cặp dương khớp bằng luật `doi`) nhưng khi có thì gần như quyết định — hệ số 8,401. |
 
 Ba cờ `*_missing` tồn tại vì một lý do chung: nếu không có chúng, "hai tiêu đề không
 giống nhau" và "entry không có tiêu đề" cùng cho `title_sim = 0`, và model không phân
@@ -272,14 +272,21 @@ khớp. Sức phân biệt là `|AUC − 0,5|`, và model tự học hệ số �
 
 > Chạy lại script và dán bảng vào đây sau khi cả nhóm gán xong nhãn.
 
-#### Hai điều đã biết về dữ liệu, phải đọc kèm bảng trên
+#### Ba điều đã biết về dữ liệu, phải đọc kèm bảng trên
 
-**`arxiv_in_doi` là đặc trưng chết.** `bib.py::_find_arxiv()` bóc được arXiv ID của bài
-*được trích* từ trường `eprint`, nhưng bảng `bibtex` của Milestone 2 chỉ có 9 cột và cột
-`arxiv_id` ở đó là bài *đang parse*, nên `parse_main.py::_bibtex_row()` ghi đè mất. ID
-chỉ còn đọc được khi nó tình cờ nằm trong `url` hoặc `doi`. Đo trên 506 publication đủ
-điều kiện của dải 24120053: **3.634 / 22.722 entry (16,0%)** còn arXiv ID đọc được, và
-đây là cận dưới. Hệ số `arxiv_in_doi = 0,000` trong mọi lần chạy khớp với điều này.
+**Đặc trưng định danh thưa, nhưng không chết.** `bib.py::_find_arxiv()` bóc được arXiv
+ID của bài *được trích* từ trường `eprint`, nhưng bảng `bibtex` của Milestone 2 chỉ có
+9 cột và cột `arxiv_id` ở đó là bài *đang parse*, nên `parse_main.py::_bibtex_row()`
+ghi đè mất. ID chỉ còn đọc được khi nó tình cờ nằm trong `url` hoặc `doi`. Đo trên 506
+publication đủ điều kiện của dải 24120053: **3.634 / 22.722 entry (16,0%)** còn arXiv
+ID đọc được, và đây là cận dưới.
+
+> ⚠️ Sửa 29/11. Bản trước của mục này viết *"`arxiv_in_doi` là đặc trưng chết"*, dựa
+> trên hệ số `0,000` khi chỉ có 5 publication gán tay. **Sai.** Chạy lại trên 555
+> publication (5 gán tay + 550 gán tự động), `arxiv_in_doi` đạt hệ số **8,401** — cao
+> thứ ba — vì luật `doi` khớp được 151 cặp trên pool lớn. Bài học: **đừng kết luận một
+> đặc trưng chết từ một mẫu nhỏ và thiên lệch**; 5 bài đó lại là 5 bài `pick_pubs` chọn
+> ra vì dễ khớp bằng tiêu đề.
 
 **Tỉ lệ có arXiv ID phụ thuộc mạnh vào ngành.** Đo bằng `scripts/pick_pubs.py rank`:
 
@@ -293,12 +300,57 @@ tạp chí truyền thống. Đây là lý do `scripts/pick_pubs.py check` kiể
 reference giữa 5 bài gán tay: chọn toàn bài cùng ngành thì đặc trưng định danh trông
 như vàng hoặc như vô dụng, tuỳ ngành nào.
 
+**Model học lại chính luật của matcher tự động.** 548/551 publication trong tập train
+là nhãn **tự động**, mà nhãn đó do luật `arxiv_url` → `doi` → `title similarity` sinh
+ra. Ba luật này trùng với ba đặc trưng mạnh nhất của model, nên hệ số cao của
+`arxiv_in_url` (10,698) và `arxiv_in_doi` (8,401) **một phần là model ghi nhớ luật gán
+nhãn**, không phải học về thế giới thật.
+
+Bằng chứng rõ nhất là `title_missing` mang hệ số **+4,443** — tức "entry thiếu tiêu đề"
+*đẩy ứng viên lên hạng cao*. Vô lý nếu đọc theo nghĩa đen. Giải thích: entry không có
+tiêu đề thì matcher chỉ có thể khớp bằng `arxiv_url` hoặc `doi`, mà hai luật đó gần như
+không bao giờ sai — nên trong dữ liệu huấn luyện, **entry thiếu tiêu đề lại hay là
+entry được gán dương**. Model học đúng mối tương quan đó, nhưng mối tương quan ấy là
+đặc tính của **quy trình sinh nhãn**, không phải của bài toán. Khi che định danh, hệ số
+này còn tăng lên **+5,628**.
+
+Đây là lý do bảng kết quả tách riêng dòng `manual` và `auto` (xem `_split_by_method`
+trong `src/match_main.py`), và là câu trả lời đo được cho câu hỏi circular evaluation ở
+FAQ M3 câu 4.
+
 #### Vì sao luôn chạy baseline
 
 `TitleBaseline` trong `src/matching/model.py` xếp hạng bằng đúng `title_sim`, và `fit()`
 **cố ý không làm gì** — baseline phải độc lập với dữ liệu huấn luyện, nếu không nó
 không còn là mốc so sánh trung thực. Không có baseline thì con số MRR của model không
 chứng minh được điều gì.
+
+#### Kết quả đo 29/11 trên dải 24120053
+
+555 publication (5 gán tay + 550 gán tự động), 26.975 entry có nhãn.
+
+| | train | valid | test |
+|---|---|---|---|
+| publication | 551 | 2 | 2 |
+| entry tính điểm (`\|Q\|`) | 9.597 | 35 | 71 |
+| baseline | 0,9920 | 1,0000 | 1,0000 |
+| logreg | 0,9998 | 1,0000 | 1,0000 |
+| logreg `--mask-ids` | 0,9987 | 1,0000 | 1,0000 |
+
+⚠️ **Tập test chỉ có 71 entry tính điểm** nên con số `1,0000` ở đó không kết luận được
+gì. Đó là đúng cỡ đề quy định (1 publication gán tay + 1 gán tự động **mỗi thành viên**),
+nhưng với MRR đã bão hoà thì nó không phân biệt được model nào với model nào. Số dùng để
+phân tích phải là cột **train**, nơi có 9.597 entry.
+
+Và ngay ở cột train: **baseline không học gì đã đạt 0,9920**, tức ~98,4% entry được xếp
+đúng ở hạng 1 chỉ bằng độ giống tiêu đề. Che toàn bộ định danh chỉ làm logreg tụt từ
+0,9998 xuống 0,9987 — **0,0011**. Bài toán gần như đã được tiêu đề giải quyết xong;
+định danh và model đóng góp phần rất nhỏ còn lại.
+
+Lưu ý khi so sánh: logreg được **huấn luyện trên chính tập train**, nên 0,9998 là số
+in-sample. Baseline không huấn luyện nên 0,9920 của nó là số trung thực. Muốn so công
+bằng thì phải so trên tập giữ riêng — mà tập đó hiện quá nhỏ. Ghi rõ điều này khi báo
+cáo thay vì tuyên bố model thắng baseline.
 
 ### Bước 8 — Xuất và đẩy dataset lên Hugging Face (Milestone 3)
 
