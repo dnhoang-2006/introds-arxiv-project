@@ -16,8 +16,9 @@ from pathlib import Path
 import pytest
 
 from src.match_main import (
-    DEFAULT_N_TEST, K, PARTITIONS, Query, _print, _split_by_method, collect_queries,
-    mrr_at_k, prediction_rows, rank_query, reciprocal_rank, run, split_publications,
+    DEFAULT_N_TEST, K, PARTITIONS, Query, _print, _split_by_method,
+    _split_warnings, collect_queries, mrr_at_k, prediction_rows, rank_query,
+    reciprocal_rank, run, split_publications,
 )
 from src.matching.features import FEATURE_NAMES, ID_FEATURES, pair_features
 from src.matching.label_io import Label, Pair, load_labels
@@ -334,3 +335,98 @@ def test_print_khong_in_dong_tach_khi_chi_co_mot_nguon(tree, capsys):
     out = capsys.readouterr().out
     assert "└" not in out
     assert "vòng lặp" not in out
+
+
+# ---------------------------------------------------------------------------
+#  Cảnh báo khi tập chia ra không dùng được
+# ---------------------------------------------------------------------------
+
+def _metrics(*, n_train, n_valid, n_test, n_test_q=100, model="logreg"):
+    return {
+        "model": model,
+        "n_publications": n_train + n_valid + n_test,
+        "train": {"n_publications": n_train},
+        "valid": {"n_publications": n_valid},
+        "test": {"n_publications": n_test, "n_scorable": n_test_q},
+    }
+
+
+def test_khong_canh_bao_khi_chia_tap_binh_thuong():
+    m = _metrics(n_train=15, n_valid=5, n_test=5)
+    assert _split_warnings(m, trained=True) == []
+
+
+def test_train_rong_phai_canh_bao_va_noi_ro_nguyen_nhan():
+    """Ca thật: 5 publication, mặc định n_test=5 -> cả 5 vào test, train rỗng."""
+    m = _metrics(n_train=0, n_valid=0, n_test=5)
+    w = _split_warnings(m, trained=False)
+    assert any("TRAIN RỖNG" in x for x in w)
+    assert any("cả nhóm" in x.lower() for x in w)
+    assert any("vô nghĩa" in x for x in w)
+
+
+def test_train_rong_voi_baseline_noi_dung_ban_chat_khac_logreg():
+    """Baseline không cần huấn luyện nên số vẫn đúng — nhưng không phải tổng quát hoá."""
+    m = _metrics(n_train=0, n_valid=0, n_test=5, model="baseline-title")
+    w = _split_warnings(m, trained=False)
+    assert any("TRAIN RỖNG" in x for x in w)
+    assert any("tổng quát hoá" in x for x in w)
+    assert not any("vô nghĩa" in x for x in w)   # baseline thì số vẫn tính đúng
+
+
+def test_thieu_valid_hoac_test_cung_canh_bao():
+    assert any("Thiếu tập" in x
+               for x in _split_warnings(
+                   _metrics(n_train=10, n_valid=0, n_test=5), trained=True))
+    assert any("Thiếu tập" in x
+               for x in _split_warnings(
+                   _metrics(n_train=10, n_valid=5, n_test=0, n_test_q=0), trained=True))
+
+
+def test_test_qua_nho_thi_canh_bao_dao_dong():
+    w = _split_warnings(
+        _metrics(n_train=10, n_valid=5, n_test=2, n_test_q=12), trained=True)
+    assert any("dao động mạnh" in x for x in w)
+
+
+def test_test_du_lon_thi_khong_canh_bao():
+    assert _split_warnings(
+        _metrics(n_train=10, n_valid=5, n_test=8, n_test_q=200), trained=True) == []
+
+
+def test_run_gan_canh_bao_vao_metrics_khi_chi_co_it_publication(tree):
+    """Chạy thật: 3 publication với n_test=5 mặc định -> train rỗng."""
+    root = tree(n_pub=3)
+    res = run(model_name="baseline", labels_root=root / "labels",
+              parsed_root=root / "parsed", corpus_root=root / "corpus", write=False)
+    assert res["metrics"]["train"]["n_publications"] == 0
+    assert any("TRAIN RỖNG" in w for w in res["metrics"]["split_warnings"])
+
+
+def test_print_in_canh_bao_ngay_duoi_bang(tree, capsys):
+    root = tree(n_pub=3)
+    res = run(model_name="baseline", labels_root=root / "labels",
+              parsed_root=root / "parsed", corpus_root=root / "corpus", write=False)
+    _print(res)
+    out = capsys.readouterr().out
+    assert "!! TRAIN RỖNG" in out
+    # phải đứng ngay sau bảng, trước mọi thứ khác
+    assert out.index("MRR chỉ tính") < out.index("!! TRAIN RỖNG")
+
+
+def test_chia_tap_du_lon_thi_khong_in_canh_bao(tree, capsys):
+    """40 bài, test 16 bài = 32 entry tính điểm: đủ cả ba tập, đủ lớn."""
+    root = tree(n_pub=40)
+    res = run(model_name="baseline", labels_root=root / "labels",
+              parsed_root=root / "parsed", corpus_root=root / "corpus",
+              n_test=16, n_valid=5, write=False)
+    _print(res)
+    assert "!!" not in capsys.readouterr().out
+
+
+def test_tap_test_nho_van_canh_bao_du_da_chia_du_ba_tap(tree, capsys):
+    root = tree(n_pub=12)
+    _print(_run(root, model_name="baseline"))
+    out = capsys.readouterr().out
+    assert "dao động mạnh" in out
+    assert "TRAIN RỖNG" not in out

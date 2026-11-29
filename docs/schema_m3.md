@@ -131,15 +131,35 @@ Nhóm chốt `partition` trước, mỗi người ghi đúng nhãn đó vào ph�
 
 ## 7. Bảng `predictions`
 
-Đúng 8 cột theo đề. Chỉ publication thuộc train/valid/test mới có hàng.
+**Đúng 9 cột**, chép từ bảng *Columns of the predictions table* trong đề.
 
 | Cột | Kiểu | Ghi chú |
 |---|---|---|
-| `arxiv_id` | string, không null | |
-| `partition` | string | `train`, `valid`, `test` |
-| `citation_key` | string, không null | |
-| `groundtruth_arxiv_id` | string, nullable | |
-| `cand_1` … `cand_5` | string, nullable | Xếp hạng giảm dần |
+| `arxiv_id` | string, không null | Publication chứa entry |
+| `partition` | string, **dictionary** | `train`, `valid`, `test` |
+| `citation_key` | string, không null | Tên entry BibTeX, là định danh của nó |
+| `groundtruth_arxiv_id` | string, nullable | arXiv ID của reference đúng, khi biết |
+| `cand_1` | string, nullable | Ứng viên hạng 1 |
+| `cand_2` | string, nullable | |
+| `cand_3` | string, nullable | |
+| `cand_4` | string, nullable | |
+| `cand_5` | string, nullable | Ứng viên hạng 5 |
+
+> ⚠️ Sửa 29/11. Chỗ này trước đây ghi *"Đúng 8 cột theo đề"* — **đếm sai**. Đề
+> liệt kê 5 **dòng bảng**, trong đó dòng cuối là `cand_1 to cand_5` gộp 5 cột, nên
+> tổng là 4 + 5 = **9 cột**. Liệt kê rời từng `cand_i` ở đây để không ai đếm nhầm
+> lần nữa. `src/export_hf.py` vốn đã làm đúng 9 cột, không phải sửa code.
+
+`partition` là **dictionary type** chứ không phải string thường — đề ghi
+*"string, dictionary"*. `export_hf.py` dùng `pa.dictionary`.
+
+Chỉ publication thuộc train/valid/test mới có hàng. Đề: *"Only the publications
+that are used for the reference matching task, namely those in the Training,
+Validation, and Test sets, have rows in this table."*
+
+Mỗi entry BibTeX của những publication đó có **đúng một hàng** — đề: *"The table
+contains one row per BibTeX entry of each publication."* Kể cả entry không khớp
+reference nào: hàng vẫn có, `groundtruth_arxiv_id` ghi `null` (xem mục 2).
 
 Candidate **phải nằm trong danh sách references của chính publication đó**
 (M3 câu 4 ý 5). Dưới 5 candidate thì điền `null` vào ô thiếu.
