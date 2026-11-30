@@ -469,31 +469,89 @@ Muốn đổi một trường → mở issue, cả nhóm duyệt, rồi mới s�
 ```
 ├── README.md                 # file này
 ├── .gitignore
+├── .mailmap                  # gộp các danh tính git về đúng 5 thành viên
 ├── docs/
-│   ├── schema.md             # HỢP ĐỒNG DỮ LIỆU — đọc trước khi code
-│   └── a3_cross_validation.md  # A3: kết quả so 3 nguồn, hành vi OAI-PMH
+│   ├── schema.md             # HỢP ĐỒNG DỮ LIỆU Milestone 1 — đọc trước khi code
+│   ├── schema_m2.md          # hợp đồng dữ liệu Milestone 2 (parser)
+│   ├── schema_m3.md          # hợp đồng dữ liệu Milestone 3 (matching) + giới hạn đã biết
+│   ├── benchmark_schema.md
+│   ├── a3_cross_validation.md
+│   └── huong_dan_cao_va_benchmark_colab.md
 ├── ids/                      # danh sách ID của từng người (được commit)
+├── gold/                     # bộ gold chấm parser M2
+├── labels/                   # nhãn ground truth M3 — xem labels/README.md
+├── book/                     # Jupyter Book: notebook M1/M2 + dữ liệu biểu đồ
 ├── tests/                    # test tự động (pytest)
+├── scripts/                  # công cụ chạy tay, xem mục 8b
 └── src/
     ├── requirements.txt
     ├── config.py             # hằng số + tiện ích dùng chung
     ├── http_utils.py         # tiện ích gọi HTTP dùng chung
-    ├── discovery.py          # bước 1
-    ├── downloader.py         # bước 2
-    ├── extractor.py          # bước 3
-    ├── corpus_builder.py     # bước 3
-    ├── semantic_scholar.py   # bước 4
-    ├── reference_builder.py  # bước 4
-    ├── benchmark.py          # đo hiệu năng
-    ├── main.py               # orchestrator (tuần 2)
+    │
+    │   # Milestone 1 — thu thập
+    ├── discovery.py          # bước 1: tìm bài
+    ├── downloader.py         # bước 2: tải source
+    ├── extractor.py          # bước 3: giải nén
+    ├── corpus_builder.py     # bước 3: dựng corpus
+    ├── semantic_scholar.py   # bước 4: gọi API
+    ├── reference_builder.py  # bước 4: dựng bảng references
+    ├── main.py               # orchestrator
     ├── validator.py          # A2: kiểm tra corpus
-    ├── tex_prescan.py        # C: tiền xử lý TeX
     ├── oai_harvester.py      # A3: OAI-PMH
     ├── kaggle_loader.py      # A3: Cornell snapshot
-    └── cross_validate.py     # A3: so 3 nguồn
+    ├── cross_validate.py     # A3: so 3 nguồn
+    ├── benchmark.py          # đo hiệu năng
+    │
+    │   # Milestone 2 — parser
+    ├── tex_prescan.py        # C: tiền xử lý TeX
+    ├── parse_main.py         # orchestrator parser
+    ├── validator_m2.py       # V1–V7: kiểm 5 bảng M2
+    └── parser/
+        ├── gather.py         # tìm root .tex, dựng đường biên dịch
+        ├── normalize.py      # clean_latex, normalize_math
+        ├── elements.py       # tách câu/công thức/hình
+        ├── hierarchy.py      # cây node-parent, cắt mục References
+        ├── bib.py            # bóc .bib/.bbl/\bibitem, lọc theo \cite
+        ├── bib_dedup.py      # gộp entry trùng giữa các version
+        └── bib_eval.py       # chấm parser bằng bộ gold
+    │
+    │   # Milestone 3 — matching
+    ├── match_main.py         # chia tập, huấn luyện, MRR@5, ghi predictions
+    ├── export_hf.py          # xuất 6 bảng Parquet cho Hugging Face
+    └── matching/
+        ├── textnorm.py       # chuẩn hoá chuỗi dùng chung
+        ├── clean.py          # chuẩn hoá tên tác giả và tiêu đề
+        ├── label_io.py       # đọc nhãn, dựng ma trận ứng viên
+        ├── auto_label.py     # matcher tự động bằng luật
+        ├── features.py       # 12 đặc trưng cho mỗi cặp
+        └── model.py          # TitleBaseline + LogisticRanker
 ```
 
-Thư mục sinh ra lúc chạy (**không commit**): `corpus/`, `logs/`, `reports/`, `data/`
+Thư mục sinh ra lúc chạy (**không commit**): `corpus/`, `parsed/`, `logs/`, `reports/`, `data/`, `hf_export/`
+
+### 8b. Công cụ trong `scripts/`
+
+Không nằm trong pipeline tự động — chạy tay khi cần. Đều là `.py` thuần, không
+phụ thuộc gì ngoài `src/requirements.txt`.
+
+| script | dùng khi nào |
+|---|---|
+| `pick_pubs.py` | **M3.** Chọn 5 publication để gán tay bằng tiêu chí đo được, và kiểm độ chồng lấn lĩnh vực giữa chúng. `rank` để xem danh sách, `check` để kiểm 5 bài đã chọn. |
+| `manual_label.py` | **M3.** Gán nhãn tay từng entry, gợi ý sẵn 5 ứng viên. `q` để dừng, chạy lại là làm tiếp đúng chỗ. |
+| `check_labels.py` | **M3.** Sau mỗi lần parse lại: nhãn nào còn dùng được, nhãn nào mồ côi vì entry biến mất. Trừ mồ côi ra khỏi ngưỡng 20 nhãn mỗi bài. |
+| `feature_report.py` | **M3.** Số liệu biện minh từng đặc trưng: trung bình trên cặp đúng và cặp sai, AUC, độ phủ. In ra bảng Markdown dán thẳng vào mục 7c. |
+| `upload_hf.py` | **M3.** Tạo repo Hugging Face, đẩy thư mục `hf_export/<MSSV>/`, xoá shard cũ. Có `--dry-run` và sáu chốt từ chối đẩy khi export chưa hoàn chỉnh. |
+| `check_bbl.py` | **M2.** Soi vì sao một publication không bóc được `.bbl`. |
+| `diagnose_fail.py` | **M2.** Truy nguyên nhân một version bị `status=fail` khi parse. |
+| `smoke_parse.py` | **M2.** Chạy nhanh parser trên vài bài để kiểm sau khi sửa code. |
+| `estimate_before.py` | **M1/M2.** Ước lượng thời gian và dung lượng trước khi chạy mẻ lớn. |
+| `pack_m1.py` | **M1.** Gộp kết quả M1 thành gói nộp. |
+| `pack_for_submit.py` | **M2.** Gộp `parsed/` thành 3 file rồi nén, để gửi cho thành viên khác. |
+| `check_optionB.py` | **M2.** Kiểm `parsed/` đúng phương án B trước khi gửi cho người khác. |
+
+Ba script cuối là công cụ chẩn đoán dùng một lần trong lúc phát triển, giữ lại
+để kết quả trong Jupyter Book và các số liệu trong `docs/schema_m3.md` mục 9 có
+thể dựng lại được.
 
 ## 9. Quy ước làm việc chung
 

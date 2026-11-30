@@ -71,4 +71,8 @@ Thumbs.db
 
 all_*.jsonl
 *.zip
-count_multiparent.py
+
+# Nhãn dự đoán do src/match_main.py sinh ra — dựng lại được từ labels/manual,
+# labels/auto và code, nên không commit. Hai thư mục nhãn kia thì CÓ commit,
+# lý do ghi ở labels/README.md.
+labels/predictions/
