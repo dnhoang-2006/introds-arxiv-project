@@ -401,3 +401,11 @@ def test_the_is_only_dropped_for_organisations():
     assert (a.last, a.initials) == ("nguyen", "ta")
     assert a.matches(parse_author("T. Nguyen"))
     assert not a.matches(parse_author("Anh Nguyen"))
+
+
+def test_comma_suffix_only_author_does_not_crash():
+    """Chuỗi có dấu phẩy mà toàn hậu tố La Mã/Jr. không được gây IndexError."""
+    assert parse_author("II, III") is None
+    assert parse_author(", Jr.") is None
+    assert parse_author(",") is None
+    assert last_names(["Dyson", "II, III"]) == {"dyson"}

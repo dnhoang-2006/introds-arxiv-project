@@ -315,6 +315,8 @@ def _split_first_last(name: str) -> tuple[str, str]:
     """Tách (tên, họ) cho cả dạng ``Họ, Tên`` lẫn ``Tên Họ``."""
     if "," in name:  # "Last, First" | "Last, Jr., First" | "Last, First, Jr."
         parts = [p.strip() for p in name.split(",") if p.strip() and not _is_suffix(p)]
+        if not parts:
+            return "", ""
         return (parts[1] if len(parts) > 1 else ""), parts[0]
 
     words = [w for w in name.split() if not _is_suffix(w)]
