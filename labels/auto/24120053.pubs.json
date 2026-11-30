@@ -1,0 +1,6922 @@
+{
+  "mssv": "24120053",
+  "ids_file": "ids\\24120053.txt",
+  "exclude_file": "labels\\manual\\24120053.jsonl",
+  "seed": 42,
+  "n_requested": 550,
+  "n_selected": 550,
+  "excluded_ids_count": 5,
+  "criteria": {
+    "references_status": "ok",
+    "requires_ref_arxiv_id": true,
+    "min_entries": 1,
+    "max_entries": 1000,
+    "manual_publications_excluded": true,
+    "title_threshold": 0.9,
+    "margin_threshold": 0.03,
+    "year_delta": 1,
+    "short_title_min_chars": 20,
+    "short_title_min_words": 4,
+    "garbled_author_title_threshold": 0.95
+  },
+  "eligibility": {
+    "total_ids": 5000,
+    "excluded_manual": 5,
+    "references_missing": 0,
+    "references_not_ok": 121,
+    "no_arxiv_candidates": 648,
+    "bibtex_missing": 1,
+    "no_bibtex_entries": 324,
+    "too_many_bibtex_entries": 2,
+    "eligible": 3899
+  },
+  "summary": {
+    "total_entries": 27032,
+    "total_matched": 9794,
+    "total_unmatched": 17238,
+    "match_rate": 0.3623,
+    "n_pubs_with_matches": 497,
+    "n_pubs_zero_matched": 53,
+    "rules": {
+      "arxiv_url": 2203,
+      "doi": 132,
+      "null": 17238,
+      "title": 7459
+    }
+  },
+  "publications": [
+    {
+      "arxiv_id": "2507.10666",
+      "pub_key": "2507-10666",
+      "n_entries": 71,
+      "n_candidates": 39,
+      "n_matched": 39,
+      "n_unmatched": 32,
+      "rules": {
+        "doi": 2,
+        "null": 32,
+        "title": 37
+      }
+    },
+    {
+      "arxiv_id": "2507.10112",
+      "pub_key": "2507-10112",
+      "n_entries": 37,
+      "n_candidates": 20,
+      "n_matched": 0,
+      "n_unmatched": 37,
+      "rules": {
+        "null": 37
+      }
+    },
+    {
+      "arxiv_id": "2507.06690",
+      "pub_key": "2507-06690",
+      "n_entries": 35,
+      "n_candidates": 20,
+      "n_matched": 18,
+      "n_unmatched": 17,
+      "rules": {
+        "null": 17,
+        "title": 18
+      }
+    },
+    {
+      "arxiv_id": "2507.11161",
+      "pub_key": "2507-11161",
+      "n_entries": 60,
+      "n_candidates": 46,
+      "n_matched": 43,
+      "n_unmatched": 17,
+      "rules": {
+        "null": 17,
+        "title": 43
+      }
+    },
+    {
+      "arxiv_id": "2507.11431",
+      "pub_key": "2507-11431",
+      "n_entries": 43,
+      "n_candidates": 2,
+      "n_matched": 0,
+      "n_unmatched": 43,
+      "rules": {
+        "null": 43
+      }
+    },
+    {
+      "arxiv_id": "2507.10524",
+      "pub_key": "2507-10524",
+      "n_entries": 112,
+      "n_candidates": 99,
+      "n_matched": 99,
+      "n_unmatched": 13,
+      "rules": {
+        "arxiv_url": 60,
+        "doi": 2,
+        "null": 13,
+        "title": 37
+      }
+    },
+    {
+      "arxiv_id": "2507.10307",
+      "pub_key": "2507-10307",
+      "n_entries": 7,
+      "n_candidates": 3,
+      "n_matched": 3,
+      "n_unmatched": 4,
+      "rules": {
+        "doi": 1,
+        "null": 4,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.11541",
+      "pub_key": "2507-11541",
+      "n_entries": 22,
+      "n_candidates": 14,
+      "n_matched": 12,
+      "n_unmatched": 10,
+      "rules": {
+        "null": 10,
+        "title": 12
+      }
+    },
+    {
+      "arxiv_id": "2507.09211",
+      "pub_key": "2507-09211",
+      "n_entries": 100,
+      "n_candidates": 9,
+      "n_matched": 8,
+      "n_unmatched": 92,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 92,
+        "title": 7
+      }
+    },
+    {
+      "arxiv_id": "2507.08216",
+      "pub_key": "2507-08216",
+      "n_entries": 35,
+      "n_candidates": 16,
+      "n_matched": 13,
+      "n_unmatched": 22,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 22,
+        "title": 12
+      }
+    },
+    {
+      "arxiv_id": "2507.06812",
+      "pub_key": "2507-06812",
+      "n_entries": 54,
+      "n_candidates": 43,
+      "n_matched": 0,
+      "n_unmatched": 54,
+      "rules": {
+        "null": 54
+      }
+    },
+    {
+      "arxiv_id": "2507.08979",
+      "pub_key": "2507-08979",
+      "n_entries": 33,
+      "n_candidates": 26,
+      "n_matched": 24,
+      "n_unmatched": 9,
+      "rules": {
+        "arxiv_url": 9,
+        "null": 9,
+        "title": 15
+      }
+    },
+    {
+      "arxiv_id": "2507.11507",
+      "pub_key": "2507-11507",
+      "n_entries": 96,
+      "n_candidates": 32,
+      "n_matched": 32,
+      "n_unmatched": 64,
+      "rules": {
+        "arxiv_url": 15,
+        "null": 64,
+        "title": 17
+      }
+    },
+    {
+      "arxiv_id": "2507.09353",
+      "pub_key": "2507-09353",
+      "n_entries": 19,
+      "n_candidates": 11,
+      "n_matched": 9,
+      "n_unmatched": 10,
+      "rules": {
+        "arxiv_url": 8,
+        "null": 10,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.10917",
+      "pub_key": "2507-10917",
+      "n_entries": 56,
+      "n_candidates": 22,
+      "n_matched": 22,
+      "n_unmatched": 34,
+      "rules": {
+        "null": 34,
+        "title": 22
+      }
+    },
+    {
+      "arxiv_id": "2507.07492",
+      "pub_key": "2507-07492",
+      "n_entries": 108,
+      "n_candidates": 55,
+      "n_matched": 42,
+      "n_unmatched": 66,
+      "rules": {
+        "arxiv_url": 4,
+        "null": 66,
+        "title": 38
+      }
+    },
+    {
+      "arxiv_id": "2507.06723",
+      "pub_key": "2507-06723",
+      "n_entries": 37,
+      "n_candidates": 2,
+      "n_matched": 2,
+      "n_unmatched": 35,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 35,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.11637",
+      "pub_key": "2507-11637",
+      "n_entries": 39,
+      "n_candidates": 18,
+      "n_matched": 0,
+      "n_unmatched": 39,
+      "rules": {
+        "null": 39
+      }
+    },
+    {
+      "arxiv_id": "2507.08772",
+      "pub_key": "2507-08772",
+      "n_entries": 57,
+      "n_candidates": 49,
+      "n_matched": 45,
+      "n_unmatched": 12,
+      "rules": {
+        "arxiv_url": 15,
+        "null": 12,
+        "title": 30
+      }
+    },
+    {
+      "arxiv_id": "2507.07353",
+      "pub_key": "2507-07353",
+      "n_entries": 39,
+      "n_candidates": 18,
+      "n_matched": 8,
+      "n_unmatched": 31,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 31,
+        "title": 7
+      }
+    },
+    {
+      "arxiv_id": "2507.07556",
+      "pub_key": "2507-07556",
+      "n_entries": 45,
+      "n_candidates": 30,
+      "n_matched": 29,
+      "n_unmatched": 16,
+      "rules": {
+        "arxiv_url": 8,
+        "null": 16,
+        "title": 21
+      }
+    },
+    {
+      "arxiv_id": "2507.10298",
+      "pub_key": "2507-10298",
+      "n_entries": 25,
+      "n_candidates": 11,
+      "n_matched": 0,
+      "n_unmatched": 25,
+      "rules": {
+        "null": 25
+      }
+    },
+    {
+      "arxiv_id": "2507.11179",
+      "pub_key": "2507-11179",
+      "n_entries": 36,
+      "n_candidates": 25,
+      "n_matched": 23,
+      "n_unmatched": 13,
+      "rules": {
+        "arxiv_url": 4,
+        "null": 13,
+        "title": 19
+      }
+    },
+    {
+      "arxiv_id": "2507.08791",
+      "pub_key": "2507-08791",
+      "n_entries": 70,
+      "n_candidates": 27,
+      "n_matched": 26,
+      "n_unmatched": 44,
+      "rules": {
+        "null": 44,
+        "title": 26
+      }
+    },
+    {
+      "arxiv_id": "2507.11005",
+      "pub_key": "2507-11005",
+      "n_entries": 42,
+      "n_candidates": 29,
+      "n_matched": 28,
+      "n_unmatched": 14,
+      "rules": {
+        "arxiv_url": 19,
+        "null": 14,
+        "title": 9
+      }
+    },
+    {
+      "arxiv_id": "2507.10902",
+      "pub_key": "2507-10902",
+      "n_entries": 41,
+      "n_candidates": 5,
+      "n_matched": 0,
+      "n_unmatched": 41,
+      "rules": {
+        "null": 41
+      }
+    },
+    {
+      "arxiv_id": "2507.10797",
+      "pub_key": "2507-10797",
+      "n_entries": 64,
+      "n_candidates": 35,
+      "n_matched": 38,
+      "n_unmatched": 26,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 26,
+        "title": 37
+      }
+    },
+    {
+      "arxiv_id": "2507.07117",
+      "pub_key": "2507-07117",
+      "n_entries": 4,
+      "n_candidates": 1,
+      "n_matched": 1,
+      "n_unmatched": 3,
+      "rules": {
+        "null": 3,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.09755",
+      "pub_key": "2507-09755",
+      "n_entries": 19,
+      "n_candidates": 4,
+      "n_matched": 4,
+      "n_unmatched": 15,
+      "rules": {
+        "null": 15,
+        "title": 4
+      }
+    },
+    {
+      "arxiv_id": "2507.11068",
+      "pub_key": "2507-11068",
+      "n_entries": 68,
+      "n_candidates": 28,
+      "n_matched": 22,
+      "n_unmatched": 46,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 46,
+        "title": 21
+      }
+    },
+    {
+      "arxiv_id": "2507.09043",
+      "pub_key": "2507-09043",
+      "n_entries": 62,
+      "n_candidates": 47,
+      "n_matched": 40,
+      "n_unmatched": 22,
+      "rules": {
+        "arxiv_url": 10,
+        "null": 22,
+        "title": 30
+      }
+    },
+    {
+      "arxiv_id": "2507.07524",
+      "pub_key": "2507-07524",
+      "n_entries": 38,
+      "n_candidates": 8,
+      "n_matched": 3,
+      "n_unmatched": 35,
+      "rules": {
+        "null": 35,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.09728",
+      "pub_key": "2507-09728",
+      "n_entries": 101,
+      "n_candidates": 78,
+      "n_matched": 80,
+      "n_unmatched": 21,
+      "rules": {
+        "arxiv_url": 21,
+        "null": 21,
+        "title": 59
+      }
+    },
+    {
+      "arxiv_id": "2507.10404",
+      "pub_key": "2507-10404",
+      "n_entries": 25,
+      "n_candidates": 1,
+      "n_matched": 0,
+      "n_unmatched": 25,
+      "rules": {
+        "null": 25
+      }
+    },
+    {
+      "arxiv_id": "2507.10791",
+      "pub_key": "2507-10791",
+      "n_entries": 24,
+      "n_candidates": 14,
+      "n_matched": 12,
+      "n_unmatched": 12,
+      "rules": {
+        "null": 12,
+        "title": 12
+      }
+    },
+    {
+      "arxiv_id": "2507.09103",
+      "pub_key": "2507-09103",
+      "n_entries": 80,
+      "n_candidates": 68,
+      "n_matched": 65,
+      "n_unmatched": 15,
+      "rules": {
+        "arxiv_url": 6,
+        "null": 15,
+        "title": 59
+      }
+    },
+    {
+      "arxiv_id": "2507.09914",
+      "pub_key": "2507-09914",
+      "n_entries": 58,
+      "n_candidates": 35,
+      "n_matched": 33,
+      "n_unmatched": 25,
+      "rules": {
+        "null": 25,
+        "title": 33
+      }
+    },
+    {
+      "arxiv_id": "2507.10884",
+      "pub_key": "2507-10884",
+      "n_entries": 49,
+      "n_candidates": 25,
+      "n_matched": 22,
+      "n_unmatched": 27,
+      "rules": {
+        "arxiv_url": 7,
+        "null": 27,
+        "title": 15
+      }
+    },
+    {
+      "arxiv_id": "2507.08063",
+      "pub_key": "2507-08063",
+      "n_entries": 101,
+      "n_candidates": 13,
+      "n_matched": 11,
+      "n_unmatched": 90,
+      "rules": {
+        "null": 90,
+        "title": 11
+      }
+    },
+    {
+      "arxiv_id": "2507.07960",
+      "pub_key": "2507-07960",
+      "n_entries": 58,
+      "n_candidates": 46,
+      "n_matched": 47,
+      "n_unmatched": 11,
+      "rules": {
+        "arxiv_url": 7,
+        "null": 11,
+        "title": 40
+      }
+    },
+    {
+      "arxiv_id": "2507.06886",
+      "pub_key": "2507-06886",
+      "n_entries": 42,
+      "n_candidates": 20,
+      "n_matched": 22,
+      "n_unmatched": 20,
+      "rules": {
+        "arxiv_url": 1,
+        "doi": 3,
+        "null": 20,
+        "title": 18
+      }
+    },
+    {
+      "arxiv_id": "2507.07451",
+      "pub_key": "2507-07451",
+      "n_entries": 17,
+      "n_candidates": 13,
+      "n_matched": 13,
+      "n_unmatched": 4,
+      "rules": {
+        "arxiv_url": 13,
+        "null": 4
+      }
+    },
+    {
+      "arxiv_id": "2507.07661",
+      "pub_key": "2507-07661",
+      "n_entries": 31,
+      "n_candidates": 9,
+      "n_matched": 9,
+      "n_unmatched": 22,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 22,
+        "title": 8
+      }
+    },
+    {
+      "arxiv_id": "2507.08947",
+      "pub_key": "2507-08947",
+      "n_entries": 37,
+      "n_candidates": 23,
+      "n_matched": 16,
+      "n_unmatched": 21,
+      "rules": {
+        "null": 21,
+        "title": 16
+      }
+    },
+    {
+      "arxiv_id": "2507.06952",
+      "pub_key": "2507-06952",
+      "n_entries": 96,
+      "n_candidates": 40,
+      "n_matched": 49,
+      "n_unmatched": 47,
+      "rules": {
+        "arxiv_url": 22,
+        "null": 47,
+        "title": 27
+      }
+    },
+    {
+      "arxiv_id": "2507.07804",
+      "pub_key": "2507-07804",
+      "n_entries": 63,
+      "n_candidates": 19,
+      "n_matched": 15,
+      "n_unmatched": 48,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 48,
+        "title": 14
+      }
+    },
+    {
+      "arxiv_id": "2507.07377",
+      "pub_key": "2507-07377",
+      "n_entries": 53,
+      "n_candidates": 6,
+      "n_matched": 1,
+      "n_unmatched": 52,
+      "rules": {
+        "null": 52,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.11266",
+      "pub_key": "2507-11266",
+      "n_entries": 95,
+      "n_candidates": 17,
+      "n_matched": 17,
+      "n_unmatched": 78,
+      "rules": {
+        "null": 78,
+        "title": 17
+      }
+    },
+    {
+      "arxiv_id": "2507.10646",
+      "pub_key": "2507-10646",
+      "n_entries": 26,
+      "n_candidates": 17,
+      "n_matched": 17,
+      "n_unmatched": 9,
+      "rules": {
+        "arxiv_url": 7,
+        "null": 9,
+        "title": 10
+      }
+    },
+    {
+      "arxiv_id": "2507.10890",
+      "pub_key": "2507-10890",
+      "n_entries": 12,
+      "n_candidates": 6,
+      "n_matched": 6,
+      "n_unmatched": 6,
+      "rules": {
+        "arxiv_url": 3,
+        "null": 6,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.11529",
+      "pub_key": "2507-11529",
+      "n_entries": 73,
+      "n_candidates": 31,
+      "n_matched": 27,
+      "n_unmatched": 46,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 46,
+        "title": 26
+      }
+    },
+    {
+      "arxiv_id": "2507.09356",
+      "pub_key": "2507-09356",
+      "n_entries": 40,
+      "n_candidates": 5,
+      "n_matched": 5,
+      "n_unmatched": 35,
+      "rules": {
+        "null": 35,
+        "title": 5
+      }
+    },
+    {
+      "arxiv_id": "2507.09924",
+      "pub_key": "2507-09924",
+      "n_entries": 60,
+      "n_candidates": 36,
+      "n_matched": 35,
+      "n_unmatched": 25,
+      "rules": {
+        "arxiv_url": 8,
+        "null": 25,
+        "title": 27
+      }
+    },
+    {
+      "arxiv_id": "2507.10855",
+      "pub_key": "2507-10855",
+      "n_entries": 58,
+      "n_candidates": 46,
+      "n_matched": 42,
+      "n_unmatched": 16,
+      "rules": {
+        "arxiv_url": 15,
+        "null": 16,
+        "title": 27
+      }
+    },
+    {
+      "arxiv_id": "2507.08484",
+      "pub_key": "2507-08484",
+      "n_entries": 46,
+      "n_candidates": 2,
+      "n_matched": 0,
+      "n_unmatched": 46,
+      "rules": {
+        "null": 46
+      }
+    },
+    {
+      "arxiv_id": "2507.10454",
+      "pub_key": "2507-10454",
+      "n_entries": 38,
+      "n_candidates": 7,
+      "n_matched": 0,
+      "n_unmatched": 38,
+      "rules": {
+        "null": 38
+      }
+    },
+    {
+      "arxiv_id": "2507.10536",
+      "pub_key": "2507-10536",
+      "n_entries": 17,
+      "n_candidates": 13,
+      "n_matched": 13,
+      "n_unmatched": 4,
+      "rules": {
+        "arxiv_url": 12,
+        "null": 4,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.08080",
+      "pub_key": "2507-08080",
+      "n_entries": 68,
+      "n_candidates": 44,
+      "n_matched": 42,
+      "n_unmatched": 26,
+      "rules": {
+        "arxiv_url": 11,
+        "null": 26,
+        "title": 31
+      }
+    },
+    {
+      "arxiv_id": "2507.09534",
+      "pub_key": "2507-09534",
+      "n_entries": 37,
+      "n_candidates": 44,
+      "n_matched": 30,
+      "n_unmatched": 7,
+      "rules": {
+        "arxiv_url": 1,
+        "doi": 1,
+        "null": 7,
+        "title": 28
+      }
+    },
+    {
+      "arxiv_id": "2507.09738",
+      "pub_key": "2507-09738",
+      "n_entries": 8,
+      "n_candidates": 2,
+      "n_matched": 0,
+      "n_unmatched": 8,
+      "rules": {
+        "null": 8
+      }
+    },
+    {
+      "arxiv_id": "2507.09659",
+      "pub_key": "2507-09659",
+      "n_entries": 108,
+      "n_candidates": 80,
+      "n_matched": 72,
+      "n_unmatched": 36,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 36,
+        "title": 70
+      }
+    },
+    {
+      "arxiv_id": "2507.09255",
+      "pub_key": "2507-09255",
+      "n_entries": 19,
+      "n_candidates": 5,
+      "n_matched": 5,
+      "n_unmatched": 14,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 14,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.07530",
+      "pub_key": "2507-07530",
+      "n_entries": 65,
+      "n_candidates": 21,
+      "n_matched": 13,
+      "n_unmatched": 52,
+      "rules": {
+        "arxiv_url": 12,
+        "doi": 1,
+        "null": 52
+      }
+    },
+    {
+      "arxiv_id": "2507.09364",
+      "pub_key": "2507-09364",
+      "n_entries": 36,
+      "n_candidates": 3,
+      "n_matched": 0,
+      "n_unmatched": 36,
+      "rules": {
+        "null": 36
+      }
+    },
+    {
+      "arxiv_id": "2507.08513",
+      "pub_key": "2507-08513",
+      "n_entries": 71,
+      "n_candidates": 71,
+      "n_matched": 58,
+      "n_unmatched": 13,
+      "rules": {
+        "arxiv_url": 25,
+        "null": 13,
+        "title": 33
+      }
+    },
+    {
+      "arxiv_id": "2507.07292",
+      "pub_key": "2507-07292",
+      "n_entries": 52,
+      "n_candidates": 32,
+      "n_matched": 29,
+      "n_unmatched": 23,
+      "rules": {
+        "null": 23,
+        "title": 29
+      }
+    },
+    {
+      "arxiv_id": "2507.11202",
+      "pub_key": "2507-11202",
+      "n_entries": 46,
+      "n_candidates": 21,
+      "n_matched": 20,
+      "n_unmatched": 26,
+      "rules": {
+        "null": 26,
+        "title": 20
+      }
+    },
+    {
+      "arxiv_id": "2507.07482",
+      "pub_key": "2507-07482",
+      "n_entries": 156,
+      "n_candidates": 136,
+      "n_matched": 143,
+      "n_unmatched": 13,
+      "rules": {
+        "arxiv_url": 132,
+        "null": 13,
+        "title": 11
+      }
+    },
+    {
+      "arxiv_id": "2507.07822",
+      "pub_key": "2507-07822",
+      "n_entries": 35,
+      "n_candidates": 11,
+      "n_matched": 8,
+      "n_unmatched": 27,
+      "rules": {
+        "null": 27,
+        "title": 8
+      }
+    },
+    {
+      "arxiv_id": "2507.08783",
+      "pub_key": "2507-08783",
+      "n_entries": 60,
+      "n_candidates": 21,
+      "n_matched": 10,
+      "n_unmatched": 50,
+      "rules": {
+        "arxiv_url": 5,
+        "null": 50,
+        "title": 5
+      }
+    },
+    {
+      "arxiv_id": "2507.10089",
+      "pub_key": "2507-10089",
+      "n_entries": 47,
+      "n_candidates": 18,
+      "n_matched": 0,
+      "n_unmatched": 47,
+      "rules": {
+        "null": 47
+      }
+    },
+    {
+      "arxiv_id": "2507.11358",
+      "pub_key": "2507-11358",
+      "n_entries": 21,
+      "n_candidates": 6,
+      "n_matched": 5,
+      "n_unmatched": 16,
+      "rules": {
+        "doi": 3,
+        "null": 16,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.11464",
+      "pub_key": "2507-11464",
+      "n_entries": 43,
+      "n_candidates": 21,
+      "n_matched": 19,
+      "n_unmatched": 24,
+      "rules": {
+        "null": 24,
+        "title": 19
+      }
+    },
+    {
+      "arxiv_id": "2507.09147",
+      "pub_key": "2507-09147",
+      "n_entries": 66,
+      "n_candidates": 19,
+      "n_matched": 18,
+      "n_unmatched": 48,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 48,
+        "title": 17
+      }
+    },
+    {
+      "arxiv_id": "2507.08428",
+      "pub_key": "2507-08428",
+      "n_entries": 28,
+      "n_candidates": 15,
+      "n_matched": 15,
+      "n_unmatched": 13,
+      "rules": {
+        "null": 13,
+        "title": 15
+      }
+    },
+    {
+      "arxiv_id": "2507.08902",
+      "pub_key": "2507-08902",
+      "n_entries": 30,
+      "n_candidates": 2,
+      "n_matched": 2,
+      "n_unmatched": 28,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 28
+      }
+    },
+    {
+      "arxiv_id": "2507.11106",
+      "pub_key": "2507-11106",
+      "n_entries": 38,
+      "n_candidates": 13,
+      "n_matched": 5,
+      "n_unmatched": 33,
+      "rules": {
+        "null": 33,
+        "title": 5
+      }
+    },
+    {
+      "arxiv_id": "2507.09174",
+      "pub_key": "2507-09174",
+      "n_entries": 70,
+      "n_candidates": 25,
+      "n_matched": 22,
+      "n_unmatched": 48,
+      "rules": {
+        "null": 48,
+        "title": 22
+      }
+    },
+    {
+      "arxiv_id": "2507.10977",
+      "pub_key": "2507-10977",
+      "n_entries": 45,
+      "n_candidates": 34,
+      "n_matched": 31,
+      "n_unmatched": 14,
+      "rules": {
+        "null": 14,
+        "title": 31
+      }
+    },
+    {
+      "arxiv_id": "2507.08568",
+      "pub_key": "2507-08568",
+      "n_entries": 27,
+      "n_candidates": 8,
+      "n_matched": 7,
+      "n_unmatched": 20,
+      "rules": {
+        "arxiv_url": 5,
+        "null": 20,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.07198",
+      "pub_key": "2507-07198",
+      "n_entries": 89,
+      "n_candidates": 30,
+      "n_matched": 28,
+      "n_unmatched": 61,
+      "rules": {
+        "null": 61,
+        "title": 28
+      }
+    },
+    {
+      "arxiv_id": "2507.11174",
+      "pub_key": "2507-11174",
+      "n_entries": 45,
+      "n_candidates": 35,
+      "n_matched": 0,
+      "n_unmatched": 45,
+      "rules": {
+        "null": 45
+      }
+    },
+    {
+      "arxiv_id": "2507.07194",
+      "pub_key": "2507-07194",
+      "n_entries": 66,
+      "n_candidates": 61,
+      "n_matched": 10,
+      "n_unmatched": 56,
+      "rules": {
+        "arxiv_url": 10,
+        "null": 56
+      }
+    },
+    {
+      "arxiv_id": "2507.08075",
+      "pub_key": "2507-08075",
+      "n_entries": 46,
+      "n_candidates": 20,
+      "n_matched": 2,
+      "n_unmatched": 44,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 44
+      }
+    },
+    {
+      "arxiv_id": "2507.11394",
+      "pub_key": "2507-11394",
+      "n_entries": 117,
+      "n_candidates": 79,
+      "n_matched": 72,
+      "n_unmatched": 45,
+      "rules": {
+        "arxiv_url": 7,
+        "null": 45,
+        "title": 65
+      }
+    },
+    {
+      "arxiv_id": "2507.08466",
+      "pub_key": "2507-08466",
+      "n_entries": 117,
+      "n_candidates": 35,
+      "n_matched": 34,
+      "n_unmatched": 83,
+      "rules": {
+        "arxiv_url": 34,
+        "null": 83
+      }
+    },
+    {
+      "arxiv_id": "2507.09467",
+      "pub_key": "2507-09467",
+      "n_entries": 33,
+      "n_candidates": 8,
+      "n_matched": 0,
+      "n_unmatched": 33,
+      "rules": {
+        "null": 33
+      }
+    },
+    {
+      "arxiv_id": "2507.09543",
+      "pub_key": "2507-09543",
+      "n_entries": 72,
+      "n_candidates": 44,
+      "n_matched": 42,
+      "n_unmatched": 30,
+      "rules": {
+        "arxiv_url": 34,
+        "null": 30,
+        "title": 8
+      }
+    },
+    {
+      "arxiv_id": "2507.10309",
+      "pub_key": "2507-10309",
+      "n_entries": 50,
+      "n_candidates": 30,
+      "n_matched": 27,
+      "n_unmatched": 23,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 23,
+        "title": 25
+      }
+    },
+    {
+      "arxiv_id": "2507.08714",
+      "pub_key": "2507-08714",
+      "n_entries": 12,
+      "n_candidates": 6,
+      "n_matched": 4,
+      "n_unmatched": 8,
+      "rules": {
+        "null": 8,
+        "title": 4
+      }
+    },
+    {
+      "arxiv_id": "2507.07440",
+      "pub_key": "2507-07440",
+      "n_entries": 67,
+      "n_candidates": 22,
+      "n_matched": 20,
+      "n_unmatched": 47,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 47,
+        "title": 19
+      }
+    },
+    {
+      "arxiv_id": "2507.10967",
+      "pub_key": "2507-10967",
+      "n_entries": 24,
+      "n_candidates": 3,
+      "n_matched": 2,
+      "n_unmatched": 22,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 22,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.10233",
+      "pub_key": "2507-10233",
+      "n_entries": 56,
+      "n_candidates": 23,
+      "n_matched": 19,
+      "n_unmatched": 37,
+      "rules": {
+        "null": 37,
+        "title": 19
+      }
+    },
+    {
+      "arxiv_id": "2507.11592",
+      "pub_key": "2507-11592",
+      "n_entries": 36,
+      "n_candidates": 13,
+      "n_matched": 12,
+      "n_unmatched": 24,
+      "rules": {
+        "null": 24,
+        "title": 12
+      }
+    },
+    {
+      "arxiv_id": "2507.11113",
+      "pub_key": "2507-11113",
+      "n_entries": 21,
+      "n_candidates": 4,
+      "n_matched": 2,
+      "n_unmatched": 19,
+      "rules": {
+        "null": 19,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.11626",
+      "pub_key": "2507-11626",
+      "n_entries": 15,
+      "n_candidates": 1,
+      "n_matched": 1,
+      "n_unmatched": 14,
+      "rules": {
+        "null": 14,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.11225",
+      "pub_key": "2507-11225",
+      "n_entries": 61,
+      "n_candidates": 3,
+      "n_matched": 3,
+      "n_unmatched": 58,
+      "rules": {
+        "arxiv_url": 3,
+        "null": 58
+      }
+    },
+    {
+      "arxiv_id": "2507.09084",
+      "pub_key": "2507-09084",
+      "n_entries": 91,
+      "n_candidates": 7,
+      "n_matched": 6,
+      "n_unmatched": 85,
+      "rules": {
+        "arxiv_url": 6,
+        "null": 85
+      }
+    },
+    {
+      "arxiv_id": "2507.07902",
+      "pub_key": "2507-07902",
+      "n_entries": 33,
+      "n_candidates": 17,
+      "n_matched": 17,
+      "n_unmatched": 16,
+      "rules": {
+        "arxiv_url": 10,
+        "null": 16,
+        "title": 7
+      }
+    },
+    {
+      "arxiv_id": "2507.07342",
+      "pub_key": "2507-07342",
+      "n_entries": 12,
+      "n_candidates": 9,
+      "n_matched": 8,
+      "n_unmatched": 4,
+      "rules": {
+        "null": 4,
+        "title": 8
+      }
+    },
+    {
+      "arxiv_id": "2507.08477",
+      "pub_key": "2507-08477",
+      "n_entries": 38,
+      "n_candidates": 29,
+      "n_matched": 29,
+      "n_unmatched": 9,
+      "rules": {
+        "arxiv_url": 21,
+        "null": 9,
+        "title": 8
+      }
+    },
+    {
+      "arxiv_id": "2507.10356",
+      "pub_key": "2507-10356",
+      "n_entries": 34,
+      "n_candidates": 29,
+      "n_matched": 30,
+      "n_unmatched": 4,
+      "rules": {
+        "arxiv_url": 4,
+        "null": 4,
+        "title": 26
+      }
+    },
+    {
+      "arxiv_id": "2507.08489",
+      "pub_key": "2507-08489",
+      "n_entries": 19,
+      "n_candidates": 12,
+      "n_matched": 10,
+      "n_unmatched": 9,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 9,
+        "title": 8
+      }
+    },
+    {
+      "arxiv_id": "2507.09432",
+      "pub_key": "2507-09432",
+      "n_entries": 28,
+      "n_candidates": 4,
+      "n_matched": 4,
+      "n_unmatched": 24,
+      "rules": {
+        "null": 24,
+        "title": 4
+      }
+    },
+    {
+      "arxiv_id": "2507.10132",
+      "pub_key": "2507-10132",
+      "n_entries": 54,
+      "n_candidates": 13,
+      "n_matched": 11,
+      "n_unmatched": 43,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 43,
+        "title": 9
+      }
+    },
+    {
+      "arxiv_id": "2507.10151",
+      "pub_key": "2507-10151",
+      "n_entries": 18,
+      "n_candidates": 1,
+      "n_matched": 0,
+      "n_unmatched": 18,
+      "rules": {
+        "null": 18
+      }
+    },
+    {
+      "arxiv_id": "2507.10731",
+      "pub_key": "2507-10731",
+      "n_entries": 36,
+      "n_candidates": 8,
+      "n_matched": 5,
+      "n_unmatched": 31,
+      "rules": {
+        "doi": 1,
+        "null": 31,
+        "title": 4
+      }
+    },
+    {
+      "arxiv_id": "2507.07717",
+      "pub_key": "2507-07717",
+      "n_entries": 44,
+      "n_candidates": 15,
+      "n_matched": 9,
+      "n_unmatched": 35,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 35,
+        "title": 8
+      }
+    },
+    {
+      "arxiv_id": "2507.09642",
+      "pub_key": "2507-09642",
+      "n_entries": 141,
+      "n_candidates": 12,
+      "n_matched": 9,
+      "n_unmatched": 132,
+      "rules": {
+        "doi": 1,
+        "null": 132,
+        "title": 8
+      }
+    },
+    {
+      "arxiv_id": "2507.07515",
+      "pub_key": "2507-07515",
+      "n_entries": 51,
+      "n_candidates": 28,
+      "n_matched": 27,
+      "n_unmatched": 24,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 24,
+        "title": 26
+      }
+    },
+    {
+      "arxiv_id": "2507.11396",
+      "pub_key": "2507-11396",
+      "n_entries": 45,
+      "n_candidates": 9,
+      "n_matched": 9,
+      "n_unmatched": 36,
+      "rules": {
+        "null": 36,
+        "title": 9
+      }
+    },
+    {
+      "arxiv_id": "2507.07874",
+      "pub_key": "2507-07874",
+      "n_entries": 41,
+      "n_candidates": 4,
+      "n_matched": 4,
+      "n_unmatched": 37,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 37,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.09027",
+      "pub_key": "2507-09027",
+      "n_entries": 55,
+      "n_candidates": 9,
+      "n_matched": 8,
+      "n_unmatched": 47,
+      "rules": {
+        "null": 47,
+        "title": 8
+      }
+    },
+    {
+      "arxiv_id": "2507.09621",
+      "pub_key": "2507-09621",
+      "n_entries": 86,
+      "n_candidates": 10,
+      "n_matched": 8,
+      "n_unmatched": 78,
+      "rules": {
+        "null": 78,
+        "title": 8
+      }
+    },
+    {
+      "arxiv_id": "2507.09781",
+      "pub_key": "2507-09781",
+      "n_entries": 61,
+      "n_candidates": 48,
+      "n_matched": 42,
+      "n_unmatched": 19,
+      "rules": {
+        "arxiv_url": 9,
+        "doi": 1,
+        "null": 19,
+        "title": 32
+      }
+    },
+    {
+      "arxiv_id": "2507.10438",
+      "pub_key": "2507-10438",
+      "n_entries": 16,
+      "n_candidates": 13,
+      "n_matched": 0,
+      "n_unmatched": 16,
+      "rules": {
+        "null": 16
+      }
+    },
+    {
+      "arxiv_id": "2507.09810",
+      "pub_key": "2507-09810",
+      "n_entries": 128,
+      "n_candidates": 13,
+      "n_matched": 13,
+      "n_unmatched": 115,
+      "rules": {
+        "null": 115,
+        "title": 13
+      }
+    },
+    {
+      "arxiv_id": "2507.08565",
+      "pub_key": "2507-08565",
+      "n_entries": 103,
+      "n_candidates": 71,
+      "n_matched": 61,
+      "n_unmatched": 42,
+      "rules": {
+        "null": 42,
+        "title": 61
+      }
+    },
+    {
+      "arxiv_id": "2507.08729",
+      "pub_key": "2507-08729",
+      "n_entries": 39,
+      "n_candidates": 22,
+      "n_matched": 19,
+      "n_unmatched": 20,
+      "rules": {
+        "arxiv_url": 6,
+        "null": 20,
+        "title": 13
+      }
+    },
+    {
+      "arxiv_id": "2507.10170",
+      "pub_key": "2507-10170",
+      "n_entries": 12,
+      "n_candidates": 4,
+      "n_matched": 3,
+      "n_unmatched": 9,
+      "rules": {
+        "null": 9,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.06786",
+      "pub_key": "2507-06786",
+      "n_entries": 75,
+      "n_candidates": 24,
+      "n_matched": 16,
+      "n_unmatched": 59,
+      "rules": {
+        "arxiv_url": 3,
+        "null": 59,
+        "title": 13
+      }
+    },
+    {
+      "arxiv_id": "2507.08570",
+      "pub_key": "2507-08570",
+      "n_entries": 33,
+      "n_candidates": 26,
+      "n_matched": 21,
+      "n_unmatched": 12,
+      "rules": {
+        "arxiv_url": 5,
+        "null": 12,
+        "title": 16
+      }
+    },
+    {
+      "arxiv_id": "2507.09143",
+      "pub_key": "2507-09143",
+      "n_entries": 88,
+      "n_candidates": 29,
+      "n_matched": 37,
+      "n_unmatched": 51,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 51,
+        "title": 35
+      }
+    },
+    {
+      "arxiv_id": "2507.10735",
+      "pub_key": "2507-10735",
+      "n_entries": 13,
+      "n_candidates": 2,
+      "n_matched": 0,
+      "n_unmatched": 13,
+      "rules": {
+        "null": 13
+      }
+    },
+    {
+      "arxiv_id": "2507.06913",
+      "pub_key": "2507-06913",
+      "n_entries": 49,
+      "n_candidates": 21,
+      "n_matched": 9,
+      "n_unmatched": 40,
+      "rules": {
+        "null": 40,
+        "title": 9
+      }
+    },
+    {
+      "arxiv_id": "2507.10961",
+      "pub_key": "2507-10961",
+      "n_entries": 48,
+      "n_candidates": 36,
+      "n_matched": 36,
+      "n_unmatched": 12,
+      "rules": {
+        "arxiv_url": 14,
+        "null": 12,
+        "title": 22
+      }
+    },
+    {
+      "arxiv_id": "2507.07801",
+      "pub_key": "2507-07801",
+      "n_entries": 17,
+      "n_candidates": 2,
+      "n_matched": 1,
+      "n_unmatched": 16,
+      "rules": {
+        "null": 16,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.09858",
+      "pub_key": "2507-09858",
+      "n_entries": 25,
+      "n_candidates": 7,
+      "n_matched": 4,
+      "n_unmatched": 21,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 21,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.11402",
+      "pub_key": "2507-11402",
+      "n_entries": 31,
+      "n_candidates": 6,
+      "n_matched": 4,
+      "n_unmatched": 27,
+      "rules": {
+        "doi": 1,
+        "null": 27,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.08439",
+      "pub_key": "2507-08439",
+      "n_entries": 55,
+      "n_candidates": 24,
+      "n_matched": 19,
+      "n_unmatched": 36,
+      "rules": {
+        "null": 36,
+        "title": 19
+      }
+    },
+    {
+      "arxiv_id": "2507.10262",
+      "pub_key": "2507-10262",
+      "n_entries": 50,
+      "n_candidates": 11,
+      "n_matched": 10,
+      "n_unmatched": 40,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 40,
+        "title": 9
+      }
+    },
+    {
+      "arxiv_id": "2507.10974",
+      "pub_key": "2507-10974",
+      "n_entries": 86,
+      "n_candidates": 5,
+      "n_matched": 5,
+      "n_unmatched": 81,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 81,
+        "title": 4
+      }
+    },
+    {
+      "arxiv_id": "2507.06897",
+      "pub_key": "2507-06897",
+      "n_entries": 48,
+      "n_candidates": 16,
+      "n_matched": 11,
+      "n_unmatched": 37,
+      "rules": {
+        "null": 37,
+        "title": 11
+      }
+    },
+    {
+      "arxiv_id": "2507.07676",
+      "pub_key": "2507-07676",
+      "n_entries": 67,
+      "n_candidates": 45,
+      "n_matched": 40,
+      "n_unmatched": 27,
+      "rules": {
+        "arxiv_url": 5,
+        "null": 27,
+        "title": 35
+      }
+    },
+    {
+      "arxiv_id": "2507.09446",
+      "pub_key": "2507-09446",
+      "n_entries": 50,
+      "n_candidates": 28,
+      "n_matched": 25,
+      "n_unmatched": 25,
+      "rules": {
+        "arxiv_url": 6,
+        "null": 25,
+        "title": 19
+      }
+    },
+    {
+      "arxiv_id": "2507.09638",
+      "pub_key": "2507-09638",
+      "n_entries": 35,
+      "n_candidates": 13,
+      "n_matched": 13,
+      "n_unmatched": 22,
+      "rules": {
+        "arxiv_url": 9,
+        "null": 22,
+        "title": 4
+      }
+    },
+    {
+      "arxiv_id": "2507.09551",
+      "pub_key": "2507-09551",
+      "n_entries": 52,
+      "n_candidates": 43,
+      "n_matched": 38,
+      "n_unmatched": 14,
+      "rules": {
+        "null": 14,
+        "title": 38
+      }
+    },
+    {
+      "arxiv_id": "2507.10522",
+      "pub_key": "2507-10522",
+      "n_entries": 18,
+      "n_candidates": 14,
+      "n_matched": 14,
+      "n_unmatched": 4,
+      "rules": {
+        "arxiv_url": 10,
+        "null": 4,
+        "title": 4
+      }
+    },
+    {
+      "arxiv_id": "2507.11352",
+      "pub_key": "2507-11352",
+      "n_entries": 25,
+      "n_candidates": 13,
+      "n_matched": 12,
+      "n_unmatched": 13,
+      "rules": {
+        "arxiv_url": 6,
+        "null": 13,
+        "title": 6
+      }
+    },
+    {
+      "arxiv_id": "2507.06850",
+      "pub_key": "2507-06850",
+      "n_entries": 57,
+      "n_candidates": 19,
+      "n_matched": 19,
+      "n_unmatched": 38,
+      "rules": {
+        "arxiv_url": 13,
+        "null": 38,
+        "title": 6
+      }
+    },
+    {
+      "arxiv_id": "2507.08734",
+      "pub_key": "2507-08734",
+      "n_entries": 25,
+      "n_candidates": 14,
+      "n_matched": 11,
+      "n_unmatched": 14,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 14,
+        "title": 9
+      }
+    },
+    {
+      "arxiv_id": "2507.06909",
+      "pub_key": "2507-06909",
+      "n_entries": 24,
+      "n_candidates": 16,
+      "n_matched": 2,
+      "n_unmatched": 22,
+      "rules": {
+        "null": 22,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.06692",
+      "pub_key": "2507-06692",
+      "n_entries": 31,
+      "n_candidates": 7,
+      "n_matched": 0,
+      "n_unmatched": 31,
+      "rules": {
+        "null": 31
+      }
+    },
+    {
+      "arxiv_id": "2507.10535",
+      "pub_key": "2507-10535",
+      "n_entries": 65,
+      "n_candidates": 61,
+      "n_matched": 51,
+      "n_unmatched": 14,
+      "rules": {
+        "arxiv_url": 28,
+        "doi": 2,
+        "null": 14,
+        "title": 21
+      }
+    },
+    {
+      "arxiv_id": "2507.09966",
+      "pub_key": "2507-09966",
+      "n_entries": 82,
+      "n_candidates": 31,
+      "n_matched": 15,
+      "n_unmatched": 67,
+      "rules": {
+        "doi": 14,
+        "null": 67,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.09567",
+      "pub_key": "2507-09567",
+      "n_entries": 20,
+      "n_candidates": 11,
+      "n_matched": 10,
+      "n_unmatched": 10,
+      "rules": {
+        "null": 10,
+        "title": 10
+      }
+    },
+    {
+      "arxiv_id": "2507.07577",
+      "pub_key": "2507-07577",
+      "n_entries": 89,
+      "n_candidates": 10,
+      "n_matched": 14,
+      "n_unmatched": 75,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 75,
+        "title": 13
+      }
+    },
+    {
+      "arxiv_id": "2507.07517",
+      "pub_key": "2507-07517",
+      "n_entries": 26,
+      "n_candidates": 5,
+      "n_matched": 5,
+      "n_unmatched": 21,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 21,
+        "title": 4
+      }
+    },
+    {
+      "arxiv_id": "2507.09825",
+      "pub_key": "2507-09825",
+      "n_entries": 34,
+      "n_candidates": 3,
+      "n_matched": 2,
+      "n_unmatched": 32,
+      "rules": {
+        "null": 32,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.07579",
+      "pub_key": "2507-07579",
+      "n_entries": 36,
+      "n_candidates": 15,
+      "n_matched": 15,
+      "n_unmatched": 21,
+      "rules": {
+        "arxiv_url": 5,
+        "null": 21,
+        "title": 10
+      }
+    },
+    {
+      "arxiv_id": "2507.09814",
+      "pub_key": "2507-09814",
+      "n_entries": 99,
+      "n_candidates": 16,
+      "n_matched": 16,
+      "n_unmatched": 83,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 83,
+        "title": 15
+      }
+    },
+    {
+      "arxiv_id": "2507.09076",
+      "pub_key": "2507-09076",
+      "n_entries": 33,
+      "n_candidates": 18,
+      "n_matched": 18,
+      "n_unmatched": 15,
+      "rules": {
+        "arxiv_url": 17,
+        "null": 15,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.09251",
+      "pub_key": "2507-09251",
+      "n_entries": 54,
+      "n_candidates": 5,
+      "n_matched": 4,
+      "n_unmatched": 50,
+      "rules": {
+        "arxiv_url": 3,
+        "null": 50,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.11640",
+      "pub_key": "2507-11640",
+      "n_entries": 39,
+      "n_candidates": 19,
+      "n_matched": 17,
+      "n_unmatched": 22,
+      "rules": {
+        "doi": 4,
+        "null": 22,
+        "title": 13
+      }
+    },
+    {
+      "arxiv_id": "2507.06762",
+      "pub_key": "2507-06762",
+      "n_entries": 25,
+      "n_candidates": 5,
+      "n_matched": 5,
+      "n_unmatched": 20,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 20,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.11608",
+      "pub_key": "2507-11608",
+      "n_entries": 101,
+      "n_candidates": 3,
+      "n_matched": 2,
+      "n_unmatched": 99,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 99,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.10912",
+      "pub_key": "2507-10912",
+      "n_entries": 65,
+      "n_candidates": 15,
+      "n_matched": 14,
+      "n_unmatched": 51,
+      "rules": {
+        "arxiv_url": 3,
+        "null": 51,
+        "title": 11
+      }
+    },
+    {
+      "arxiv_id": "2507.09460",
+      "pub_key": "2507-09460",
+      "n_entries": 25,
+      "n_candidates": 1,
+      "n_matched": 1,
+      "n_unmatched": 24,
+      "rules": {
+        "null": 24,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.08630",
+      "pub_key": "2507-08630",
+      "n_entries": 54,
+      "n_candidates": 20,
+      "n_matched": 17,
+      "n_unmatched": 37,
+      "rules": {
+        "arxiv_url": 7,
+        "null": 37,
+        "title": 10
+      }
+    },
+    {
+      "arxiv_id": "2507.08281",
+      "pub_key": "2507-08281",
+      "n_entries": 17,
+      "n_candidates": 1,
+      "n_matched": 1,
+      "n_unmatched": 16,
+      "rules": {
+        "doi": 1,
+        "null": 16
+      }
+    },
+    {
+      "arxiv_id": "2507.07001",
+      "pub_key": "2507-07001",
+      "n_entries": 44,
+      "n_candidates": 15,
+      "n_matched": 2,
+      "n_unmatched": 42,
+      "rules": {
+        "null": 42,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.08433",
+      "pub_key": "2507-08433",
+      "n_entries": 27,
+      "n_candidates": 12,
+      "n_matched": 5,
+      "n_unmatched": 22,
+      "rules": {
+        "null": 22,
+        "title": 5
+      }
+    },
+    {
+      "arxiv_id": "2507.07921",
+      "pub_key": "2507-07921",
+      "n_entries": 75,
+      "n_candidates": 51,
+      "n_matched": 50,
+      "n_unmatched": 25,
+      "rules": {
+        "arxiv_url": 15,
+        "doi": 4,
+        "null": 25,
+        "title": 31
+      }
+    },
+    {
+      "arxiv_id": "2507.11218",
+      "pub_key": "2507-11218",
+      "n_entries": 20,
+      "n_candidates": 9,
+      "n_matched": 1,
+      "n_unmatched": 19,
+      "rules": {
+        "null": 19,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.10818",
+      "pub_key": "2507-10818",
+      "n_entries": 52,
+      "n_candidates": 22,
+      "n_matched": 20,
+      "n_unmatched": 32,
+      "rules": {
+        "arxiv_url": 6,
+        "null": 32,
+        "title": 14
+      }
+    },
+    {
+      "arxiv_id": "2507.10658",
+      "pub_key": "2507-10658",
+      "n_entries": 78,
+      "n_candidates": 55,
+      "n_matched": 52,
+      "n_unmatched": 26,
+      "rules": {
+        "doi": 1,
+        "null": 26,
+        "title": 51
+      }
+    },
+    {
+      "arxiv_id": "2507.08562",
+      "pub_key": "2507-08562",
+      "n_entries": 17,
+      "n_candidates": 10,
+      "n_matched": 6,
+      "n_unmatched": 11,
+      "rules": {
+        "null": 11,
+        "title": 6
+      }
+    },
+    {
+      "arxiv_id": "2507.08207",
+      "pub_key": "2507-08207",
+      "n_entries": 18,
+      "n_candidates": 14,
+      "n_matched": 12,
+      "n_unmatched": 6,
+      "rules": {
+        "arxiv_url": 5,
+        "null": 6,
+        "title": 7
+      }
+    },
+    {
+      "arxiv_id": "2507.07486",
+      "pub_key": "2507-07486",
+      "n_entries": 7,
+      "n_candidates": 3,
+      "n_matched": 3,
+      "n_unmatched": 4,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 4,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.11522",
+      "pub_key": "2507-11522",
+      "n_entries": 24,
+      "n_candidates": 14,
+      "n_matched": 5,
+      "n_unmatched": 19,
+      "rules": {
+        "null": 19,
+        "title": 5
+      }
+    },
+    {
+      "arxiv_id": "2507.08268",
+      "pub_key": "2507-08268",
+      "n_entries": 84,
+      "n_candidates": 19,
+      "n_matched": 21,
+      "n_unmatched": 63,
+      "rules": {
+        "arxiv_url": 13,
+        "null": 63,
+        "title": 8
+      }
+    },
+    {
+      "arxiv_id": "2507.09313",
+      "pub_key": "2507-09313",
+      "n_entries": 33,
+      "n_candidates": 23,
+      "n_matched": 22,
+      "n_unmatched": 11,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 11,
+        "title": 21
+      }
+    },
+    {
+      "arxiv_id": "2507.10678",
+      "pub_key": "2507-10678",
+      "n_entries": 26,
+      "n_candidates": 9,
+      "n_matched": 9,
+      "n_unmatched": 17,
+      "rules": {
+        "arxiv_url": 7,
+        "null": 17,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.10064",
+      "pub_key": "2507-10064",
+      "n_entries": 67,
+      "n_candidates": 1,
+      "n_matched": 1,
+      "n_unmatched": 66,
+      "rules": {
+        "null": 66,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.10464",
+      "pub_key": "2507-10464",
+      "n_entries": 34,
+      "n_candidates": 31,
+      "n_matched": 30,
+      "n_unmatched": 4,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 4,
+        "title": 29
+      }
+    },
+    {
+      "arxiv_id": "2507.09780",
+      "pub_key": "2507-09780",
+      "n_entries": 22,
+      "n_candidates": 9,
+      "n_matched": 9,
+      "n_unmatched": 13,
+      "rules": {
+        "null": 13,
+        "title": 9
+      }
+    },
+    {
+      "arxiv_id": "2507.09808",
+      "pub_key": "2507-09808",
+      "n_entries": 33,
+      "n_candidates": 11,
+      "n_matched": 9,
+      "n_unmatched": 24,
+      "rules": {
+        "arxiv_url": 3,
+        "null": 24,
+        "title": 6
+      }
+    },
+    {
+      "arxiv_id": "2507.09185",
+      "pub_key": "2507-09185",
+      "n_entries": 42,
+      "n_candidates": 33,
+      "n_matched": 32,
+      "n_unmatched": 10,
+      "rules": {
+        "arxiv_url": 11,
+        "null": 10,
+        "title": 21
+      }
+    },
+    {
+      "arxiv_id": "2507.10419",
+      "pub_key": "2507-10419",
+      "n_entries": 126,
+      "n_candidates": 84,
+      "n_matched": 83,
+      "n_unmatched": 43,
+      "rules": {
+        "arxiv_url": 17,
+        "null": 43,
+        "title": 66
+      }
+    },
+    {
+      "arxiv_id": "2507.09963",
+      "pub_key": "2507-09963",
+      "n_entries": 42,
+      "n_candidates": 26,
+      "n_matched": 27,
+      "n_unmatched": 15,
+      "rules": {
+        "arxiv_url": 3,
+        "null": 15,
+        "title": 24
+      }
+    },
+    {
+      "arxiv_id": "2507.07765",
+      "pub_key": "2507-07765",
+      "n_entries": 53,
+      "n_candidates": 19,
+      "n_matched": 16,
+      "n_unmatched": 37,
+      "rules": {
+        "null": 37,
+        "title": 16
+      }
+    },
+    {
+      "arxiv_id": "2507.09752",
+      "pub_key": "2507-09752",
+      "n_entries": 19,
+      "n_candidates": 6,
+      "n_matched": 3,
+      "n_unmatched": 16,
+      "rules": {
+        "arxiv_url": 3,
+        "null": 16
+      }
+    },
+    {
+      "arxiv_id": "2507.10691",
+      "pub_key": "2507-10691",
+      "n_entries": 42,
+      "n_candidates": 14,
+      "n_matched": 12,
+      "n_unmatched": 30,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 30,
+        "title": 10
+      }
+    },
+    {
+      "arxiv_id": "2507.08231",
+      "pub_key": "2507-08231",
+      "n_entries": 46,
+      "n_candidates": 6,
+      "n_matched": 6,
+      "n_unmatched": 40,
+      "rules": {
+        "arxiv_url": 1,
+        "doi": 1,
+        "null": 40,
+        "title": 4
+      }
+    },
+    {
+      "arxiv_id": "2507.06942",
+      "pub_key": "2507-06942",
+      "n_entries": 14,
+      "n_candidates": 3,
+      "n_matched": 1,
+      "n_unmatched": 13,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 13
+      }
+    },
+    {
+      "arxiv_id": "2507.11086",
+      "pub_key": "2507-11086",
+      "n_entries": 50,
+      "n_candidates": 16,
+      "n_matched": 16,
+      "n_unmatched": 34,
+      "rules": {
+        "arxiv_url": 13,
+        "null": 34,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.08113",
+      "pub_key": "2507-08113",
+      "n_entries": 32,
+      "n_candidates": 3,
+      "n_matched": 1,
+      "n_unmatched": 31,
+      "rules": {
+        "null": 31,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.09910",
+      "pub_key": "2507-09910",
+      "n_entries": 55,
+      "n_candidates": 45,
+      "n_matched": 44,
+      "n_unmatched": 11,
+      "rules": {
+        "arxiv_url": 25,
+        "null": 11,
+        "title": 19
+      }
+    },
+    {
+      "arxiv_id": "2507.09171",
+      "pub_key": "2507-09171",
+      "n_entries": 40,
+      "n_candidates": 38,
+      "n_matched": 36,
+      "n_unmatched": 4,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 4,
+        "title": 34
+      }
+    },
+    {
+      "arxiv_id": "2507.10278",
+      "pub_key": "2507-10278",
+      "n_entries": 39,
+      "n_candidates": 13,
+      "n_matched": 15,
+      "n_unmatched": 24,
+      "rules": {
+        "null": 24,
+        "title": 15
+      }
+    },
+    {
+      "arxiv_id": "2507.07402",
+      "pub_key": "2507-07402",
+      "n_entries": 49,
+      "n_candidates": 29,
+      "n_matched": 20,
+      "n_unmatched": 29,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 29,
+        "title": 19
+      }
+    },
+    {
+      "arxiv_id": "2507.11040",
+      "pub_key": "2507-11040",
+      "n_entries": 47,
+      "n_candidates": 35,
+      "n_matched": 34,
+      "n_unmatched": 13,
+      "rules": {
+        "null": 13,
+        "title": 34
+      }
+    },
+    {
+      "arxiv_id": "2507.10026",
+      "pub_key": "2507-10026",
+      "n_entries": 44,
+      "n_candidates": 33,
+      "n_matched": 27,
+      "n_unmatched": 17,
+      "rules": {
+        "arxiv_url": 6,
+        "null": 17,
+        "title": 21
+      }
+    },
+    {
+      "arxiv_id": "2507.08354",
+      "pub_key": "2507-08354",
+      "n_entries": 18,
+      "n_candidates": 2,
+      "n_matched": 2,
+      "n_unmatched": 16,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 16
+      }
+    },
+    {
+      "arxiv_id": "2507.09604",
+      "pub_key": "2507-09604",
+      "n_entries": 26,
+      "n_candidates": 10,
+      "n_matched": 0,
+      "n_unmatched": 26,
+      "rules": {
+        "null": 26
+      }
+    },
+    {
+      "arxiv_id": "2507.11379",
+      "pub_key": "2507-11379",
+      "n_entries": 118,
+      "n_candidates": 32,
+      "n_matched": 0,
+      "n_unmatched": 118,
+      "rules": {
+        "null": 118
+      }
+    },
+    {
+      "arxiv_id": "2507.06993",
+      "pub_key": "2507-06993",
+      "n_entries": 38,
+      "n_candidates": 23,
+      "n_matched": 24,
+      "n_unmatched": 14,
+      "rules": {
+        "arxiv_url": 7,
+        "null": 14,
+        "title": 17
+      }
+    },
+    {
+      "arxiv_id": "2507.08168",
+      "pub_key": "2507-08168",
+      "n_entries": 92,
+      "n_candidates": 63,
+      "n_matched": 0,
+      "n_unmatched": 92,
+      "rules": {
+        "null": 92
+      }
+    },
+    {
+      "arxiv_id": "2507.07351",
+      "pub_key": "2507-07351",
+      "n_entries": 62,
+      "n_candidates": 16,
+      "n_matched": 17,
+      "n_unmatched": 45,
+      "rules": {
+        "arxiv_url": 6,
+        "null": 45,
+        "title": 11
+      }
+    },
+    {
+      "arxiv_id": "2507.10482",
+      "pub_key": "2507-10482",
+      "n_entries": 48,
+      "n_candidates": 7,
+      "n_matched": 6,
+      "n_unmatched": 42,
+      "rules": {
+        "null": 42,
+        "title": 6
+      }
+    },
+    {
+      "arxiv_id": "2507.11188",
+      "pub_key": "2507-11188",
+      "n_entries": 58,
+      "n_candidates": 42,
+      "n_matched": 35,
+      "n_unmatched": 23,
+      "rules": {
+        "doi": 1,
+        "null": 23,
+        "title": 34
+      }
+    },
+    {
+      "arxiv_id": "2507.06917",
+      "pub_key": "2507-06917",
+      "n_entries": 27,
+      "n_candidates": 15,
+      "n_matched": 15,
+      "n_unmatched": 12,
+      "rules": {
+        "arxiv_url": 8,
+        "null": 12,
+        "title": 7
+      }
+    },
+    {
+      "arxiv_id": "2507.09839",
+      "pub_key": "2507-09839",
+      "n_entries": 71,
+      "n_candidates": 50,
+      "n_matched": 52,
+      "n_unmatched": 19,
+      "rules": {
+        "arxiv_url": 28,
+        "null": 19,
+        "title": 24
+      }
+    },
+    {
+      "arxiv_id": "2507.06864",
+      "pub_key": "2507-06864",
+      "n_entries": 32,
+      "n_candidates": 2,
+      "n_matched": 2,
+      "n_unmatched": 30,
+      "rules": {
+        "null": 30,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.09519",
+      "pub_key": "2507-09519",
+      "n_entries": 35,
+      "n_candidates": 20,
+      "n_matched": 20,
+      "n_unmatched": 15,
+      "rules": {
+        "null": 15,
+        "title": 20
+      }
+    },
+    {
+      "arxiv_id": "2507.10996",
+      "pub_key": "2507-10996",
+      "n_entries": 42,
+      "n_candidates": 24,
+      "n_matched": 21,
+      "n_unmatched": 21,
+      "rules": {
+        "arxiv_url": 5,
+        "null": 21,
+        "title": 16
+      }
+    },
+    {
+      "arxiv_id": "2507.08697",
+      "pub_key": "2507-08697",
+      "n_entries": 49,
+      "n_candidates": 5,
+      "n_matched": 4,
+      "n_unmatched": 45,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 45,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.07129",
+      "pub_key": "2507-07129",
+      "n_entries": 22,
+      "n_candidates": 16,
+      "n_matched": 16,
+      "n_unmatched": 6,
+      "rules": {
+        "arxiv_url": 6,
+        "null": 6,
+        "title": 10
+      }
+    },
+    {
+      "arxiv_id": "2507.08055",
+      "pub_key": "2507-08055",
+      "n_entries": 26,
+      "n_candidates": 5,
+      "n_matched": 5,
+      "n_unmatched": 21,
+      "rules": {
+        "arxiv_url": 5,
+        "null": 21
+      }
+    },
+    {
+      "arxiv_id": "2507.07718",
+      "pub_key": "2507-07718",
+      "n_entries": 40,
+      "n_candidates": 1,
+      "n_matched": 1,
+      "n_unmatched": 39,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 39
+      }
+    },
+    {
+      "arxiv_id": "2507.10497",
+      "pub_key": "2507-10497",
+      "n_entries": 24,
+      "n_candidates": 18,
+      "n_matched": 16,
+      "n_unmatched": 8,
+      "rules": {
+        "arxiv_url": 4,
+        "null": 8,
+        "title": 12
+      }
+    },
+    {
+      "arxiv_id": "2507.09228",
+      "pub_key": "2507-09228",
+      "n_entries": 89,
+      "n_candidates": 64,
+      "n_matched": 54,
+      "n_unmatched": 35,
+      "rules": {
+        "arxiv_url": 11,
+        "null": 35,
+        "title": 43
+      }
+    },
+    {
+      "arxiv_id": "2507.09408",
+      "pub_key": "2507-09408",
+      "n_entries": 16,
+      "n_candidates": 6,
+      "n_matched": 6,
+      "n_unmatched": 10,
+      "rules": {
+        "null": 10,
+        "title": 6
+      }
+    },
+    {
+      "arxiv_id": "2507.10092",
+      "pub_key": "2507-10092",
+      "n_entries": 50,
+      "n_candidates": 30,
+      "n_matched": 28,
+      "n_unmatched": 22,
+      "rules": {
+        "null": 22,
+        "title": 28
+      }
+    },
+    {
+      "arxiv_id": "2507.07321",
+      "pub_key": "2507-07321",
+      "n_entries": 40,
+      "n_candidates": 28,
+      "n_matched": 19,
+      "n_unmatched": 21,
+      "rules": {
+        "doi": 10,
+        "null": 21,
+        "title": 9
+      }
+    },
+    {
+      "arxiv_id": "2507.10475",
+      "pub_key": "2507-10475",
+      "n_entries": 20,
+      "n_candidates": 9,
+      "n_matched": 9,
+      "n_unmatched": 11,
+      "rules": {
+        "arxiv_url": 6,
+        "null": 11,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.11644",
+      "pub_key": "2507-11644",
+      "n_entries": 6,
+      "n_candidates": 1,
+      "n_matched": 0,
+      "n_unmatched": 6,
+      "rules": {
+        "null": 6
+      }
+    },
+    {
+      "arxiv_id": "2507.07774",
+      "pub_key": "2507-07774",
+      "n_entries": 23,
+      "n_candidates": 14,
+      "n_matched": 9,
+      "n_unmatched": 14,
+      "rules": {
+        "doi": 1,
+        "null": 14,
+        "title": 8
+      }
+    },
+    {
+      "arxiv_id": "2507.08008",
+      "pub_key": "2507-08008",
+      "n_entries": 9,
+      "n_candidates": 2,
+      "n_matched": 0,
+      "n_unmatched": 9,
+      "rules": {
+        "null": 9
+      }
+    },
+    {
+      "arxiv_id": "2507.08134",
+      "pub_key": "2507-08134",
+      "n_entries": 47,
+      "n_candidates": 3,
+      "n_matched": 3,
+      "n_unmatched": 44,
+      "rules": {
+        "null": 44,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.08499",
+      "pub_key": "2507-08499",
+      "n_entries": 23,
+      "n_candidates": 8,
+      "n_matched": 8,
+      "n_unmatched": 15,
+      "rules": {
+        "arxiv_url": 3,
+        "null": 15,
+        "title": 5
+      }
+    },
+    {
+      "arxiv_id": "2507.08474",
+      "pub_key": "2507-08474",
+      "n_entries": 160,
+      "n_candidates": 15,
+      "n_matched": 15,
+      "n_unmatched": 145,
+      "rules": {
+        "null": 145,
+        "title": 15
+      }
+    },
+    {
+      "arxiv_id": "2507.07228",
+      "pub_key": "2507-07228",
+      "n_entries": 63,
+      "n_candidates": 20,
+      "n_matched": 9,
+      "n_unmatched": 54,
+      "rules": {
+        "null": 54,
+        "title": 9
+      }
+    },
+    {
+      "arxiv_id": "2507.06717",
+      "pub_key": "2507-06717",
+      "n_entries": 30,
+      "n_candidates": 13,
+      "n_matched": 10,
+      "n_unmatched": 20,
+      "rules": {
+        "null": 20,
+        "title": 10
+      }
+    },
+    {
+      "arxiv_id": "2507.10714",
+      "pub_key": "2507-10714",
+      "n_entries": 41,
+      "n_candidates": 9,
+      "n_matched": 12,
+      "n_unmatched": 29,
+      "rules": {
+        "arxiv_url": 3,
+        "null": 29,
+        "title": 9
+      }
+    },
+    {
+      "arxiv_id": "2507.10701",
+      "pub_key": "2507-10701",
+      "n_entries": 51,
+      "n_candidates": 23,
+      "n_matched": 19,
+      "n_unmatched": 32,
+      "rules": {
+        "arxiv_url": 13,
+        "doi": 1,
+        "null": 32,
+        "title": 5
+      }
+    },
+    {
+      "arxiv_id": "2507.06741",
+      "pub_key": "2507-06741",
+      "n_entries": 7,
+      "n_candidates": 5,
+      "n_matched": 5,
+      "n_unmatched": 2,
+      "rules": {
+        "null": 2,
+        "title": 5
+      }
+    },
+    {
+      "arxiv_id": "2507.08526",
+      "pub_key": "2507-08526",
+      "n_entries": 41,
+      "n_candidates": 18,
+      "n_matched": 13,
+      "n_unmatched": 28,
+      "rules": {
+        "null": 28,
+        "title": 13
+      }
+    },
+    {
+      "arxiv_id": "2507.09414",
+      "pub_key": "2507-09414",
+      "n_entries": 44,
+      "n_candidates": 11,
+      "n_matched": 11,
+      "n_unmatched": 33,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 33,
+        "title": 10
+      }
+    },
+    {
+      "arxiv_id": "2507.09527",
+      "pub_key": "2507-09527",
+      "n_entries": 44,
+      "n_candidates": 4,
+      "n_matched": 4,
+      "n_unmatched": 40,
+      "rules": {
+        "null": 40,
+        "title": 4
+      }
+    },
+    {
+      "arxiv_id": "2507.10520",
+      "pub_key": "2507-10520",
+      "n_entries": 46,
+      "n_candidates": 28,
+      "n_matched": 28,
+      "n_unmatched": 18,
+      "rules": {
+        "null": 18,
+        "title": 28
+      }
+    },
+    {
+      "arxiv_id": "2507.08903",
+      "pub_key": "2507-08903",
+      "n_entries": 22,
+      "n_candidates": 17,
+      "n_matched": 16,
+      "n_unmatched": 6,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 6,
+        "title": 15
+      }
+    },
+    {
+      "arxiv_id": "2507.08942",
+      "pub_key": "2507-08942",
+      "n_entries": 84,
+      "n_candidates": 57,
+      "n_matched": 47,
+      "n_unmatched": 37,
+      "rules": {
+        "doi": 2,
+        "null": 37,
+        "title": 45
+      }
+    },
+    {
+      "arxiv_id": "2507.07283",
+      "pub_key": "2507-07283",
+      "n_entries": 16,
+      "n_candidates": 2,
+      "n_matched": 2,
+      "n_unmatched": 14,
+      "rules": {
+        "null": 14,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.10957",
+      "pub_key": "2507-10957",
+      "n_entries": 14,
+      "n_candidates": 5,
+      "n_matched": 5,
+      "n_unmatched": 9,
+      "rules": {
+        "null": 9,
+        "title": 5
+      }
+    },
+    {
+      "arxiv_id": "2507.09626",
+      "pub_key": "2507-09626",
+      "n_entries": 38,
+      "n_candidates": 15,
+      "n_matched": 10,
+      "n_unmatched": 28,
+      "rules": {
+        "null": 28,
+        "title": 10
+      }
+    },
+    {
+      "arxiv_id": "2507.11418",
+      "pub_key": "2507-11418",
+      "n_entries": 9,
+      "n_candidates": 5,
+      "n_matched": 3,
+      "n_unmatched": 6,
+      "rules": {
+        "null": 6,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.09126",
+      "pub_key": "2507-09126",
+      "n_entries": 43,
+      "n_candidates": 13,
+      "n_matched": 11,
+      "n_unmatched": 32,
+      "rules": {
+        "null": 32,
+        "title": 11
+      }
+    },
+    {
+      "arxiv_id": "2507.07591",
+      "pub_key": "2507-07591",
+      "n_entries": 70,
+      "n_candidates": 65,
+      "n_matched": 59,
+      "n_unmatched": 11,
+      "rules": {
+        "arxiv_url": 12,
+        "doi": 1,
+        "null": 11,
+        "title": 46
+      }
+    },
+    {
+      "arxiv_id": "2507.11238",
+      "pub_key": "2507-11238",
+      "n_entries": 7,
+      "n_candidates": 1,
+      "n_matched": 0,
+      "n_unmatched": 7,
+      "rules": {
+        "null": 7
+      }
+    },
+    {
+      "arxiv_id": "2507.11550",
+      "pub_key": "2507-11550",
+      "n_entries": 40,
+      "n_candidates": 18,
+      "n_matched": 16,
+      "n_unmatched": 24,
+      "rules": {
+        "null": 24,
+        "title": 16
+      }
+    },
+    {
+      "arxiv_id": "2507.07259",
+      "pub_key": "2507-07259",
+      "n_entries": 51,
+      "n_candidates": 37,
+      "n_matched": 35,
+      "n_unmatched": 16,
+      "rules": {
+        "arxiv_url": 10,
+        "null": 16,
+        "title": 25
+      }
+    },
+    {
+      "arxiv_id": "2507.11329",
+      "pub_key": "2507-11329",
+      "n_entries": 93,
+      "n_candidates": 11,
+      "n_matched": 10,
+      "n_unmatched": 83,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 83,
+        "title": 9
+      }
+    },
+    {
+      "arxiv_id": "2507.06848",
+      "pub_key": "2507-06848",
+      "n_entries": 36,
+      "n_candidates": 26,
+      "n_matched": 26,
+      "n_unmatched": 10,
+      "rules": {
+        "null": 10,
+        "title": 26
+      }
+    },
+    {
+      "arxiv_id": "2507.10564",
+      "pub_key": "2507-10564",
+      "n_entries": 58,
+      "n_candidates": 8,
+      "n_matched": 6,
+      "n_unmatched": 52,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 52,
+        "title": 5
+      }
+    },
+    {
+      "arxiv_id": "2507.07763",
+      "pub_key": "2507-07763",
+      "n_entries": 26,
+      "n_candidates": 17,
+      "n_matched": 17,
+      "n_unmatched": 9,
+      "rules": {
+        "arxiv_url": 9,
+        "null": 9,
+        "title": 8
+      }
+    },
+    {
+      "arxiv_id": "2507.11585",
+      "pub_key": "2507-11585",
+      "n_entries": 26,
+      "n_candidates": 6,
+      "n_matched": 6,
+      "n_unmatched": 20,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 20,
+        "title": 5
+      }
+    },
+    {
+      "arxiv_id": "2507.08604",
+      "pub_key": "2507-08604",
+      "n_entries": 105,
+      "n_candidates": 79,
+      "n_matched": 70,
+      "n_unmatched": 35,
+      "rules": {
+        "arxiv_url": 4,
+        "null": 35,
+        "title": 66
+      }
+    },
+    {
+      "arxiv_id": "2507.08732",
+      "pub_key": "2507-08732",
+      "n_entries": 44,
+      "n_candidates": 8,
+      "n_matched": 8,
+      "n_unmatched": 36,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 36,
+        "title": 7
+      }
+    },
+    {
+      "arxiv_id": "2507.08962",
+      "pub_key": "2507-08962",
+      "n_entries": 31,
+      "n_candidates": 11,
+      "n_matched": 7,
+      "n_unmatched": 24,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 24,
+        "title": 6
+      }
+    },
+    {
+      "arxiv_id": "2507.11084",
+      "pub_key": "2507-11084",
+      "n_entries": 37,
+      "n_candidates": 7,
+      "n_matched": 6,
+      "n_unmatched": 31,
+      "rules": {
+        "arxiv_url": 3,
+        "null": 31,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.10565",
+      "pub_key": "2507-10565",
+      "n_entries": 49,
+      "n_candidates": 5,
+      "n_matched": 0,
+      "n_unmatched": 49,
+      "rules": {
+        "null": 49
+      }
+    },
+    {
+      "arxiv_id": "2507.10269",
+      "pub_key": "2507-10269",
+      "n_entries": 24,
+      "n_candidates": 1,
+      "n_matched": 1,
+      "n_unmatched": 23,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 23
+      }
+    },
+    {
+      "arxiv_id": "2507.09912",
+      "pub_key": "2507-09912",
+      "n_entries": 15,
+      "n_candidates": 8,
+      "n_matched": 1,
+      "n_unmatched": 14,
+      "rules": {
+        "null": 14,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.07696",
+      "pub_key": "2507-07696",
+      "n_entries": 17,
+      "n_candidates": 9,
+      "n_matched": 4,
+      "n_unmatched": 13,
+      "rules": {
+        "null": 13,
+        "title": 4
+      }
+    },
+    {
+      "arxiv_id": "2507.11159",
+      "pub_key": "2507-11159",
+      "n_entries": 86,
+      "n_candidates": 26,
+      "n_matched": 25,
+      "n_unmatched": 61,
+      "rules": {
+        "null": 61,
+        "title": 25
+      }
+    },
+    {
+      "arxiv_id": "2507.08921",
+      "pub_key": "2507-08921",
+      "n_entries": 81,
+      "n_candidates": 2,
+      "n_matched": 2,
+      "n_unmatched": 79,
+      "rules": {
+        "null": 79,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.09271",
+      "pub_key": "2507-09271",
+      "n_entries": 11,
+      "n_candidates": 7,
+      "n_matched": 0,
+      "n_unmatched": 11,
+      "rules": {
+        "null": 11
+      }
+    },
+    {
+      "arxiv_id": "2507.10750",
+      "pub_key": "2507-10750",
+      "n_entries": 74,
+      "n_candidates": 7,
+      "n_matched": 5,
+      "n_unmatched": 69,
+      "rules": {
+        "arxiv_url": 3,
+        "null": 69,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.08642",
+      "pub_key": "2507-08642",
+      "n_entries": 64,
+      "n_candidates": 37,
+      "n_matched": 18,
+      "n_unmatched": 46,
+      "rules": {
+        "arxiv_url": 8,
+        "null": 46,
+        "title": 10
+      }
+    },
+    {
+      "arxiv_id": "2507.09983",
+      "pub_key": "2507-09983",
+      "n_entries": 91,
+      "n_candidates": 9,
+      "n_matched": 7,
+      "n_unmatched": 84,
+      "rules": {
+        "null": 84,
+        "title": 7
+      }
+    },
+    {
+      "arxiv_id": "2507.07356",
+      "pub_key": "2507-07356",
+      "n_entries": 40,
+      "n_candidates": 28,
+      "n_matched": 28,
+      "n_unmatched": 12,
+      "rules": {
+        "arxiv_url": 27,
+        "null": 12,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.11038",
+      "pub_key": "2507-11038",
+      "n_entries": 53,
+      "n_candidates": 12,
+      "n_matched": 10,
+      "n_unmatched": 43,
+      "rules": {
+        "null": 43,
+        "title": 10
+      }
+    },
+    {
+      "arxiv_id": "2507.07631",
+      "pub_key": "2507-07631",
+      "n_entries": 85,
+      "n_candidates": 56,
+      "n_matched": 55,
+      "n_unmatched": 30,
+      "rules": {
+        "arxiv_url": 4,
+        "null": 30,
+        "title": 51
+      }
+    },
+    {
+      "arxiv_id": "2507.06719",
+      "pub_key": "2507-06719",
+      "n_entries": 44,
+      "n_candidates": 25,
+      "n_matched": 22,
+      "n_unmatched": 22,
+      "rules": {
+        "arxiv_url": 5,
+        "null": 22,
+        "title": 17
+      }
+    },
+    {
+      "arxiv_id": "2507.09192",
+      "pub_key": "2507-09192",
+      "n_entries": 18,
+      "n_candidates": 3,
+      "n_matched": 2,
+      "n_unmatched": 16,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 16,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.10188",
+      "pub_key": "2507-10188",
+      "n_entries": 61,
+      "n_candidates": 9,
+      "n_matched": 1,
+      "n_unmatched": 60,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 60
+      }
+    },
+    {
+      "arxiv_id": "2507.09993",
+      "pub_key": "2507-09993",
+      "n_entries": 52,
+      "n_candidates": 39,
+      "n_matched": 38,
+      "n_unmatched": 14,
+      "rules": {
+        "arxiv_url": 12,
+        "null": 14,
+        "title": 26
+      }
+    },
+    {
+      "arxiv_id": "2507.07901",
+      "pub_key": "2507-07901",
+      "n_entries": 21,
+      "n_candidates": 8,
+      "n_matched": 8,
+      "n_unmatched": 13,
+      "rules": {
+        "arxiv_url": 7,
+        "null": 13,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.07052",
+      "pub_key": "2507-07052",
+      "n_entries": 28,
+      "n_candidates": 1,
+      "n_matched": 0,
+      "n_unmatched": 28,
+      "rules": {
+        "null": 28
+      }
+    },
+    {
+      "arxiv_id": "2507.11456",
+      "pub_key": "2507-11456",
+      "n_entries": 31,
+      "n_candidates": 12,
+      "n_matched": 12,
+      "n_unmatched": 19,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 19,
+        "title": 11
+      }
+    },
+    {
+      "arxiv_id": "2507.09705",
+      "pub_key": "2507-09705",
+      "n_entries": 87,
+      "n_candidates": 78,
+      "n_matched": 54,
+      "n_unmatched": 33,
+      "rules": {
+        "null": 33,
+        "title": 54
+      }
+    },
+    {
+      "arxiv_id": "2507.11407",
+      "pub_key": "2507-11407",
+      "n_entries": 69,
+      "n_candidates": 50,
+      "n_matched": 50,
+      "n_unmatched": 19,
+      "rules": {
+        "arxiv_url": 36,
+        "null": 19,
+        "title": 14
+      }
+    },
+    {
+      "arxiv_id": "2507.11461",
+      "pub_key": "2507-11461",
+      "n_entries": 64,
+      "n_candidates": 31,
+      "n_matched": 29,
+      "n_unmatched": 35,
+      "rules": {
+        "arxiv_url": 5,
+        "null": 35,
+        "title": 24
+      }
+    },
+    {
+      "arxiv_id": "2507.07207",
+      "pub_key": "2507-07207",
+      "n_entries": 101,
+      "n_candidates": 54,
+      "n_matched": 52,
+      "n_unmatched": 49,
+      "rules": {
+        "arxiv_url": 14,
+        "null": 49,
+        "title": 38
+      }
+    },
+    {
+      "arxiv_id": "2507.07036",
+      "pub_key": "2507-07036",
+      "n_entries": 40,
+      "n_candidates": 1,
+      "n_matched": 1,
+      "n_unmatched": 39,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 39
+      }
+    },
+    {
+      "arxiv_id": "2507.10959",
+      "pub_key": "2507-10959",
+      "n_entries": 46,
+      "n_candidates": 18,
+      "n_matched": 13,
+      "n_unmatched": 33,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 33,
+        "title": 12
+      }
+    },
+    {
+      "arxiv_id": "2507.10200",
+      "pub_key": "2507-10200",
+      "n_entries": 34,
+      "n_candidates": 11,
+      "n_matched": 11,
+      "n_unmatched": 23,
+      "rules": {
+        "arxiv_url": 4,
+        "null": 23,
+        "title": 7
+      }
+    },
+    {
+      "arxiv_id": "2507.07648",
+      "pub_key": "2507-07648",
+      "n_entries": 82,
+      "n_candidates": 49,
+      "n_matched": 47,
+      "n_unmatched": 35,
+      "rules": {
+        "arxiv_url": 1,
+        "doi": 1,
+        "null": 35,
+        "title": 45
+      }
+    },
+    {
+      "arxiv_id": "2507.08333",
+      "pub_key": "2507-08333",
+      "n_entries": 43,
+      "n_candidates": 31,
+      "n_matched": 29,
+      "n_unmatched": 14,
+      "rules": {
+        "arxiv_url": 12,
+        "null": 14,
+        "title": 17
+      }
+    },
+    {
+      "arxiv_id": "2507.07935",
+      "pub_key": "2507-07935",
+      "n_entries": 74,
+      "n_candidates": 18,
+      "n_matched": 16,
+      "n_unmatched": 58,
+      "rules": {
+        "arxiv_url": 7,
+        "null": 58,
+        "title": 9
+      }
+    },
+    {
+      "arxiv_id": "2507.11057",
+      "pub_key": "2507-11057",
+      "n_entries": 47,
+      "n_candidates": 21,
+      "n_matched": 21,
+      "n_unmatched": 26,
+      "rules": {
+        "arxiv_url": 6,
+        "null": 26,
+        "title": 15
+      }
+    },
+    {
+      "arxiv_id": "2507.09270",
+      "pub_key": "2507-09270",
+      "n_entries": 17,
+      "n_candidates": 10,
+      "n_matched": 10,
+      "n_unmatched": 7,
+      "rules": {
+        "null": 7,
+        "title": 10
+      }
+    },
+    {
+      "arxiv_id": "2507.06818",
+      "pub_key": "2507-06818",
+      "n_entries": 71,
+      "n_candidates": 64,
+      "n_matched": 59,
+      "n_unmatched": 12,
+      "rules": {
+        "doi": 11,
+        "null": 12,
+        "title": 48
+      }
+    },
+    {
+      "arxiv_id": "2507.07310",
+      "pub_key": "2507-07310",
+      "n_entries": 27,
+      "n_candidates": 15,
+      "n_matched": 13,
+      "n_unmatched": 14,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 14,
+        "title": 12
+      }
+    },
+    {
+      "arxiv_id": "2507.07331",
+      "pub_key": "2507-07331",
+      "n_entries": 111,
+      "n_candidates": 14,
+      "n_matched": 14,
+      "n_unmatched": 97,
+      "rules": {
+        "arxiv_url": 3,
+        "null": 97,
+        "title": 11
+      }
+    },
+    {
+      "arxiv_id": "2507.09159",
+      "pub_key": "2507-09159",
+      "n_entries": 65,
+      "n_candidates": 20,
+      "n_matched": 0,
+      "n_unmatched": 65,
+      "rules": {
+        "null": 65
+      }
+    },
+    {
+      "arxiv_id": "2507.09918",
+      "pub_key": "2507-09918",
+      "n_entries": 72,
+      "n_candidates": 4,
+      "n_matched": 3,
+      "n_unmatched": 69,
+      "rules": {
+        "null": 69,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.08361",
+      "pub_key": "2507-08361",
+      "n_entries": 53,
+      "n_candidates": 12,
+      "n_matched": 8,
+      "n_unmatched": 45,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 45,
+        "title": 7
+      }
+    },
+    {
+      "arxiv_id": "2507.09183",
+      "pub_key": "2507-09183",
+      "n_entries": 57,
+      "n_candidates": 49,
+      "n_matched": 37,
+      "n_unmatched": 20,
+      "rules": {
+        "arxiv_url": 29,
+        "null": 20,
+        "title": 8
+      }
+    },
+    {
+      "arxiv_id": "2507.11393",
+      "pub_key": "2507-11393",
+      "n_entries": 23,
+      "n_candidates": 6,
+      "n_matched": 6,
+      "n_unmatched": 17,
+      "rules": {
+        "arxiv_url": 2,
+        "doi": 1,
+        "null": 17,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.07450",
+      "pub_key": "2507-07450",
+      "n_entries": 33,
+      "n_candidates": 1,
+      "n_matched": 1,
+      "n_unmatched": 32,
+      "rules": {
+        "null": 32,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.07918",
+      "pub_key": "2507-07918",
+      "n_entries": 70,
+      "n_candidates": 25,
+      "n_matched": 0,
+      "n_unmatched": 70,
+      "rules": {
+        "null": 70
+      }
+    },
+    {
+      "arxiv_id": "2507.08663",
+      "pub_key": "2507-08663",
+      "n_entries": 50,
+      "n_candidates": 10,
+      "n_matched": 8,
+      "n_unmatched": 42,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 42,
+        "title": 7
+      }
+    },
+    {
+      "arxiv_id": "2507.06770",
+      "pub_key": "2507-06770",
+      "n_entries": 64,
+      "n_candidates": 50,
+      "n_matched": 27,
+      "n_unmatched": 37,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 37,
+        "title": 26
+      }
+    },
+    {
+      "arxiv_id": "2507.08930",
+      "pub_key": "2507-08930",
+      "n_entries": 64,
+      "n_candidates": 47,
+      "n_matched": 51,
+      "n_unmatched": 13,
+      "rules": {
+        "arxiv_url": 11,
+        "null": 13,
+        "title": 40
+      }
+    },
+    {
+      "arxiv_id": "2507.07112",
+      "pub_key": "2507-07112",
+      "n_entries": 27,
+      "n_candidates": 3,
+      "n_matched": 3,
+      "n_unmatched": 24,
+      "rules": {
+        "null": 24,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.11047",
+      "pub_key": "2507-11047",
+      "n_entries": 68,
+      "n_candidates": 5,
+      "n_matched": 2,
+      "n_unmatched": 66,
+      "rules": {
+        "null": 66,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.07842",
+      "pub_key": "2507-07842",
+      "n_entries": 34,
+      "n_candidates": 17,
+      "n_matched": 0,
+      "n_unmatched": 34,
+      "rules": {
+        "null": 34
+      }
+    },
+    {
+      "arxiv_id": "2507.06659",
+      "pub_key": "2507-06659",
+      "n_entries": 48,
+      "n_candidates": 18,
+      "n_matched": 16,
+      "n_unmatched": 32,
+      "rules": {
+        "null": 32,
+        "title": 16
+      }
+    },
+    {
+      "arxiv_id": "2507.08550",
+      "pub_key": "2507-08550",
+      "n_entries": 43,
+      "n_candidates": 27,
+      "n_matched": 17,
+      "n_unmatched": 26,
+      "rules": {
+        "null": 26,
+        "title": 17
+      }
+    },
+    {
+      "arxiv_id": "2507.09026",
+      "pub_key": "2507-09026",
+      "n_entries": 36,
+      "n_candidates": 21,
+      "n_matched": 18,
+      "n_unmatched": 18,
+      "rules": {
+        "arxiv_url": 7,
+        "null": 18,
+        "title": 11
+      }
+    },
+    {
+      "arxiv_id": "2507.11074",
+      "pub_key": "2507-11074",
+      "n_entries": 72,
+      "n_candidates": 29,
+      "n_matched": 0,
+      "n_unmatched": 72,
+      "rules": {
+        "null": 72
+      }
+    },
+    {
+      "arxiv_id": "2507.10389",
+      "pub_key": "2507-10389",
+      "n_entries": 9,
+      "n_candidates": 4,
+      "n_matched": 3,
+      "n_unmatched": 6,
+      "rules": {
+        "null": 6,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.11137",
+      "pub_key": "2507-11137",
+      "n_entries": 59,
+      "n_candidates": 28,
+      "n_matched": 27,
+      "n_unmatched": 32,
+      "rules": {
+        "arxiv_url": 8,
+        "null": 32,
+        "title": 19
+      }
+    },
+    {
+      "arxiv_id": "2507.07693",
+      "pub_key": "2507-07693",
+      "n_entries": 84,
+      "n_candidates": 22,
+      "n_matched": 19,
+      "n_unmatched": 65,
+      "rules": {
+        "null": 65,
+        "title": 19
+      }
+    },
+    {
+      "arxiv_id": "2507.10304",
+      "pub_key": "2507-10304",
+      "n_entries": 59,
+      "n_candidates": 39,
+      "n_matched": 39,
+      "n_unmatched": 20,
+      "rules": {
+        "arxiv_url": 36,
+        "null": 20,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.07815",
+      "pub_key": "2507-07815",
+      "n_entries": 108,
+      "n_candidates": 23,
+      "n_matched": 10,
+      "n_unmatched": 98,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 98,
+        "title": 8
+      }
+    },
+    {
+      "arxiv_id": "2507.10606",
+      "pub_key": "2507-10606",
+      "n_entries": 59,
+      "n_candidates": 27,
+      "n_matched": 27,
+      "n_unmatched": 32,
+      "rules": {
+        "arxiv_url": 5,
+        "null": 32,
+        "title": 22
+      }
+    },
+    {
+      "arxiv_id": "2507.07707",
+      "pub_key": "2507-07707",
+      "n_entries": 54,
+      "n_candidates": 32,
+      "n_matched": 26,
+      "n_unmatched": 28,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 28,
+        "title": 24
+      }
+    },
+    {
+      "arxiv_id": "2507.10074",
+      "pub_key": "2507-10074",
+      "n_entries": 33,
+      "n_candidates": 15,
+      "n_matched": 12,
+      "n_unmatched": 21,
+      "rules": {
+        "null": 21,
+        "title": 12
+      }
+    },
+    {
+      "arxiv_id": "2507.08949",
+      "pub_key": "2507-08949",
+      "n_entries": 78,
+      "n_candidates": 57,
+      "n_matched": 53,
+      "n_unmatched": 25,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 25,
+        "title": 52
+      }
+    },
+    {
+      "arxiv_id": "2507.10542",
+      "pub_key": "2507-10542",
+      "n_entries": 28,
+      "n_candidates": 14,
+      "n_matched": 14,
+      "n_unmatched": 14,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 14,
+        "title": 13
+      }
+    },
+    {
+      "arxiv_id": "2507.10350",
+      "pub_key": "2507-10350",
+      "n_entries": 48,
+      "n_candidates": 7,
+      "n_matched": 0,
+      "n_unmatched": 48,
+      "rules": {
+        "null": 48
+      }
+    },
+    {
+      "arxiv_id": "2507.11392",
+      "pub_key": "2507-11392",
+      "n_entries": 27,
+      "n_candidates": 10,
+      "n_matched": 7,
+      "n_unmatched": 20,
+      "rules": {
+        "null": 20,
+        "title": 7
+      }
+    },
+    {
+      "arxiv_id": "2507.07830",
+      "pub_key": "2507-07830",
+      "n_entries": 82,
+      "n_candidates": 25,
+      "n_matched": 16,
+      "n_unmatched": 66,
+      "rules": {
+        "arxiv_url": 3,
+        "null": 66,
+        "title": 13
+      }
+    },
+    {
+      "arxiv_id": "2507.07374",
+      "pub_key": "2507-07374",
+      "n_entries": 82,
+      "n_candidates": 65,
+      "n_matched": 63,
+      "n_unmatched": 19,
+      "rules": {
+        "arxiv_url": 9,
+        "null": 19,
+        "title": 54
+      }
+    },
+    {
+      "arxiv_id": "2507.10071",
+      "pub_key": "2507-10071",
+      "n_entries": 9,
+      "n_candidates": 5,
+      "n_matched": 0,
+      "n_unmatched": 9,
+      "rules": {
+        "null": 9
+      }
+    },
+    {
+      "arxiv_id": "2507.09678",
+      "pub_key": "2507-09678",
+      "n_entries": 16,
+      "n_candidates": 7,
+      "n_matched": 6,
+      "n_unmatched": 10,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 10,
+        "title": 4
+      }
+    },
+    {
+      "arxiv_id": "2507.09060",
+      "pub_key": "2507-09060",
+      "n_entries": 31,
+      "n_candidates": 19,
+      "n_matched": 18,
+      "n_unmatched": 13,
+      "rules": {
+        "arxiv_url": 14,
+        "null": 13,
+        "title": 4
+      }
+    },
+    {
+      "arxiv_id": "2507.07404",
+      "pub_key": "2507-07404",
+      "n_entries": 40,
+      "n_candidates": 26,
+      "n_matched": 25,
+      "n_unmatched": 15,
+      "rules": {
+        "null": 15,
+        "title": 25
+      }
+    },
+    {
+      "arxiv_id": "2507.10863",
+      "pub_key": "2507-10863",
+      "n_entries": 14,
+      "n_candidates": 3,
+      "n_matched": 2,
+      "n_unmatched": 12,
+      "rules": {
+        "null": 12,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.10539",
+      "pub_key": "2507-10539",
+      "n_entries": 85,
+      "n_candidates": 65,
+      "n_matched": 64,
+      "n_unmatched": 21,
+      "rules": {
+        "arxiv_url": 29,
+        "null": 21,
+        "title": 35
+      }
+    },
+    {
+      "arxiv_id": "2507.09540",
+      "pub_key": "2507-09540",
+      "n_entries": 26,
+      "n_candidates": 11,
+      "n_matched": 9,
+      "n_unmatched": 17,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 17,
+        "title": 7
+      }
+    },
+    {
+      "arxiv_id": "2507.10243",
+      "pub_key": "2507-10243",
+      "n_entries": 80,
+      "n_candidates": 61,
+      "n_matched": 59,
+      "n_unmatched": 21,
+      "rules": {
+        "arxiv_url": 6,
+        "null": 21,
+        "title": 53
+      }
+    },
+    {
+      "arxiv_id": "2507.09406",
+      "pub_key": "2507-09406",
+      "n_entries": 30,
+      "n_candidates": 15,
+      "n_matched": 12,
+      "n_unmatched": 18,
+      "rules": {
+        "arxiv_url": 9,
+        "null": 18,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.07370",
+      "pub_key": "2507-07370",
+      "n_entries": 17,
+      "n_candidates": 2,
+      "n_matched": 1,
+      "n_unmatched": 16,
+      "rules": {
+        "null": 16,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.10251",
+      "pub_key": "2507-10251",
+      "n_entries": 31,
+      "n_candidates": 19,
+      "n_matched": 11,
+      "n_unmatched": 20,
+      "rules": {
+        "null": 20,
+        "title": 11
+      }
+    },
+    {
+      "arxiv_id": "2507.10450",
+      "pub_key": "2507-10450",
+      "n_entries": 33,
+      "n_candidates": 20,
+      "n_matched": 19,
+      "n_unmatched": 14,
+      "rules": {
+        "arxiv_url": 5,
+        "null": 14,
+        "title": 14
+      }
+    },
+    {
+      "arxiv_id": "2507.09614",
+      "pub_key": "2507-09614",
+      "n_entries": 53,
+      "n_candidates": 30,
+      "n_matched": 24,
+      "n_unmatched": 29,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 29,
+        "title": 22
+      }
+    },
+    {
+      "arxiv_id": "2507.10772",
+      "pub_key": "2507-10772",
+      "n_entries": 32,
+      "n_candidates": 18,
+      "n_matched": 13,
+      "n_unmatched": 19,
+      "rules": {
+        "null": 19,
+        "title": 13
+      }
+    },
+    {
+      "arxiv_id": "2507.11345",
+      "pub_key": "2507-11345",
+      "n_entries": 13,
+      "n_candidates": 5,
+      "n_matched": 4,
+      "n_unmatched": 9,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 9,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.08162",
+      "pub_key": "2507-08162",
+      "n_entries": 45,
+      "n_candidates": 4,
+      "n_matched": 4,
+      "n_unmatched": 41,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 41,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.10775",
+      "pub_key": "2507-10775",
+      "n_entries": 28,
+      "n_candidates": 12,
+      "n_matched": 9,
+      "n_unmatched": 19,
+      "rules": {
+        "arxiv_url": 5,
+        "null": 19,
+        "title": 4
+      }
+    },
+    {
+      "arxiv_id": "2507.08860",
+      "pub_key": "2507-08860",
+      "n_entries": 44,
+      "n_candidates": 5,
+      "n_matched": 2,
+      "n_unmatched": 42,
+      "rules": {
+        "null": 42,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.07768",
+      "pub_key": "2507-07768",
+      "n_entries": 61,
+      "n_candidates": 36,
+      "n_matched": 32,
+      "n_unmatched": 29,
+      "rules": {
+        "arxiv_url": 4,
+        "null": 29,
+        "title": 28
+      }
+    },
+    {
+      "arxiv_id": "2507.07630",
+      "pub_key": "2507-07630",
+      "n_entries": 21,
+      "n_candidates": 14,
+      "n_matched": 14,
+      "n_unmatched": 7,
+      "rules": {
+        "arxiv_url": 4,
+        "null": 7,
+        "title": 10
+      }
+    },
+    {
+      "arxiv_id": "2507.07122",
+      "pub_key": "2507-07122",
+      "n_entries": 124,
+      "n_candidates": 34,
+      "n_matched": 27,
+      "n_unmatched": 97,
+      "rules": {
+        "arxiv_url": 4,
+        "null": 97,
+        "title": 23
+      }
+    },
+    {
+      "arxiv_id": "2507.10044",
+      "pub_key": "2507-10044",
+      "n_entries": 159,
+      "n_candidates": 40,
+      "n_matched": 37,
+      "n_unmatched": 122,
+      "rules": {
+        "arxiv_url": 2,
+        "doi": 3,
+        "null": 122,
+        "title": 32
+      }
+    },
+    {
+      "arxiv_id": "2507.07685",
+      "pub_key": "2507-07685",
+      "n_entries": 74,
+      "n_candidates": 66,
+      "n_matched": 64,
+      "n_unmatched": 10,
+      "rules": {
+        "arxiv_url": 9,
+        "null": 10,
+        "title": 55
+      }
+    },
+    {
+      "arxiv_id": "2507.10362",
+      "pub_key": "2507-10362",
+      "n_entries": 29,
+      "n_candidates": 21,
+      "n_matched": 16,
+      "n_unmatched": 13,
+      "rules": {
+        "arxiv_url": 2,
+        "doi": 1,
+        "null": 13,
+        "title": 13
+      }
+    },
+    {
+      "arxiv_id": "2507.10584",
+      "pub_key": "2507-10584",
+      "n_entries": 30,
+      "n_candidates": 7,
+      "n_matched": 6,
+      "n_unmatched": 24,
+      "rules": {
+        "arxiv_url": 2,
+        "doi": 2,
+        "null": 24,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.07730",
+      "pub_key": "2507-07730",
+      "n_entries": 13,
+      "n_candidates": 9,
+      "n_matched": 9,
+      "n_unmatched": 4,
+      "rules": {
+        "arxiv_url": 5,
+        "null": 4,
+        "title": 4
+      }
+    },
+    {
+      "arxiv_id": "2507.11410",
+      "pub_key": "2507-11410",
+      "n_entries": 111,
+      "n_candidates": 40,
+      "n_matched": 37,
+      "n_unmatched": 74,
+      "rules": {
+        "arxiv_url": 37,
+        "null": 74
+      }
+    },
+    {
+      "arxiv_id": "2507.08249",
+      "pub_key": "2507-08249",
+      "n_entries": 321,
+      "n_candidates": 42,
+      "n_matched": 42,
+      "n_unmatched": 279,
+      "rules": {
+        "arxiv_url": 33,
+        "null": 279,
+        "title": 9
+      }
+    },
+    {
+      "arxiv_id": "2507.08887",
+      "pub_key": "2507-08887",
+      "n_entries": 82,
+      "n_candidates": 9,
+      "n_matched": 6,
+      "n_unmatched": 76,
+      "rules": {
+        "arxiv_url": 6,
+        "null": 76
+      }
+    },
+    {
+      "arxiv_id": "2507.11114",
+      "pub_key": "2507-11114",
+      "n_entries": 16,
+      "n_candidates": 10,
+      "n_matched": 10,
+      "n_unmatched": 6,
+      "rules": {
+        "arxiv_url": 5,
+        "null": 6,
+        "title": 5
+      }
+    },
+    {
+      "arxiv_id": "2507.09441",
+      "pub_key": "2507-09441",
+      "n_entries": 31,
+      "n_candidates": 22,
+      "n_matched": 21,
+      "n_unmatched": 10,
+      "rules": {
+        "arxiv_url": 3,
+        "null": 10,
+        "title": 18
+      }
+    },
+    {
+      "arxiv_id": "2507.10326",
+      "pub_key": "2507-10326",
+      "n_entries": 49,
+      "n_candidates": 30,
+      "n_matched": 28,
+      "n_unmatched": 21,
+      "rules": {
+        "arxiv_url": 11,
+        "null": 21,
+        "title": 17
+      }
+    },
+    {
+      "arxiv_id": "2507.08306",
+      "pub_key": "2507-08306",
+      "n_entries": 55,
+      "n_candidates": 38,
+      "n_matched": 38,
+      "n_unmatched": 17,
+      "rules": {
+        "arxiv_url": 33,
+        "null": 17,
+        "title": 5
+      }
+    },
+    {
+      "arxiv_id": "2507.09792",
+      "pub_key": "2507-09792",
+      "n_entries": 41,
+      "n_candidates": 21,
+      "n_matched": 20,
+      "n_unmatched": 21,
+      "rules": {
+        "arxiv_url": 10,
+        "null": 21,
+        "title": 10
+      }
+    },
+    {
+      "arxiv_id": "2507.10717",
+      "pub_key": "2507-10717",
+      "n_entries": 58,
+      "n_candidates": 39,
+      "n_matched": 36,
+      "n_unmatched": 22,
+      "rules": {
+        "null": 22,
+        "title": 36
+      }
+    },
+    {
+      "arxiv_id": "2507.07099",
+      "pub_key": "2507-07099",
+      "n_entries": 121,
+      "n_candidates": 68,
+      "n_matched": 68,
+      "n_unmatched": 53,
+      "rules": {
+        "null": 53,
+        "title": 68
+      }
+    },
+    {
+      "arxiv_id": "2507.07168",
+      "pub_key": "2507-07168",
+      "n_entries": 72,
+      "n_candidates": 43,
+      "n_matched": 41,
+      "n_unmatched": 31,
+      "rules": {
+        "doi": 1,
+        "null": 31,
+        "title": 40
+      }
+    },
+    {
+      "arxiv_id": "2507.08494",
+      "pub_key": "2507-08494",
+      "n_entries": 76,
+      "n_candidates": 40,
+      "n_matched": 42,
+      "n_unmatched": 34,
+      "rules": {
+        "null": 34,
+        "title": 42
+      }
+    },
+    {
+      "arxiv_id": "2507.10439",
+      "pub_key": "2507-10439",
+      "n_entries": 236,
+      "n_candidates": 154,
+      "n_matched": 144,
+      "n_unmatched": 92,
+      "rules": {
+        "doi": 3,
+        "null": 92,
+        "title": 141
+      }
+    },
+    {
+      "arxiv_id": "2507.09311",
+      "pub_key": "2507-09311",
+      "n_entries": 25,
+      "n_candidates": 12,
+      "n_matched": 11,
+      "n_unmatched": 14,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 14,
+        "title": 10
+      }
+    },
+    {
+      "arxiv_id": "2507.06755",
+      "pub_key": "2507-06755",
+      "n_entries": 88,
+      "n_candidates": 39,
+      "n_matched": 38,
+      "n_unmatched": 50,
+      "rules": {
+        "null": 50,
+        "title": 38
+      }
+    },
+    {
+      "arxiv_id": "2507.09882",
+      "pub_key": "2507-09882",
+      "n_entries": 70,
+      "n_candidates": 19,
+      "n_matched": 18,
+      "n_unmatched": 52,
+      "rules": {
+        "arxiv_url": 3,
+        "null": 52,
+        "title": 15
+      }
+    },
+    {
+      "arxiv_id": "2507.10814",
+      "pub_key": "2507-10814",
+      "n_entries": 14,
+      "n_candidates": 9,
+      "n_matched": 9,
+      "n_unmatched": 5,
+      "rules": {
+        "arxiv_url": 4,
+        "null": 5,
+        "title": 5
+      }
+    },
+    {
+      "arxiv_id": "2507.10153",
+      "pub_key": "2507-10153",
+      "n_entries": 48,
+      "n_candidates": 7,
+      "n_matched": 6,
+      "n_unmatched": 42,
+      "rules": {
+        "doi": 1,
+        "null": 42,
+        "title": 5
+      }
+    },
+    {
+      "arxiv_id": "2507.07491",
+      "pub_key": "2507-07491",
+      "n_entries": 13,
+      "n_candidates": 1,
+      "n_matched": 1,
+      "n_unmatched": 12,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 12
+      }
+    },
+    {
+      "arxiv_id": "2507.08350",
+      "pub_key": "2507-08350",
+      "n_entries": 30,
+      "n_candidates": 16,
+      "n_matched": 15,
+      "n_unmatched": 15,
+      "rules": {
+        "arxiv_url": 10,
+        "null": 15,
+        "title": 5
+      }
+    },
+    {
+      "arxiv_id": "2507.07360",
+      "pub_key": "2507-07360",
+      "n_entries": 22,
+      "n_candidates": 7,
+      "n_matched": 6,
+      "n_unmatched": 16,
+      "rules": {
+        "null": 16,
+        "title": 6
+      }
+    },
+    {
+      "arxiv_id": "2507.06732",
+      "pub_key": "2507-06732",
+      "n_entries": 30,
+      "n_candidates": 17,
+      "n_matched": 16,
+      "n_unmatched": 14,
+      "rules": {
+        "null": 14,
+        "title": 16
+      }
+    },
+    {
+      "arxiv_id": "2507.10067",
+      "pub_key": "2507-10067",
+      "n_entries": 19,
+      "n_candidates": 2,
+      "n_matched": 0,
+      "n_unmatched": 19,
+      "rules": {
+        "null": 19
+      }
+    },
+    {
+      "arxiv_id": "2507.07840",
+      "pub_key": "2507-07840",
+      "n_entries": 99,
+      "n_candidates": 68,
+      "n_matched": 62,
+      "n_unmatched": 37,
+      "rules": {
+        "null": 37,
+        "title": 62
+      }
+    },
+    {
+      "arxiv_id": "2507.11422",
+      "pub_key": "2507-11422",
+      "n_entries": 30,
+      "n_candidates": 17,
+      "n_matched": 9,
+      "n_unmatched": 21,
+      "rules": {
+        "arxiv_url": 5,
+        "null": 21,
+        "title": 4
+      }
+    },
+    {
+      "arxiv_id": "2507.09433",
+      "pub_key": "2507-09433",
+      "n_entries": 25,
+      "n_candidates": 5,
+      "n_matched": 4,
+      "n_unmatched": 21,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 21,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.06853",
+      "pub_key": "2507-06853",
+      "n_entries": 73,
+      "n_candidates": 39,
+      "n_matched": 37,
+      "n_unmatched": 36,
+      "rules": {
+        "null": 36,
+        "title": 37
+      }
+    },
+    {
+      "arxiv_id": "2507.10663",
+      "pub_key": "2507-10663",
+      "n_entries": 70,
+      "n_candidates": 47,
+      "n_matched": 44,
+      "n_unmatched": 26,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 26,
+        "title": 43
+      }
+    },
+    {
+      "arxiv_id": "2507.08525",
+      "pub_key": "2507-08525",
+      "n_entries": 13,
+      "n_candidates": 4,
+      "n_matched": 3,
+      "n_unmatched": 10,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 10,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.06876",
+      "pub_key": "2507-06876",
+      "n_entries": 49,
+      "n_candidates": 9,
+      "n_matched": 9,
+      "n_unmatched": 40,
+      "rules": {
+        "arxiv_url": 1,
+        "doi": 5,
+        "null": 40,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.07204",
+      "pub_key": "2507-07204",
+      "n_entries": 97,
+      "n_candidates": 9,
+      "n_matched": 11,
+      "n_unmatched": 86,
+      "rules": {
+        "arxiv_url": 9,
+        "null": 86,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.10708",
+      "pub_key": "2507-10708",
+      "n_entries": 31,
+      "n_candidates": 4,
+      "n_matched": 3,
+      "n_unmatched": 28,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 28,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.09121",
+      "pub_key": "2507-09121",
+      "n_entries": 22,
+      "n_candidates": 13,
+      "n_matched": 9,
+      "n_unmatched": 13,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 13,
+        "title": 8
+      }
+    },
+    {
+      "arxiv_id": "2507.10345",
+      "pub_key": "2507-10345",
+      "n_entries": 45,
+      "n_candidates": 29,
+      "n_matched": 25,
+      "n_unmatched": 20,
+      "rules": {
+        "arxiv_url": 6,
+        "null": 20,
+        "title": 19
+      }
+    },
+    {
+      "arxiv_id": "2507.10256",
+      "pub_key": "2507-10256",
+      "n_entries": 38,
+      "n_candidates": 19,
+      "n_matched": 13,
+      "n_unmatched": 25,
+      "rules": {
+        "arxiv_url": 3,
+        "null": 25,
+        "title": 10
+      }
+    },
+    {
+      "arxiv_id": "2507.07959",
+      "pub_key": "2507-07959",
+      "n_entries": 125,
+      "n_candidates": 84,
+      "n_matched": 78,
+      "n_unmatched": 47,
+      "rules": {
+        "arxiv_url": 16,
+        "null": 47,
+        "title": 62
+      }
+    },
+    {
+      "arxiv_id": "2507.10218",
+      "pub_key": "2507-10218",
+      "n_entries": 35,
+      "n_candidates": 30,
+      "n_matched": 30,
+      "n_unmatched": 5,
+      "rules": {
+        "arxiv_url": 15,
+        "null": 5,
+        "title": 15
+      }
+    },
+    {
+      "arxiv_id": "2507.11009",
+      "pub_key": "2507-11009",
+      "n_entries": 15,
+      "n_candidates": 8,
+      "n_matched": 0,
+      "n_unmatched": 15,
+      "rules": {
+        "null": 15
+      }
+    },
+    {
+      "arxiv_id": "2507.10331",
+      "pub_key": "2507-10331",
+      "n_entries": 58,
+      "n_candidates": 16,
+      "n_matched": 12,
+      "n_unmatched": 46,
+      "rules": {
+        "arxiv_url": 5,
+        "null": 46,
+        "title": 7
+      }
+    },
+    {
+      "arxiv_id": "2507.11321",
+      "pub_key": "2507-11321",
+      "n_entries": 59,
+      "n_candidates": 39,
+      "n_matched": 39,
+      "n_unmatched": 20,
+      "rules": {
+        "arxiv_url": 17,
+        "null": 20,
+        "title": 22
+      }
+    },
+    {
+      "arxiv_id": "2507.08278",
+      "pub_key": "2507-08278",
+      "n_entries": 38,
+      "n_candidates": 13,
+      "n_matched": 13,
+      "n_unmatched": 25,
+      "rules": {
+        "null": 25,
+        "title": 13
+      }
+    },
+    {
+      "arxiv_id": "2507.10323",
+      "pub_key": "2507-10323",
+      "n_entries": 60,
+      "n_candidates": 31,
+      "n_matched": 30,
+      "n_unmatched": 30,
+      "rules": {
+        "null": 30,
+        "title": 30
+      }
+    },
+    {
+      "arxiv_id": "2507.11493",
+      "pub_key": "2507-11493",
+      "n_entries": 25,
+      "n_candidates": 16,
+      "n_matched": 0,
+      "n_unmatched": 25,
+      "rules": {
+        "null": 25
+      }
+    },
+    {
+      "arxiv_id": "2507.09613",
+      "pub_key": "2507-09613",
+      "n_entries": 157,
+      "n_candidates": 42,
+      "n_matched": 34,
+      "n_unmatched": 123,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 123,
+        "title": 32
+      }
+    },
+    {
+      "arxiv_id": "2507.09361",
+      "pub_key": "2507-09361",
+      "n_entries": 16,
+      "n_candidates": 3,
+      "n_matched": 1,
+      "n_unmatched": 15,
+      "rules": {
+        "null": 15,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.09448",
+      "pub_key": "2507-09448",
+      "n_entries": 52,
+      "n_candidates": 15,
+      "n_matched": 14,
+      "n_unmatched": 38,
+      "rules": {
+        "arxiv_url": 3,
+        "null": 38,
+        "title": 11
+      }
+    },
+    {
+      "arxiv_id": "2507.07225",
+      "pub_key": "2507-07225",
+      "n_entries": 48,
+      "n_candidates": 10,
+      "n_matched": 9,
+      "n_unmatched": 39,
+      "rules": {
+        "null": 39,
+        "title": 9
+      }
+    },
+    {
+      "arxiv_id": "2507.08821",
+      "pub_key": "2507-08821",
+      "n_entries": 19,
+      "n_candidates": 9,
+      "n_matched": 6,
+      "n_unmatched": 13,
+      "rules": {
+        "null": 13,
+        "title": 6
+      }
+    },
+    {
+      "arxiv_id": "2507.07106",
+      "pub_key": "2507-07106",
+      "n_entries": 69,
+      "n_candidates": 61,
+      "n_matched": 61,
+      "n_unmatched": 8,
+      "rules": {
+        "arxiv_url": 36,
+        "null": 8,
+        "title": 25
+      }
+    },
+    {
+      "arxiv_id": "2507.09648",
+      "pub_key": "2507-09648",
+      "n_entries": 24,
+      "n_candidates": 3,
+      "n_matched": 3,
+      "n_unmatched": 21,
+      "rules": {
+        "null": 21,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.07137",
+      "pub_key": "2507-07137",
+      "n_entries": 56,
+      "n_candidates": 44,
+      "n_matched": 42,
+      "n_unmatched": 14,
+      "rules": {
+        "null": 14,
+        "title": 42
+      }
+    },
+    {
+      "arxiv_id": "2507.08393",
+      "pub_key": "2507-08393",
+      "n_entries": 48,
+      "n_candidates": 2,
+      "n_matched": 3,
+      "n_unmatched": 45,
+      "rules": {
+        "null": 45,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.11180",
+      "pub_key": "2507-11180",
+      "n_entries": 48,
+      "n_candidates": 35,
+      "n_matched": 33,
+      "n_unmatched": 15,
+      "rules": {
+        "null": 15,
+        "title": 33
+      }
+    },
+    {
+      "arxiv_id": "2507.07289",
+      "pub_key": "2507-07289",
+      "n_entries": 126,
+      "n_candidates": 48,
+      "n_matched": 43,
+      "n_unmatched": 83,
+      "rules": {
+        "null": 83,
+        "title": 43
+      }
+    },
+    {
+      "arxiv_id": "2507.08431",
+      "pub_key": "2507-08431",
+      "n_entries": 130,
+      "n_candidates": 2,
+      "n_matched": 1,
+      "n_unmatched": 129,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 129
+      }
+    },
+    {
+      "arxiv_id": "2507.10254",
+      "pub_key": "2507-10254",
+      "n_entries": 19,
+      "n_candidates": 4,
+      "n_matched": 0,
+      "n_unmatched": 19,
+      "rules": {
+        "null": 19
+      }
+    },
+    {
+      "arxiv_id": "2507.09194",
+      "pub_key": "2507-09194",
+      "n_entries": 73,
+      "n_candidates": 18,
+      "n_matched": 15,
+      "n_unmatched": 58,
+      "rules": {
+        "doi": 3,
+        "null": 58,
+        "title": 12
+      }
+    },
+    {
+      "arxiv_id": "2507.10670",
+      "pub_key": "2507-10670",
+      "n_entries": 104,
+      "n_candidates": 6,
+      "n_matched": 6,
+      "n_unmatched": 98,
+      "rules": {
+        "arxiv_url": 5,
+        "doi": 1,
+        "null": 98
+      }
+    },
+    {
+      "arxiv_id": "2507.10455",
+      "pub_key": "2507-10455",
+      "n_entries": 58,
+      "n_candidates": 50,
+      "n_matched": 46,
+      "n_unmatched": 12,
+      "rules": {
+        "arxiv_url": 3,
+        "null": 12,
+        "title": 43
+      }
+    },
+    {
+      "arxiv_id": "2507.08197",
+      "pub_key": "2507-08197",
+      "n_entries": 28,
+      "n_candidates": 13,
+      "n_matched": 12,
+      "n_unmatched": 16,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 16,
+        "title": 10
+      }
+    },
+    {
+      "arxiv_id": "2507.09616",
+      "pub_key": "2507-09616",
+      "n_entries": 57,
+      "n_candidates": 47,
+      "n_matched": 42,
+      "n_unmatched": 15,
+      "rules": {
+        "arxiv_url": 4,
+        "null": 15,
+        "title": 38
+      }
+    },
+    {
+      "arxiv_id": "2507.10097",
+      "pub_key": "2507-10097",
+      "n_entries": 22,
+      "n_candidates": 15,
+      "n_matched": 15,
+      "n_unmatched": 7,
+      "rules": {
+        "null": 7,
+        "title": 15
+      }
+    },
+    {
+      "arxiv_id": "2507.07613",
+      "pub_key": "2507-07613",
+      "n_entries": 44,
+      "n_candidates": 19,
+      "n_matched": 15,
+      "n_unmatched": 29,
+      "rules": {
+        "arxiv_url": 5,
+        "doi": 2,
+        "null": 29,
+        "title": 8
+      }
+    },
+    {
+      "arxiv_id": "2507.07232",
+      "pub_key": "2507-07232",
+      "n_entries": 49,
+      "n_candidates": 1,
+      "n_matched": 1,
+      "n_unmatched": 48,
+      "rules": {
+        "null": 48,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.09236",
+      "pub_key": "2507-09236",
+      "n_entries": 27,
+      "n_candidates": 10,
+      "n_matched": 10,
+      "n_unmatched": 17,
+      "rules": {
+        "null": 17,
+        "title": 10
+      }
+    },
+    {
+      "arxiv_id": "2507.06737",
+      "pub_key": "2507-06737",
+      "n_entries": 18,
+      "n_candidates": 8,
+      "n_matched": 0,
+      "n_unmatched": 18,
+      "rules": {
+        "null": 18
+      }
+    },
+    {
+      "arxiv_id": "2507.08599",
+      "pub_key": "2507-08599",
+      "n_entries": 16,
+      "n_candidates": 2,
+      "n_matched": 2,
+      "n_unmatched": 14,
+      "rules": {
+        "null": 14,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.07654",
+      "pub_key": "2507-07654",
+      "n_entries": 46,
+      "n_candidates": 16,
+      "n_matched": 9,
+      "n_unmatched": 37,
+      "rules": {
+        "null": 37,
+        "title": 9
+      }
+    },
+    {
+      "arxiv_id": "2507.10111",
+      "pub_key": "2507-10111",
+      "n_entries": 50,
+      "n_candidates": 19,
+      "n_matched": 8,
+      "n_unmatched": 42,
+      "rules": {
+        "arxiv_url": 5,
+        "null": 42,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.11574",
+      "pub_key": "2507-11574",
+      "n_entries": 38,
+      "n_candidates": 24,
+      "n_matched": 21,
+      "n_unmatched": 17,
+      "rules": {
+        "arxiv_url": 6,
+        "null": 17,
+        "title": 15
+      }
+    },
+    {
+      "arxiv_id": "2507.10204",
+      "pub_key": "2507-10204",
+      "n_entries": 33,
+      "n_candidates": 13,
+      "n_matched": 13,
+      "n_unmatched": 20,
+      "rules": {
+        "arxiv_url": 1,
+        "doi": 1,
+        "null": 20,
+        "title": 11
+      }
+    },
+    {
+      "arxiv_id": "2507.07695",
+      "pub_key": "2507-07695",
+      "n_entries": 30,
+      "n_candidates": 19,
+      "n_matched": 19,
+      "n_unmatched": 11,
+      "rules": {
+        "arxiv_url": 5,
+        "doi": 1,
+        "null": 11,
+        "title": 13
+      }
+    },
+    {
+      "arxiv_id": "2507.06694",
+      "pub_key": "2507-06694",
+      "n_entries": 43,
+      "n_candidates": 16,
+      "n_matched": 14,
+      "n_unmatched": 29,
+      "rules": {
+        "doi": 3,
+        "null": 29,
+        "title": 11
+      }
+    },
+    {
+      "arxiv_id": "2507.09355",
+      "pub_key": "2507-09355",
+      "n_entries": 5,
+      "n_candidates": 2,
+      "n_matched": 2,
+      "n_unmatched": 3,
+      "rules": {
+        "null": 3,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.08985",
+      "pub_key": "2507-08985",
+      "n_entries": 39,
+      "n_candidates": 20,
+      "n_matched": 19,
+      "n_unmatched": 20,
+      "rules": {
+        "null": 20,
+        "title": 19
+      }
+    },
+    {
+      "arxiv_id": "2507.11231",
+      "pub_key": "2507-11231",
+      "n_entries": 58,
+      "n_candidates": 40,
+      "n_matched": 36,
+      "n_unmatched": 22,
+      "rules": {
+        "null": 22,
+        "title": 36
+      }
+    },
+    {
+      "arxiv_id": "2507.11089",
+      "pub_key": "2507-11089",
+      "n_entries": 45,
+      "n_candidates": 33,
+      "n_matched": 31,
+      "n_unmatched": 14,
+      "rules": {
+        "doi": 5,
+        "null": 14,
+        "title": 26
+      }
+    },
+    {
+      "arxiv_id": "2507.11566",
+      "pub_key": "2507-11566",
+      "n_entries": 57,
+      "n_candidates": 15,
+      "n_matched": 15,
+      "n_unmatched": 42,
+      "rules": {
+        "arxiv_url": 4,
+        "null": 42,
+        "title": 11
+      }
+    },
+    {
+      "arxiv_id": "2507.08711",
+      "pub_key": "2507-08711",
+      "n_entries": 61,
+      "n_candidates": 32,
+      "n_matched": 32,
+      "n_unmatched": 29,
+      "rules": {
+        "arxiv_url": 13,
+        "null": 29,
+        "title": 19
+      }
+    },
+    {
+      "arxiv_id": "2507.08670",
+      "pub_key": "2507-08670",
+      "n_entries": 19,
+      "n_candidates": 11,
+      "n_matched": 10,
+      "n_unmatched": 9,
+      "rules": {
+        "null": 9,
+        "title": 10
+      }
+    },
+    {
+      "arxiv_id": "2507.07876",
+      "pub_key": "2507-07876",
+      "n_entries": 120,
+      "n_candidates": 1,
+      "n_matched": 1,
+      "n_unmatched": 119,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 119
+      }
+    },
+    {
+      "arxiv_id": "2507.07711",
+      "pub_key": "2507-07711",
+      "n_entries": 29,
+      "n_candidates": 11,
+      "n_matched": 10,
+      "n_unmatched": 19,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 19,
+        "title": 8
+      }
+    },
+    {
+      "arxiv_id": "2507.10506",
+      "pub_key": "2507-10506",
+      "n_entries": 51,
+      "n_candidates": 23,
+      "n_matched": 10,
+      "n_unmatched": 41,
+      "rules": {
+        "null": 41,
+        "title": 10
+      }
+    },
+    {
+      "arxiv_id": "2507.08724",
+      "pub_key": "2507-08724",
+      "n_entries": 23,
+      "n_candidates": 4,
+      "n_matched": 4,
+      "n_unmatched": 19,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 19,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.08096",
+      "pub_key": "2507-08096",
+      "n_entries": 20,
+      "n_candidates": 6,
+      "n_matched": 5,
+      "n_unmatched": 15,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 15,
+        "title": 4
+      }
+    },
+    {
+      "arxiv_id": "2507.07152",
+      "pub_key": "2507-07152",
+      "n_entries": 21,
+      "n_candidates": 8,
+      "n_matched": 4,
+      "n_unmatched": 17,
+      "rules": {
+        "null": 17,
+        "title": 4
+      }
+    },
+    {
+      "arxiv_id": "2507.09394",
+      "pub_key": "2507-09394",
+      "n_entries": 23,
+      "n_candidates": 15,
+      "n_matched": 13,
+      "n_unmatched": 10,
+      "rules": {
+        "arxiv_url": 4,
+        "null": 10,
+        "title": 9
+      }
+    },
+    {
+      "arxiv_id": "2507.07140",
+      "pub_key": "2507-07140",
+      "n_entries": 43,
+      "n_candidates": 36,
+      "n_matched": 36,
+      "n_unmatched": 7,
+      "rules": {
+        "arxiv_url": 29,
+        "doi": 1,
+        "null": 7,
+        "title": 6
+      }
+    },
+    {
+      "arxiv_id": "2507.08674",
+      "pub_key": "2507-08674",
+      "n_entries": 50,
+      "n_candidates": 12,
+      "n_matched": 12,
+      "n_unmatched": 38,
+      "rules": {
+        "null": 38,
+        "title": 12
+      }
+    },
+    {
+      "arxiv_id": "2507.11103",
+      "pub_key": "2507-11103",
+      "n_entries": 54,
+      "n_candidates": 37,
+      "n_matched": 0,
+      "n_unmatched": 54,
+      "rules": {
+        "null": 54
+      }
+    },
+    {
+      "arxiv_id": "2507.07161",
+      "pub_key": "2507-07161",
+      "n_entries": 59,
+      "n_candidates": 47,
+      "n_matched": 44,
+      "n_unmatched": 15,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 15,
+        "title": 43
+      }
+    },
+    {
+      "arxiv_id": "2507.11534",
+      "pub_key": "2507-11534",
+      "n_entries": 7,
+      "n_candidates": 4,
+      "n_matched": 3,
+      "n_unmatched": 4,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 4,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.10490",
+      "pub_key": "2507-10490",
+      "n_entries": 36,
+      "n_candidates": 30,
+      "n_matched": 27,
+      "n_unmatched": 9,
+      "rules": {
+        "arxiv_url": 5,
+        "null": 9,
+        "title": 22
+      }
+    },
+    {
+      "arxiv_id": "2507.08777",
+      "pub_key": "2507-08777",
+      "n_entries": 20,
+      "n_candidates": 15,
+      "n_matched": 3,
+      "n_unmatched": 17,
+      "rules": {
+        "null": 17,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.08870",
+      "pub_key": "2507-08870",
+      "n_entries": 38,
+      "n_candidates": 19,
+      "n_matched": 19,
+      "n_unmatched": 19,
+      "rules": {
+        "arxiv_url": 16,
+        "null": 19,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.10182",
+      "pub_key": "2507-10182",
+      "n_entries": 76,
+      "n_candidates": 7,
+      "n_matched": 7,
+      "n_unmatched": 69,
+      "rules": {
+        "arxiv_url": 4,
+        "null": 69,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.09961",
+      "pub_key": "2507-09961",
+      "n_entries": 72,
+      "n_candidates": 52,
+      "n_matched": 48,
+      "n_unmatched": 24,
+      "rules": {
+        "arxiv_url": 4,
+        "null": 24,
+        "title": 44
+      }
+    },
+    {
+      "arxiv_id": "2507.10692",
+      "pub_key": "2507-10692",
+      "n_entries": 28,
+      "n_candidates": 8,
+      "n_matched": 0,
+      "n_unmatched": 28,
+      "rules": {
+        "null": 28
+      }
+    },
+    {
+      "arxiv_id": "2507.06810",
+      "pub_key": "2507-06810",
+      "n_entries": 45,
+      "n_candidates": 28,
+      "n_matched": 27,
+      "n_unmatched": 18,
+      "rules": {
+        "null": 18,
+        "title": 27
+      }
+    },
+    {
+      "arxiv_id": "2507.11413",
+      "pub_key": "2507-11413",
+      "n_entries": 10,
+      "n_candidates": 9,
+      "n_matched": 8,
+      "n_unmatched": 2,
+      "rules": {
+        "null": 2,
+        "title": 8
+      }
+    },
+    {
+      "arxiv_id": "2507.11404",
+      "pub_key": "2507-11404",
+      "n_entries": 31,
+      "n_candidates": 1,
+      "n_matched": 1,
+      "n_unmatched": 30,
+      "rules": {
+        "null": 30,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.06684",
+      "pub_key": "2507-06684",
+      "n_entries": 14,
+      "n_candidates": 4,
+      "n_matched": 4,
+      "n_unmatched": 10,
+      "rules": {
+        "null": 10,
+        "title": 4
+      }
+    },
+    {
+      "arxiv_id": "2507.10728",
+      "pub_key": "2507-10728",
+      "n_entries": 13,
+      "n_candidates": 3,
+      "n_matched": 2,
+      "n_unmatched": 11,
+      "rules": {
+        "null": 11,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.06725",
+      "pub_key": "2507-06725",
+      "n_entries": 22,
+      "n_candidates": 7,
+      "n_matched": 0,
+      "n_unmatched": 22,
+      "rules": {
+        "null": 22
+      }
+    },
+    {
+      "arxiv_id": "2507.07898",
+      "pub_key": "2507-07898",
+      "n_entries": 10,
+      "n_candidates": 4,
+      "n_matched": 3,
+      "n_unmatched": 7,
+      "rules": {
+        "null": 7,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.10576",
+      "pub_key": "2507-10576",
+      "n_entries": 58,
+      "n_candidates": 35,
+      "n_matched": 17,
+      "n_unmatched": 41,
+      "rules": {
+        "arxiv_url": 11,
+        "doi": 6,
+        "null": 41
+      }
+    },
+    {
+      "arxiv_id": "2507.11513",
+      "pub_key": "2507-11513",
+      "n_entries": 77,
+      "n_candidates": 34,
+      "n_matched": 20,
+      "n_unmatched": 57,
+      "rules": {
+        "null": 57,
+        "title": 20
+      }
+    },
+    {
+      "arxiv_id": "2507.07200",
+      "pub_key": "2507-07200",
+      "n_entries": 20,
+      "n_candidates": 11,
+      "n_matched": 4,
+      "n_unmatched": 16,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 16,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.11369",
+      "pub_key": "2507-11369",
+      "n_entries": 34,
+      "n_candidates": 9,
+      "n_matched": 0,
+      "n_unmatched": 34,
+      "rules": {
+        "null": 34
+      }
+    },
+    {
+      "arxiv_id": "2507.10811",
+      "pub_key": "2507-10811",
+      "n_entries": 45,
+      "n_candidates": 7,
+      "n_matched": 6,
+      "n_unmatched": 39,
+      "rules": {
+        "null": 39,
+        "title": 6
+      }
+    },
+    {
+      "arxiv_id": "2507.08595",
+      "pub_key": "2507-08595",
+      "n_entries": 68,
+      "n_candidates": 5,
+      "n_matched": 3,
+      "n_unmatched": 65,
+      "rules": {
+        "null": 65,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.08679",
+      "pub_key": "2507-08679",
+      "n_entries": 25,
+      "n_candidates": 20,
+      "n_matched": 19,
+      "n_unmatched": 6,
+      "rules": {
+        "arxiv_url": 15,
+        "null": 6,
+        "title": 4
+      }
+    },
+    {
+      "arxiv_id": "2507.07926",
+      "pub_key": "2507-07926",
+      "n_entries": 96,
+      "n_candidates": 26,
+      "n_matched": 22,
+      "n_unmatched": 74,
+      "rules": {
+        "arxiv_url": 4,
+        "null": 74,
+        "title": 18
+      }
+    },
+    {
+      "arxiv_id": "2507.09384",
+      "pub_key": "2507-09384",
+      "n_entries": 19,
+      "n_candidates": 3,
+      "n_matched": 2,
+      "n_unmatched": 17,
+      "rules": {
+        "null": 17,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.10006",
+      "pub_key": "2507-10006",
+      "n_entries": 146,
+      "n_candidates": 39,
+      "n_matched": 36,
+      "n_unmatched": 110,
+      "rules": {
+        "arxiv_url": 4,
+        "null": 110,
+        "title": 32
+      }
+    },
+    {
+      "arxiv_id": "2507.10513",
+      "pub_key": "2507-10513",
+      "n_entries": 43,
+      "n_candidates": 15,
+      "n_matched": 13,
+      "n_unmatched": 30,
+      "rules": {
+        "null": 30,
+        "title": 13
+      }
+    },
+    {
+      "arxiv_id": "2507.09017",
+      "pub_key": "2507-09017",
+      "n_entries": 20,
+      "n_candidates": 10,
+      "n_matched": 7,
+      "n_unmatched": 13,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 13,
+        "title": 6
+      }
+    },
+    {
+      "arxiv_id": "2507.11443",
+      "pub_key": "2507-11443",
+      "n_entries": 35,
+      "n_candidates": 18,
+      "n_matched": 18,
+      "n_unmatched": 17,
+      "rules": {
+        "arxiv_url": 5,
+        "null": 17,
+        "title": 13
+      }
+    },
+    {
+      "arxiv_id": "2507.07564",
+      "pub_key": "2507-07564",
+      "n_entries": 26,
+      "n_candidates": 2,
+      "n_matched": 0,
+      "n_unmatched": 26,
+      "rules": {
+        "null": 26
+      }
+    },
+    {
+      "arxiv_id": "2507.09542",
+      "pub_key": "2507-09542",
+      "n_entries": 55,
+      "n_candidates": 42,
+      "n_matched": 39,
+      "n_unmatched": 16,
+      "rules": {
+        "doi": 2,
+        "null": 16,
+        "title": 37
+      }
+    },
+    {
+      "arxiv_id": "2507.08822",
+      "pub_key": "2507-08822",
+      "n_entries": 5,
+      "n_candidates": 1,
+      "n_matched": 0,
+      "n_unmatched": 5,
+      "rules": {
+        "null": 5
+      }
+    },
+    {
+      "arxiv_id": "2507.08915",
+      "pub_key": "2507-08915",
+      "n_entries": 39,
+      "n_candidates": 3,
+      "n_matched": 3,
+      "n_unmatched": 36,
+      "rules": {
+        "null": 36,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.07559",
+      "pub_key": "2507-07559",
+      "n_entries": 60,
+      "n_candidates": 17,
+      "n_matched": 13,
+      "n_unmatched": 47,
+      "rules": {
+        "null": 47,
+        "title": 13
+      }
+    },
+    {
+      "arxiv_id": "2507.09184",
+      "pub_key": "2507-09184",
+      "n_entries": 87,
+      "n_candidates": 48,
+      "n_matched": 48,
+      "n_unmatched": 39,
+      "rules": {
+        "arxiv_url": 11,
+        "null": 39,
+        "title": 37
+      }
+    },
+    {
+      "arxiv_id": "2507.10689",
+      "pub_key": "2507-10689",
+      "n_entries": 61,
+      "n_candidates": 33,
+      "n_matched": 29,
+      "n_unmatched": 32,
+      "rules": {
+        "arxiv_url": 9,
+        "null": 32,
+        "title": 20
+      }
+    },
+    {
+      "arxiv_id": "2507.08183",
+      "pub_key": "2507-08183",
+      "n_entries": 93,
+      "n_candidates": 29,
+      "n_matched": 28,
+      "n_unmatched": 65,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 65,
+        "title": 26
+      }
+    },
+    {
+      "arxiv_id": "2507.09413",
+      "pub_key": "2507-09413",
+      "n_entries": 96,
+      "n_candidates": 37,
+      "n_matched": 34,
+      "n_unmatched": 62,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 62,
+        "title": 32
+      }
+    },
+    {
+      "arxiv_id": "2507.08360",
+      "pub_key": "2507-08360",
+      "n_entries": 16,
+      "n_candidates": 4,
+      "n_matched": 4,
+      "n_unmatched": 12,
+      "rules": {
+        "arxiv_url": 3,
+        "null": 12,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.07521",
+      "pub_key": "2507-07521",
+      "n_entries": 34,
+      "n_candidates": 18,
+      "n_matched": 18,
+      "n_unmatched": 16,
+      "rules": {
+        "arxiv_url": 6,
+        "null": 16,
+        "title": 12
+      }
+    },
+    {
+      "arxiv_id": "2507.11010",
+      "pub_key": "2507-11010",
+      "n_entries": 184,
+      "n_candidates": 6,
+      "n_matched": 6,
+      "n_unmatched": 178,
+      "rules": {
+        "null": 178,
+        "title": 6
+      }
+    },
+    {
+      "arxiv_id": "2507.10909",
+      "pub_key": "2507-10909",
+      "n_entries": 20,
+      "n_candidates": 4,
+      "n_matched": 0,
+      "n_unmatched": 20,
+      "rules": {
+        "null": 20
+      }
+    },
+    {
+      "arxiv_id": "2507.09536",
+      "pub_key": "2507-09536",
+      "n_entries": 27,
+      "n_candidates": 11,
+      "n_matched": 11,
+      "n_unmatched": 16,
+      "rules": {
+        "null": 16,
+        "title": 11
+      }
+    },
+    {
+      "arxiv_id": "2507.09295",
+      "pub_key": "2507-09295",
+      "n_entries": 55,
+      "n_candidates": 36,
+      "n_matched": 34,
+      "n_unmatched": 21,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 21,
+        "title": 32
+      }
+    },
+    {
+      "arxiv_id": "2507.09789",
+      "pub_key": "2507-09789",
+      "n_entries": 42,
+      "n_candidates": 12,
+      "n_matched": 5,
+      "n_unmatched": 37,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 37,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.09019",
+      "pub_key": "2507-09019",
+      "n_entries": 29,
+      "n_candidates": 19,
+      "n_matched": 20,
+      "n_unmatched": 9,
+      "rules": {
+        "arxiv_url": 1,
+        "doi": 1,
+        "null": 9,
+        "title": 18
+      }
+    },
+    {
+      "arxiv_id": "2507.11292",
+      "pub_key": "2507-11292",
+      "n_entries": 49,
+      "n_candidates": 22,
+      "n_matched": 21,
+      "n_unmatched": 28,
+      "rules": {
+        "arxiv_url": 10,
+        "null": 28,
+        "title": 11
+      }
+    },
+    {
+      "arxiv_id": "2507.06779",
+      "pub_key": "2507-06779",
+      "n_entries": 68,
+      "n_candidates": 24,
+      "n_matched": 0,
+      "n_unmatched": 68,
+      "rules": {
+        "null": 68
+      }
+    },
+    {
+      "arxiv_id": "2507.08301",
+      "pub_key": "2507-08301",
+      "n_entries": 42,
+      "n_candidates": 21,
+      "n_matched": 0,
+      "n_unmatched": 42,
+      "rules": {
+        "null": 42
+      }
+    },
+    {
+      "arxiv_id": "2507.09895",
+      "pub_key": "2507-09895",
+      "n_entries": 15,
+      "n_candidates": 6,
+      "n_matched": 5,
+      "n_unmatched": 10,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 10,
+        "title": 4
+      }
+    },
+    {
+      "arxiv_id": "2507.10799",
+      "pub_key": "2507-10799",
+      "n_entries": 19,
+      "n_candidates": 7,
+      "n_matched": 7,
+      "n_unmatched": 12,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 12,
+        "title": 6
+      }
+    },
+    {
+      "arxiv_id": "2507.09751",
+      "pub_key": "2507-09751",
+      "n_entries": 79,
+      "n_candidates": 24,
+      "n_matched": 24,
+      "n_unmatched": 55,
+      "rules": {
+        "arxiv_url": 18,
+        "null": 55,
+        "title": 6
+      }
+    },
+    {
+      "arxiv_id": "2507.07531",
+      "pub_key": "2507-07531",
+      "n_entries": 26,
+      "n_candidates": 16,
+      "n_matched": 8,
+      "n_unmatched": 18,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 18,
+        "title": 6
+      }
+    },
+    {
+      "arxiv_id": "2507.07074",
+      "pub_key": "2507-07074",
+      "n_entries": 26,
+      "n_candidates": 19,
+      "n_matched": 17,
+      "n_unmatched": 9,
+      "rules": {
+        "null": 9,
+        "title": 17
+      }
+    },
+    {
+      "arxiv_id": "2507.07349",
+      "pub_key": "2507-07349",
+      "n_entries": 63,
+      "n_candidates": 5,
+      "n_matched": 3,
+      "n_unmatched": 60,
+      "rules": {
+        "null": 60,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.09941",
+      "pub_key": "2507-09941",
+      "n_entries": 64,
+      "n_candidates": 47,
+      "n_matched": 26,
+      "n_unmatched": 38,
+      "rules": {
+        "null": 38,
+        "title": 26
+      }
+    },
+    {
+      "arxiv_id": "2507.10203",
+      "pub_key": "2507-10203",
+      "n_entries": 40,
+      "n_candidates": 26,
+      "n_matched": 25,
+      "n_unmatched": 15,
+      "rules": {
+        "arxiv_url": 7,
+        "null": 15,
+        "title": 18
+      }
+    },
+    {
+      "arxiv_id": "2507.11445",
+      "pub_key": "2507-11445",
+      "n_entries": 49,
+      "n_candidates": 14,
+      "n_matched": 10,
+      "n_unmatched": 39,
+      "rules": {
+        "arxiv_url": 2,
+        "doi": 3,
+        "null": 39,
+        "title": 5
+      }
+    },
+    {
+      "arxiv_id": "2507.08612",
+      "pub_key": "2507-08612",
+      "n_entries": 54,
+      "n_candidates": 26,
+      "n_matched": 23,
+      "n_unmatched": 31,
+      "rules": {
+        "null": 31,
+        "title": 23
+      }
+    },
+    {
+      "arxiv_id": "2507.08994",
+      "pub_key": "2507-08994",
+      "n_entries": 43,
+      "n_candidates": 29,
+      "n_matched": 28,
+      "n_unmatched": 15,
+      "rules": {
+        "arxiv_url": 3,
+        "null": 15,
+        "title": 25
+      }
+    },
+    {
+      "arxiv_id": "2507.09455",
+      "pub_key": "2507-09455",
+      "n_entries": 42,
+      "n_candidates": 9,
+      "n_matched": 7,
+      "n_unmatched": 35,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 35,
+        "title": 6
+      }
+    },
+    {
+      "arxiv_id": "2507.09487",
+      "pub_key": "2507-09487",
+      "n_entries": 57,
+      "n_candidates": 28,
+      "n_matched": 26,
+      "n_unmatched": 31,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 31,
+        "title": 24
+      }
+    },
+    {
+      "arxiv_id": "2507.08487",
+      "pub_key": "2507-08487",
+      "n_entries": 52,
+      "n_candidates": 6,
+      "n_matched": 6,
+      "n_unmatched": 46,
+      "rules": {
+        "null": 46,
+        "title": 6
+      }
+    },
+    {
+      "arxiv_id": "2507.06995",
+      "pub_key": "2507-06995",
+      "n_entries": 62,
+      "n_candidates": 28,
+      "n_matched": 12,
+      "n_unmatched": 50,
+      "rules": {
+        "null": 50,
+        "title": 12
+      }
+    },
+    {
+      "arxiv_id": "2507.06761",
+      "pub_key": "2507-06761",
+      "n_entries": 22,
+      "n_candidates": 5,
+      "n_matched": 5,
+      "n_unmatched": 17,
+      "rules": {
+        "arxiv_url": 4,
+        "null": 17,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.07109",
+      "pub_key": "2507-07109",
+      "n_entries": 9,
+      "n_candidates": 3,
+      "n_matched": 3,
+      "n_unmatched": 6,
+      "rules": {
+        "null": 6,
+        "title": 3
+      }
+    },
+    {
+      "arxiv_id": "2507.07318",
+      "pub_key": "2507-07318",
+      "n_entries": 18,
+      "n_candidates": 13,
+      "n_matched": 13,
+      "n_unmatched": 5,
+      "rules": {
+        "arxiv_url": 1,
+        "doi": 2,
+        "null": 5,
+        "title": 10
+      }
+    },
+    {
+      "arxiv_id": "2507.10073",
+      "pub_key": "2507-10073",
+      "n_entries": 22,
+      "n_candidates": 12,
+      "n_matched": 13,
+      "n_unmatched": 9,
+      "rules": {
+        "arxiv_url": 6,
+        "null": 9,
+        "title": 7
+      }
+    },
+    {
+      "arxiv_id": "2507.06745",
+      "pub_key": "2507-06745",
+      "n_entries": 20,
+      "n_candidates": 1,
+      "n_matched": 1,
+      "n_unmatched": 19,
+      "rules": {
+        "null": 19,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.11436",
+      "pub_key": "2507-11436",
+      "n_entries": 20,
+      "n_candidates": 7,
+      "n_matched": 6,
+      "n_unmatched": 14,
+      "rules": {
+        "null": 14,
+        "title": 6
+      }
+    },
+    {
+      "arxiv_id": "2507.11099",
+      "pub_key": "2507-11099",
+      "n_entries": 333,
+      "n_candidates": 160,
+      "n_matched": 202,
+      "n_unmatched": 131,
+      "rules": {
+        "arxiv_url": 30,
+        "null": 131,
+        "title": 172
+      }
+    },
+    {
+      "arxiv_id": "2507.09318",
+      "pub_key": "2507-09318",
+      "n_entries": 75,
+      "n_candidates": 43,
+      "n_matched": 56,
+      "n_unmatched": 19,
+      "rules": {
+        "null": 19,
+        "title": 56
+      }
+    },
+    {
+      "arxiv_id": "2507.10746",
+      "pub_key": "2507-10746",
+      "n_entries": 75,
+      "n_candidates": 23,
+      "n_matched": 24,
+      "n_unmatched": 51,
+      "rules": {
+        "arxiv_url": 5,
+        "null": 51,
+        "title": 19
+      }
+    },
+    {
+      "arxiv_id": "2507.11523",
+      "pub_key": "2507-11523",
+      "n_entries": 30,
+      "n_candidates": 12,
+      "n_matched": 12,
+      "n_unmatched": 18,
+      "rules": {
+        "arxiv_url": 7,
+        "null": 18,
+        "title": 5
+      }
+    },
+    {
+      "arxiv_id": "2507.07096",
+      "pub_key": "2507-07096",
+      "n_entries": 18,
+      "n_candidates": 1,
+      "n_matched": 0,
+      "n_unmatched": 18,
+      "rules": {
+        "null": 18
+      }
+    },
+    {
+      "arxiv_id": "2507.10457",
+      "pub_key": "2507-10457",
+      "n_entries": 10,
+      "n_candidates": 5,
+      "n_matched": 5,
+      "n_unmatched": 5,
+      "rules": {
+        "arxiv_url": 2,
+        "doi": 1,
+        "null": 5,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.10624",
+      "pub_key": "2507-10624",
+      "n_entries": 86,
+      "n_candidates": 46,
+      "n_matched": 54,
+      "n_unmatched": 32,
+      "rules": {
+        "arxiv_url": 33,
+        "null": 32,
+        "title": 21
+      }
+    },
+    {
+      "arxiv_id": "2507.09707",
+      "pub_key": "2507-09707",
+      "n_entries": 23,
+      "n_candidates": 5,
+      "n_matched": 3,
+      "n_unmatched": 20,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 20,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.11327",
+      "pub_key": "2507-11327",
+      "n_entries": 62,
+      "n_candidates": 19,
+      "n_matched": 0,
+      "n_unmatched": 62,
+      "rules": {
+        "null": 62
+      }
+    },
+    {
+      "arxiv_id": "2507.07045",
+      "pub_key": "2507-07045",
+      "n_entries": 4,
+      "n_candidates": 5,
+      "n_matched": 4,
+      "n_unmatched": 0,
+      "rules": {
+        "arxiv_url": 2,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.09566",
+      "pub_key": "2507-09566",
+      "n_entries": 30,
+      "n_candidates": 14,
+      "n_matched": 12,
+      "n_unmatched": 18,
+      "rules": {
+        "arxiv_url": 4,
+        "null": 18,
+        "title": 8
+      }
+    },
+    {
+      "arxiv_id": "2507.11095",
+      "pub_key": "2507-11095",
+      "n_entries": 17,
+      "n_candidates": 4,
+      "n_matched": 0,
+      "n_unmatched": 17,
+      "rules": {
+        "null": 17
+      }
+    },
+    {
+      "arxiv_id": "2507.07923",
+      "pub_key": "2507-07923",
+      "n_entries": 12,
+      "n_candidates": 5,
+      "n_matched": 1,
+      "n_unmatched": 11,
+      "rules": {
+        "null": 11,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.11297",
+      "pub_key": "2507-11297",
+      "n_entries": 57,
+      "n_candidates": 20,
+      "n_matched": 14,
+      "n_unmatched": 43,
+      "rules": {
+        "arxiv_url": 4,
+        "null": 43,
+        "title": 10
+      }
+    },
+    {
+      "arxiv_id": "2507.11283",
+      "pub_key": "2507-11283",
+      "n_entries": 31,
+      "n_candidates": 11,
+      "n_matched": 10,
+      "n_unmatched": 21,
+      "rules": {
+        "null": 21,
+        "title": 10
+      }
+    },
+    {
+      "arxiv_id": "2507.11205",
+      "pub_key": "2507-11205",
+      "n_entries": 76,
+      "n_candidates": 29,
+      "n_matched": 27,
+      "n_unmatched": 49,
+      "rules": {
+        "null": 49,
+        "title": 27
+      }
+    },
+    {
+      "arxiv_id": "2507.08362",
+      "pub_key": "2507-08362",
+      "n_entries": 25,
+      "n_candidates": 12,
+      "n_matched": 11,
+      "n_unmatched": 14,
+      "rules": {
+        "arxiv_url": 3,
+        "null": 14,
+        "title": 8
+      }
+    },
+    {
+      "arxiv_id": "2507.08174",
+      "pub_key": "2507-08174",
+      "n_entries": 40,
+      "n_candidates": 4,
+      "n_matched": 1,
+      "n_unmatched": 39,
+      "rules": {
+        "null": 39,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.10808",
+      "pub_key": "2507-10808",
+      "n_entries": 65,
+      "n_candidates": 12,
+      "n_matched": 12,
+      "n_unmatched": 53,
+      "rules": {
+        "arxiv_url": 5,
+        "null": 53,
+        "title": 7
+      }
+    },
+    {
+      "arxiv_id": "2507.07003",
+      "pub_key": "2507-07003",
+      "n_entries": 28,
+      "n_candidates": 11,
+      "n_matched": 4,
+      "n_unmatched": 24,
+      "rules": {
+        "null": 24,
+        "title": 4
+      }
+    },
+    {
+      "arxiv_id": "2507.08865",
+      "pub_key": "2507-08865",
+      "n_entries": 47,
+      "n_candidates": 42,
+      "n_matched": 39,
+      "n_unmatched": 8,
+      "rules": {
+        "null": 8,
+        "title": 39
+      }
+    },
+    {
+      "arxiv_id": "2507.08238",
+      "pub_key": "2507-08238",
+      "n_entries": 23,
+      "n_candidates": 9,
+      "n_matched": 9,
+      "n_unmatched": 14,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 14,
+        "title": 8
+      }
+    },
+    {
+      "arxiv_id": "2507.06920",
+      "pub_key": "2507-06920",
+      "n_entries": 48,
+      "n_candidates": 31,
+      "n_matched": 27,
+      "n_unmatched": 21,
+      "rules": {
+        "arxiv_url": 12,
+        "doi": 7,
+        "null": 21,
+        "title": 8
+      }
+    },
+    {
+      "arxiv_id": "2507.08748",
+      "pub_key": "2507-08748",
+      "n_entries": 13,
+      "n_candidates": 11,
+      "n_matched": 1,
+      "n_unmatched": 12,
+      "rules": {
+        "null": 12,
+        "title": 1
+      }
+    },
+    {
+      "arxiv_id": "2507.10515",
+      "pub_key": "2507-10515",
+      "n_entries": 54,
+      "n_candidates": 21,
+      "n_matched": 10,
+      "n_unmatched": 44,
+      "rules": {
+        "null": 44,
+        "title": 10
+      }
+    },
+    {
+      "arxiv_id": "2507.08186",
+      "pub_key": "2507-08186",
+      "n_entries": 22,
+      "n_candidates": 8,
+      "n_matched": 0,
+      "n_unmatched": 22,
+      "rules": {
+        "null": 22
+      }
+    },
+    {
+      "arxiv_id": "2507.07576",
+      "pub_key": "2507-07576",
+      "n_entries": 46,
+      "n_candidates": 14,
+      "n_matched": 11,
+      "n_unmatched": 35,
+      "rules": {
+        "null": 35,
+        "title": 11
+      }
+    },
+    {
+      "arxiv_id": "2507.08441",
+      "pub_key": "2507-08441",
+      "n_entries": 68,
+      "n_candidates": 58,
+      "n_matched": 56,
+      "n_unmatched": 12,
+      "rules": {
+        "arxiv_url": 27,
+        "null": 12,
+        "title": 29
+      }
+    },
+    {
+      "arxiv_id": "2507.10947",
+      "pub_key": "2507-10947",
+      "n_entries": 33,
+      "n_candidates": 12,
+      "n_matched": 0,
+      "n_unmatched": 33,
+      "rules": {
+        "null": 33
+      }
+    },
+    {
+      "arxiv_id": "2507.11537",
+      "pub_key": "2507-11537",
+      "n_entries": 25,
+      "n_candidates": 12,
+      "n_matched": 0,
+      "n_unmatched": 25,
+      "rules": {
+        "null": 25
+      }
+    },
+    {
+      "arxiv_id": "2507.08255",
+      "pub_key": "2507-08255",
+      "n_entries": 24,
+      "n_candidates": 5,
+      "n_matched": 5,
+      "n_unmatched": 19,
+      "rules": {
+        "null": 19,
+        "title": 5
+      }
+    },
+    {
+      "arxiv_id": "2507.10117",
+      "pub_key": "2507-10117",
+      "n_entries": 18,
+      "n_candidates": 5,
+      "n_matched": 5,
+      "n_unmatched": 13,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 13,
+        "title": 4
+      }
+    },
+    {
+      "arxiv_id": "2507.08503",
+      "pub_key": "2507-08503",
+      "n_entries": 32,
+      "n_candidates": 11,
+      "n_matched": 8,
+      "n_unmatched": 24,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 24,
+        "title": 7
+      }
+    },
+    {
+      "arxiv_id": "2507.08839",
+      "pub_key": "2507-08839",
+      "n_entries": 24,
+      "n_candidates": 12,
+      "n_matched": 2,
+      "n_unmatched": 22,
+      "rules": {
+        "null": 22,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.08538",
+      "pub_key": "2507-08538",
+      "n_entries": 39,
+      "n_candidates": 23,
+      "n_matched": 22,
+      "n_unmatched": 17,
+      "rules": {
+        "arxiv_url": 6,
+        "doi": 4,
+        "null": 17,
+        "title": 12
+      }
+    },
+    {
+      "arxiv_id": "2507.09186",
+      "pub_key": "2507-09186",
+      "n_entries": 40,
+      "n_candidates": 6,
+      "n_matched": 6,
+      "n_unmatched": 34,
+      "rules": {
+        "arxiv_url": 4,
+        "null": 34,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.11247",
+      "pub_key": "2507-11247",
+      "n_entries": 46,
+      "n_candidates": 20,
+      "n_matched": 15,
+      "n_unmatched": 31,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 31,
+        "title": 13
+      }
+    },
+    {
+      "arxiv_id": "2507.07496",
+      "pub_key": "2507-07496",
+      "n_entries": 47,
+      "n_candidates": 22,
+      "n_matched": 15,
+      "n_unmatched": 32,
+      "rules": {
+        "arxiv_url": 10,
+        "null": 32,
+        "title": 5
+      }
+    },
+    {
+      "arxiv_id": "2507.10453",
+      "pub_key": "2507-10453",
+      "n_entries": 10,
+      "n_candidates": 4,
+      "n_matched": 2,
+      "n_unmatched": 8,
+      "rules": {
+        "null": 8,
+        "title": 2
+      }
+    },
+    {
+      "arxiv_id": "2507.09679",
+      "pub_key": "2507-09679",
+      "n_entries": 52,
+      "n_candidates": 15,
+      "n_matched": 5,
+      "n_unmatched": 47,
+      "rules": {
+        "null": 47,
+        "title": 5
+      }
+    },
+    {
+      "arxiv_id": "2507.09881",
+      "pub_key": "2507-09881",
+      "n_entries": 81,
+      "n_candidates": 71,
+      "n_matched": 70,
+      "n_unmatched": 11,
+      "rules": {
+        "arxiv_url": 14,
+        "null": 11,
+        "title": 56
+      }
+    },
+    {
+      "arxiv_id": "2507.08148",
+      "pub_key": "2507-08148",
+      "n_entries": 51,
+      "n_candidates": 32,
+      "n_matched": 28,
+      "n_unmatched": 23,
+      "rules": {
+        "null": 23,
+        "title": 28
+      }
+    },
+    {
+      "arxiv_id": "2507.08404",
+      "pub_key": "2507-08404",
+      "n_entries": 43,
+      "n_candidates": 17,
+      "n_matched": 15,
+      "n_unmatched": 28,
+      "rules": {
+        "arxiv_url": 2,
+        "null": 28,
+        "title": 13
+      }
+    },
+    {
+      "arxiv_id": "2507.10834",
+      "pub_key": "2507-10834",
+      "n_entries": 98,
+      "n_candidates": 21,
+      "n_matched": 18,
+      "n_unmatched": 80,
+      "rules": {
+        "arxiv_url": 6,
+        "null": 80,
+        "title": 12
+      }
+    },
+    {
+      "arxiv_id": "2507.11362",
+      "pub_key": "2507-11362",
+      "n_entries": 61,
+      "n_candidates": 5,
+      "n_matched": 4,
+      "n_unmatched": 57,
+      "rules": {
+        "null": 57,
+        "title": 4
+      }
+    },
+    {
+      "arxiv_id": "2507.07087",
+      "pub_key": "2507-07087",
+      "n_entries": 48,
+      "n_candidates": 8,
+      "n_matched": 12,
+      "n_unmatched": 36,
+      "rules": {
+        "null": 36,
+        "title": 12
+      }
+    },
+    {
+      "arxiv_id": "2507.08953",
+      "pub_key": "2507-08953",
+      "n_entries": 212,
+      "n_candidates": 145,
+      "n_matched": 136,
+      "n_unmatched": 76,
+      "rules": {
+        "arxiv_url": 14,
+        "null": 76,
+        "title": 122
+      }
+    },
+    {
+      "arxiv_id": "2507.09387",
+      "pub_key": "2507-09387",
+      "n_entries": 30,
+      "n_candidates": 15,
+      "n_matched": 1,
+      "n_unmatched": 29,
+      "rules": {
+        "arxiv_url": 1,
+        "null": 29
+      }
+    }
+  ]
+}
