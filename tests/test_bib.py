@@ -599,6 +599,22 @@ def test_read_bib_file_non_utf8(tmp_path: Path):
     assert [e["title"] for e in read_bib_file(broken, lenient=True)][0] == "Hochschulbücher"
 
 
+def test_read_bib_file_utf8_with_stray_cp1252_byte(tmp_path: Path):
+    """UTF-8 lẫn một byte \\xe9 lạc (cp1252 giải mã được) không được mojibake cả file."""
+    f = tmp_path / "mixed.bib"
+    f.write_bytes("@article{a, title={T}, author={Müller, Hans}}\n".encode("utf-8")
+                  + b"@misc{b, note={caf\xe9}}\n")
+    assert read_bib_file(f, lenient=True)[0]["authors"] == ["Müller, Hans"]
+
+
+def test_read_bib_file_latin1_with_cp1252_undefined_byte(tmp_path: Path):
+    """Latin-1 thật có byte cp1252 không định nghĩa vẫn đọc được phần còn lại."""
+    f = tmp_path / "latin.bib"
+    f.write_bytes("@article{a, title={T}, author={Gouaisbaut, Frédéric}}\n".encode("cp1252")
+                  + b"@misc{b, note={\x81}}\n")
+    assert read_bib_file(f, lenient=True)[0]["authors"] == ["Gouaisbaut, Frédéric"]
+
+
 def test_collect_bib_compile_path_ignores_unused_tex(tmp_path: Path):
     """Chỉ bóc \\bibitem và \\cite trong các file .tex nằm trên đường biên dịch."""
     main_tex = tmp_path / "main.tex"
