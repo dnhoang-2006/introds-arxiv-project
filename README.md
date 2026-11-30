@@ -548,9 +548,8 @@ phụ thuộc gì ngoài `src/requirements.txt`.
 | `pack_m1.py` | **M1.** Gộp kết quả M1 thành gói nộp. |
 | `pack_for_submit.py` | **M2.** Gộp `parsed/` thành 3 file rồi nén, để gửi cho thành viên khác. |
 | `check_optionB.py` | **M2.** Kiểm `parsed/` đúng phương án B trước khi gửi cho người khác. |
-| `count_multiparent2.py` | **M2.** Đếm node có nhiều hơn một cha trong `hierarchy.jsonl`. |
 
-Bốn script cuối là công cụ chẩn đoán dùng một lần trong lúc phát triển, giữ lại
+Ba script cuối là công cụ chẩn đoán dùng một lần trong lúc phát triển, giữ lại
 để kết quả trong Jupyter Book và các số liệu trong `docs/schema_m3.md` mục 9 có
 thể dựng lại được.
 
