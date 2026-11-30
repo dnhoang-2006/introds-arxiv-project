@@ -1,4 +1,4 @@
-﻿import json, glob, collections, os
+import json, glob, collections, os
 LEAF = {"sentence", "formula", "figure"}
 nonleaf = leaf = tot = 0
 files = glob.glob("parsed/*/hierarchy.jsonl")

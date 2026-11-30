@@ -1,0 +1,14 @@
+# Gộp các danh tính git của cùng một người, để `git shortlog -sn` và trang
+# Contributors trên GitHub hiện đúng 5 thành viên thay vì 9 tên.
+# Không đụng vào lịch sử commit; git chỉ đọc file này lúc hiển thị.
+#
+# Tên lấy từ bảng Thành viên trong README.md.
+# Cú pháp:  <tên chuẩn> <email chuẩn>  <tên cũ> <email cũ>
+
+Đặng Ngọc Hoàng <24120053@student.hcmus.edu.vn> Kirigaza612 <24120053@student.hcmus.edu.vn>
+Đặng Ngọc Hoàng <24120053@student.hcmus.edu.vn> Đặng Ngọc Hoàng <kirigazahoang@gmail.com>
+Đặng Ngọc Hoàng <24120053@student.hcmus.edu.vn> dnhoang-2006 <dnhoang-2006@users.noreply.github.com>
+Dương Ngọc Minh Thư <24120144@student.hcmus.edu.vn> dnmthuw <24120144@student.hcmus.edu.vn>
+Trần Ngọc Thanh Tú <24120152@student.hcmus.edu.vn> Tu-plus <tranngocthanhtu15@gmail.com>
+Nguyễn Lê Anh Tuấn <24120153@student.hcmus.edu.vn> CattoMeowz <nguyenngotruongmdf@gmail.com>
+Cáp Hửu Duy <24120177@student.hcmus.edu.vn> Huu-Duy <capvuduy@gmail.com>

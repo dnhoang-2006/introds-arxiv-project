@@ -12,3 +12,23 @@ Một dòng JSON mỗi nhãn:
 
 `groundtruth_arxiv_id` để `null` khi entry không khớp reference nào. Dòng đó vẫn
 sinh hàng trong candidate matrix (dữ liệu âm) nhưng không vào mẫu số khi tính MRR@5.
+
+## Vì sao nhãn được commit vào repo
+
+Đề Milestone 3, mục *Source Code*, nói repo *"contains only source files ... and
+excludes data files"*. Thư mục này là **ngoại lệ có chủ ý**, vì ba lý do:
+
+1. **Đề yêu cầu tài liệu hoá nhãn ngay trong repo.** Mục *Data Labelling*:
+   *"The internal format for these labels is up to the students but must be
+   clearly documented in the group's repository and presented in the poster."*
+2. **Việc chia tập làm trên toàn nhóm** (Q&A M3 câu 4 ý 3). Nhóm trưởng phải gom
+   nhãn của cả 5 người để chạy `src/match_main.py` một lần; repo là chỗ chia sẻ
+   duy nhất ai cũng có.
+3. **Nhãn gán tay là dữ liệu do người tạo ra, không phải dữ liệu sinh lại được.**
+   Mất là phải gán lại tay. Khác hẳn `parsed/` hay `corpus/` — chạy lại là có.
+
+Nhãn cuối cùng vẫn được công bố trong bảng `predictions` của Hugging Face
+dataset; bản trong repo là bản làm việc.
+
+Mỗi người khoảng 1 MB. `labels/predictions/<MSSV>.jsonl` do `match_main.py` sinh
+ra thì **không** commit — nó dựng lại được từ nhãn và code.
