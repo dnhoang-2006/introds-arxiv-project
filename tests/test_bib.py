@@ -180,6 +180,29 @@ def test_split_bibitems_multiple_environments():
     assert items[1][0] == "ref2"
 
 
+def test_split_bibitems_skips_whitespace_key():
+    """Bỏ qua \\bibitem chỉ có khoảng trắng trong key (ca thực tế 2503.15745)."""
+    tex = r"""
+    \begin{thebibliography}{2}
+    \bibitem{ } Author A. Empty key item. 2023.
+    \bibitem{ref1} Author B. Valid item. 2024.
+    \end{thebibliography}
+    """
+    assert split_bibitems(tex) == [("ref1", "Author B. Valid item. 2024.")]
+
+
+def test_collect_bib_skips_whitespace_bibitem_key(tmp_path: Path):
+    """File .tex chỉ có \\bibitem key khoảng trắng cho bibtex rỗng (tái hiện 2503.15745)."""
+    tex_file = tmp_path / "main.tex"
+    tex_file.write_text(
+        "\\begin{thebibliography}{1}\n"
+        "\\bibitem{ } Altorki, N. (2023). doi.org/10.1080/10543406.2024.2330216.\n"
+        "\\end{thebibliography}\n",
+        encoding="utf-8",
+    )
+    assert collect_bib(tmp_path) == []
+
+
 def test_parse_bibitem_all_cases():
     """Kiểm tra parse_bibitem: đầy đủ danh sách tác giả, arXiv mới/cũ, bảo toàn raw."""
     # Đầy đủ danh sách tác giả
@@ -698,3 +721,54 @@ def test_read_bib_file_normalizes_doi_url_and_year(tmp_path: Path):
 def test_parse_bibitem_year_skips_page_numbers_after_max_year():
     raw = r"A. Smith. \newblock A title. \newblock J. Phys., 12:2041--2058, 2019."
     assert parse_bibitem("smith", raw)["year"] == 2019
+
+
+def test_read_bib_file_skips_whitespace_key(tmp_path: Path, monkeypatch):
+    """Bỏ qua entry .bib có key rỗng hoặc chỉ gồm khoảng trắng."""
+    bib_file = tmp_path / "refs.bib"
+    bib_file.write_text(
+        "@article{   , title={Empty Key}}\n"
+        "@article{valid_key, title={Valid Key}, year={2024}}\n",
+        encoding="utf-8",
+    )
+    entries = read_bib_file(bib_file, lenient=True)
+    assert [e["citation_key"] for e in entries] == ["valid_key"]
+
+    from types import SimpleNamespace
+
+    fake_lib = SimpleNamespace(
+        failed_blocks=[],
+        entries=[
+            SimpleNamespace(key="   ", entry_type="article", fields_dict={}),
+            SimpleNamespace(
+                key=" k_space ",
+                entry_type="article",
+                fields_dict={"title": SimpleNamespace(value="Valid Key")},
+            ),
+        ],
+    )
+    monkeypatch.setattr("parser.bib.bibtexparser.parse_string", lambda _: fake_lib)
+    entries_ws = read_bib_file(bib_file)
+    assert [e["citation_key"] for e in entries_ws] == ["k_space"]
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        (r"K. Sun et al. \newblock Deep Pose. \newblock arXiv:1902.09212, 2019.", 2019),
+        (
+            r"K. Sun et al. \newblock Deep Pose. \newblock \url{https://arxiv.org/abs/1902.09212} (2019).",
+            2019,
+        ),
+        (
+            r"A. Author. \newblock Title. \newblock doi:10.48550/arXiv.2012.12345v2, 2020.",
+            2020,
+        ),
+        (r"A. Author. \newblock Title. \newblock arXiv:1902.09212.", None),
+        (r"A. Author. \newblock Title. \newblock doi:10.1109/CVPR.2019.00123.", 2019),
+        (r"H. Lebesgue. \newblock Integrale. \newblock Ann. Mat., 1902.", 1902),
+    ],
+)
+def test_parse_bibitem_year_ignores_arxiv_yymm(raw: str, expected: int | None):
+    """Không bắt nhầm tiền tố YYMM của arXiv ID thành năm, vẫn giữ năm thật trong DOI và năm cũ."""
+    assert parse_bibitem("k", raw)["year"] == expected
