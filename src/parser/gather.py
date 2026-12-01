@@ -99,22 +99,23 @@ LATEX_MARKUP_PATTERN = re.compile(
 
 
 def looks_like_tex_source(vdir: Path) -> bool:
-    """Version này có BẤT KỲ nội dung TeX thật nào không.
+    """Version này có bất kỳ nội dung TeX thật nào không.
 
     Dùng để tách hai thứ rất khác nhau mà cùng làm ``find_root()`` trả ``None``:
 
     - **Không phải nguồn TeX** (hàm trả ``False``) — file ``.tex`` thật ra là
       trang HTML, hoặc chỉ là văn bản thuần. Tình trạng vĩnh viễn, chạy lại bao
-      nhiêu lần cũng vậy, nên ghi là version RỖNG theo ``docs/schema_m2.md``
+      nhiêu lần cũng vậy, nên ghi là version rỗng theo ``docs/schema_m2.md``
       mục 6: *"record the version as empty rather than skipping it"*.
     - **Là nguồn TeX nhưng find_root không chọn được** (hàm trả ``True``) —
       heuristic của nhóm còn thiếu, nội dung vẫn còn đó và vẫn bóc được nếu sửa.
       Phải giữ ``fail`` để lần parse sau còn thử lại.
 
     Không gộp hai ca này. Đo trên dải 24120053: ``2507.08666/08667/09585`` là
-    HTML đội lốt ``.tex``, 0 lệnh TeX — rỗng thật. Còn ``2507.10483`` có
-    ``\\usepackage``, ``\\section``, ``\\input``, ``\\ref`` trong ``itenn.tex``:
-    đó là plain TeX thật, ghi "rỗng" là nói dối và mất luôn nội dung.
+    HTML bị nhầm là ``.tex``, 0 lệnh TeX, nên là ca rỗng. Còn ``2507.10483``
+    (từng trượt ``find_root()`` trước khi thêm nhánh 3) chứa ``\\usepackage``,
+    ``\\section``, ``\\input``, ``\\ref`` trong ``itenn.tex``: đó là plain TeX,
+    nếu ghi "rỗng" sẽ mất nội dung.
     """
     for p in _visible_tex(vdir):
         text = clean_tex_comments(read_text_safe(p))
@@ -124,12 +125,23 @@ def looks_like_tex_source(vdir: Path) -> bool:
 
 
 def find_root(vdir: Path, arxiv_id: str = "") -> Path | None:
-    """Chọn root file — CÙNG LUẬT với tex_prescan.prescan_version().
+    """Chọn root file cho một version.
 
-    Ứng viên = file .tex có \\documentclass/\\documentstyle ngoài comment.
-    Một ứng viên -> lấy luôn. Nhiều ứng viên -> điểm cao nhất theo
-    score_root_candidate(); hoà điểm thì lấy file đứng trước theo thứ tự tên.
-    Giữ đúng luật này để root_file khớp với kết quả prescan của Duy.
+    Nhánh chính dùng chung DOC_CLASS_PATTERN và score_root_candidate() với
+    tex_prescan qua import, nên luật chấm điểm không bao giờ lệch. Các nhánh
+    dự phòng bên dưới chỉ có ở đây: prescan_version() không có chúng, và
+    không bước M2 nào gọi prescan_version() hay đọc prescan.json để chọn root,
+    nên không cần đồng bộ hai bên.
+
+    1. Ứng viên = file .tex có \\documentclass/\\documentstyle ngoài comment.
+       Một ứng viên -> lấy luôn. Nhiều ứng viên -> điểm cao nhất theo
+       score_root_candidate(); hoà điểm thì lấy file đứng trước theo tên.
+    2. Không ứng viên nào -> đúng một file .tex nhìn thấy được và là LaTeX thật,
+       hoặc tên nằm trong main.tex / <vdir>.tex / paper.tex.
+    3. Vẫn không ra -> plain TeX nhiều file (2507.10483): chọn file \\input các
+       file .tex còn lại mà không bị file nào \\input ngược lại. Nhiều hơn một
+       ứng viên thì trả None, vì đoán sai root còn tệ hơn fail: nó cho ra bài
+       parse được nhưng thiếu nội dung mà validator không bắt được.
     """
     candidates: list[str] = []
     has_inc: dict[str, bool] = {}
@@ -141,7 +153,7 @@ def find_root(vdir: Path, arxiv_id: str = "") -> Path | None:
             has_inc[rel] = bool(ordered_includes(text))
     if not candidates:
         # Dự phòng: vài bài không khai báo \documentclass nhưng vẫn là LaTeX hợp lệ.
-        # Phải kiểm NỘI DUNG, vì có bài (2507.08666/08667/09585) đặt nguyên một
+        # Phải kiểm nội dung, vì có bài (2507.08666/08667/09585) đặt nguyên một
         # trang HTML dưới tên main.tex — nhận bừa thì thẻ HTML lọt vào elements.
         tex_files = _visible_tex(vdir)
         if len(tex_files) == 1 and is_latex_file(tex_files[0]):
@@ -150,6 +162,24 @@ def find_root(vdir: Path, arxiv_id: str = "") -> Path | None:
             p = vdir / cand
             if p.is_file() and is_latex_file(p):
                 return p.resolve()
+        # Plain TeX nhiều file (vd 2507.10483): không có \documentclass lẫn \begin{document}.
+        if len(tex_files) >= 2:
+            known = {f.resolve() for f in tex_files}
+            inc: dict[Path, set[Path]] = {}
+            for p in tex_files:
+                rp = p.resolve()
+                got: set[Path] = set()
+                for raw in ordered_includes(clean_tex_comments(read_text_safe(p))):
+                    q = resolve_path(p.parent, raw, vdir, vdir)
+                    if q is not None:
+                        rq = q.resolve()
+                        if rq in known and rq != rp:
+                            got.add(rq)
+                inc[rp] = got
+            included = set().union(*inc.values())
+            roots = [rp for rp, targets in inc.items() if targets and rp not in included]
+            if len(roots) == 1:
+                return roots[0]
         return None
     
     if len(candidates) == 1:

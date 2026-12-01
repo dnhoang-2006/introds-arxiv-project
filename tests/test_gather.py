@@ -16,6 +16,7 @@ import pytest  # noqa: E402
 
 from parser.gather import (  # noqa: E402  # pyrefly: ignore[missing-import]
     LOG_COLUMNS,
+    find_root,
     gather,
     gather_detail,
     ordered_includes,
@@ -193,6 +194,63 @@ def test_multiple_roots_picks_main(tmp_path):
     r = gather_detail(v)
     assert names([r.root], v) == ["main.tex"]
     assert names(r.unused, v) == ["template.tex"]
+
+
+def test_plain_tex_include_graph_root(tmp_path):
+    """Plain TeX nhiều file (mô phỏng 2507.10483) chọn file không bị input ngược."""
+    v = make(tmp_path / "v1", {
+        "vme2.tex": "\\input{itenn}\n\\input{option_keys}\n",
+        "itenn.tex": "\\section{Intro}\n\\input{nonexistent}\nText.",
+        "option_keys.tex": "\\def\\opt{1}\n",
+    })
+    assert find_root(v) == (v / "vme2.tex").resolve()
+    r = gather_detail(v)
+    assert (r.status, r.n_missing_includes) == ("ok", 1)
+    assert names(r.compile_path, v) == ["vme2.tex", "itenn.tex", "option_keys.tex"]
+
+
+def test_latex_with_documentclass_keeps_main_path(tmp_path):
+    """LaTeX thường có documentclass giữ nguyên đường chính."""
+    v = make(tmp_path / "v1", {
+        "main.tex": DOC + "\\input{sec1}" + END,
+        "sec1.tex": "\\section{Sec}\nBody.",
+    })
+    assert find_root(v) == (v / "main.tex").resolve()
+    r = gather_detail(v)
+    assert r.status == "ok"
+    assert names(r.compile_path, v) == ["main.tex", "sec1.tex"]
+
+
+def test_plain_tex_cycle_returns_no_root(tmp_path):
+    """Vòng tròn include không có documentclass trả None để không đoán bừa."""
+    v = make(tmp_path / "v1", {
+        "a.tex": "\\section{A}\n\\input{b}\n",
+        "b.tex": "\\section{B}\n\\input{a}\n",
+    })
+    assert find_root(v) is None
+    r = gather_detail(v)
+    assert (r.status, r.error_type) == ("fail", "no_root")
+
+
+@pytest.mark.parametrize(
+    "files",
+    [
+        {"a.tex": "\\section{A}", "b.tex": "\\section{B}", "c.tex": "\\section{C}"},
+        {
+            "r1.tex": "\\input{a}",
+            "r2.tex": "\\input{b}",
+            "a.tex": "\\section{A}",
+            "b.tex": "\\section{B}",
+        },
+    ],
+    ids=["disjoint", "two_roots"],
+)
+def test_plain_tex_ambiguous_or_disjoint_returns_no_root(tmp_path, files):
+    """Nhiều file rời rạc hoặc nhiều gốc cạnh tranh đều trả no_root."""
+    v = make(tmp_path / "v1", files)
+    assert find_root(v) is None
+    r = gather_detail(v)
+    assert (r.status, r.error_type) == ("fail", "no_root")
 
 
 # run() và logs/gather.csv
