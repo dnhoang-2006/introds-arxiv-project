@@ -37,11 +37,17 @@ URL_PAT = re.compile(r"https?://[^\s,}]+")
 # Bài được giao nộp năm 2025, nên năm của tài liệu trích dẫn không thể muộn hơn 2026.
 # Số lớn hơn là trang/volume bị bắt nhầm (`pp. 2041--2058`); đo 27/11: 222 entry.
 MAX_YEAR = 2026
+# Bỏ qua tiền tố YYMM của arXiv ID (vd `1902.09212` -> 1902) nhưng giữ năm sau tiền tố chữ trong DOI như `CVPR.2019.00123`.
+_ARXIV_YYMM_PAT = re.compile(
+    r"(?:arxiv[:.]|abs/|(?<![\w.]))(?:19|20)(?:0[1-9]|1[0-2])\.\d{4,5}(?:v\d+)?\b",
+    re.IGNORECASE,
+)
 
 
 def _pick_year(text: str | None) -> int | None:
     """Năm đầu tiên hợp lệ (1900..MAX_YEAR) trong chuỗi."""
-    for m in YEAR_PAT.finditer(text or ""):
+    cleaned = _ARXIV_YYMM_PAT.sub(" ", text or "")
+    for m in YEAR_PAT.finditer(cleaned):
         if int(m.group(0)) <= MAX_YEAR:
             return int(m.group(0))
     return None
@@ -264,7 +270,8 @@ def read_bib_file(
 
     entries: list[dict[str, Any]] = []
     for e in lib.entries:
-        if not e.key:
+        key = (e.key or "").strip()
+        if not key:
             continue
 
         fields = _fields_lower(e)
@@ -296,7 +303,7 @@ def read_bib_file(
 
         entries.append(
             {
-                "citation_key": e.key.strip(),
+                "citation_key": key,
                 "entry_type": entry_type,
                 "title": title,
                 "authors": authors,
@@ -328,8 +335,11 @@ def split_bibitems(tex: str) -> list[tuple[str, str]]:
     for block in blocks:
         hits = list(BIBITEM_PAT.finditer(block))
         for i, m in enumerate(hits):
+            key = m.group(1).strip()
+            if not key:
+                continue
             end_pos = hits[i + 1].start() if i + 1 < len(hits) else len(block)
-            out.append((m.group(1).strip(), block[m.end():end_pos].strip()))
+            out.append((key, block[m.end():end_pos].strip()))
     return out
 
 

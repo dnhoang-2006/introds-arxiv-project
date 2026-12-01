@@ -194,6 +194,16 @@ Ghi vào đây để đưa lên poster, đừng giấu.
   không còn cấu trúc trường. Trường `title` và `authors` dễ thiếu hoặc lẫn.
 - **Bộ tách câu cắt nhầm** chữ ký tên tác giả (`J. A. Aguilar` thành ba câu) và hàng
   ma trận.
+- **arXiv ID từ trường `eprint` không đi vào bảng `bibtex`**: `bib.py::_find_arxiv()`
+  tách được arXiv ID của tài liệu được trích từ `eprint`, nhưng
+  `parse_main.py::_bibtex_row()` ghi đè cột `arxiv_id` bằng mã bài đang parse để giữ
+  đúng 9 cột của `schema_m2` mục 1.3. Trên 506 publication đủ điều kiện của dải
+  24120053, chỉ còn 3.634/22.722 entry (16,0%) đọc được arXiv ID từ `url`, `doi`
+  hoặc `journal` (cận dưới). Kiểm tra thêm 550 publication gán tự động ở dải
+  24120177: 2.675 entry chỉ mang arXiv ID ở `eprint`; trong 1.834 entry có ID nằm
+  trong danh sách candidate, matcher tự động khớp lại được 1.606 bằng tiêu đề và bỏ
+  sót 228 entry (12,4%) thành `null`. Nhóm giữ nguyên `bibtex.jsonl` và
+  `label_io.load_entries()` để bảo toàn schema M2 và dữ liệu nhãn đã gán.
 
 ### Vì sao bỏ luật "họ tác giả đầu + năm" khỏi matcher (27/11)
 
