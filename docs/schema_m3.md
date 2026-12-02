@@ -109,9 +109,10 @@ cách đó bỏ mất khoá phụ nên `Blümlein` (`bluemlein j`) không gặp 
 
 `first_author_matches()` **có thể dùng** cho bước lọc ứng viên, nhưng nó chặt hơn
 một bộ lọc chỉ-so-họ: khi cả hai bên đều có chữ đầu tên mà khác nhau thì nó loại.
-Hửu Duy đo 27/11, sau khi parse lại vẫn chênh khoảng 65 cặp (~0,9%) so với
-chỉ-so-họ. Matcher được phép dùng bộ lọc lỏng hơn (so `Author.surnames` trực tiếp)
-— tài liệu không bắt buộc hàm nào, chỉ bắt buộc **không** so `author_keys` trần.
+Hửu Duy đo lại trên 550 publication gán tự động dải 24120177: còn 58/12.193 cặp
+(0,48%) bị loại thêm so với chỉ-so-họ. Matcher được phép dùng bộ lọc lỏng hơn (so
+`Author.surnames` trực tiếp); tài liệu không bắt buộc hàm nào, chỉ bắt buộc
+**không** so `author_keys` trần.
 
 ---
 
@@ -200,10 +201,15 @@ Ghi vào đây để đưa lên poster, đừng giấu.
   đúng 9 cột của `schema_m2` mục 1.3. Trên 506 publication đủ điều kiện của dải
   24120053, chỉ còn 3.634/22.722 entry (16,0%) đọc được arXiv ID từ `url`, `doi`
   hoặc `journal` (cận dưới). Kiểm tra thêm 550 publication gán tự động ở dải
-  24120177: 2.675 entry chỉ mang arXiv ID ở `eprint`; trong 1.834 entry có ID nằm
-  trong danh sách candidate, matcher tự động khớp lại được 1.606 bằng tiêu đề và bỏ
-  sót 228 entry (12,4%) thành `null`. Nhóm giữ nguyên `bibtex.jsonl` và
+  24120177: 2.548 entry chỉ mang arXiv ID ở `eprint`; trong 1.768 entry có ID nằm
+  trong danh sách candidate, matcher tự động khớp lại được 1.564 bằng tiêu đề và bỏ
+  sót 204 entry (11,5%) thành `null`. Nhóm giữ nguyên `bibtex.jsonl` và
   `label_io.load_entries()` để bảo toàn schema M2 và dữ liệu nhãn đã gán.
+- **Lệnh định dạng bị mất ngoặc nhọn trong `title` BibTeX**: một số entry còn
+  `\emph`, `\textit`, `\textbf`, `\textsc` dính liền chữ hoa đứng sau (ví dụ
+  `\emphGradient` thay vì `\emph{Gradient}`), khiến `clean.strip_latex()` xóa
+  nhầm cả từ đi liền hoặc để sót chữ dính lệnh khi tính `title_sim`. Đo trên
+  bảng `bibtex` dải `24120177`: 95/243.680 tiêu đề (0,039%).
 
 ### Vì sao bỏ luật "họ tác giả đầu + năm" khỏi matcher (27/11)
 
