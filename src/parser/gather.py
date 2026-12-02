@@ -89,6 +89,19 @@ def is_latex_file(path: Path) -> bool:
     return "\\begin{document}" in clean_tex_comments(read_text_safe(path))
 
 
+#: Dấu hiệu file là tài liệu Plain TeX / AMS-TeX độc lập hoàn chỉnh (như
+#: ``2504.11639`` v1–v3), chứ không phải mảnh ``\\input`` bị cắt rời hay HTML.
+_PLAIN_TEX_ROOT_PATTERN = re.compile(
+    r"\\(?:bye|enddocument|magnification)(?![A-Za-z])"
+    r"|\\end(?![A-Za-z]|\s*\{)"
+)
+
+
+def is_plain_tex_root(path: Path) -> bool:
+    """File có dấu hiệu gốc tài liệu Plain TeX / AMS-TeX ngoài comment không."""
+    return bool(_PLAIN_TEX_ROOT_PATTERN.search(clean_tex_comments(read_text_safe(path))))
+
+
 #: Lệnh cho thấy file là nguồn TeX thật, kể cả khi thiếu \documentclass và
 #: \begin{document} (plain TeX, file chương của một dự án nhiều file).
 LATEX_MARKUP_PATTERN = re.compile(
@@ -136,8 +149,10 @@ def find_root(vdir: Path, arxiv_id: str = "") -> Path | None:
     1. Ứng viên = file .tex có \\documentclass/\\documentstyle ngoài comment.
        Một ứng viên -> lấy luôn. Nhiều ứng viên -> điểm cao nhất theo
        score_root_candidate(); hoà điểm thì lấy file đứng trước theo tên.
-    2. Không ứng viên nào -> đúng một file .tex nhìn thấy được và là LaTeX thật,
-       hoặc tên nằm trong main.tex / <vdir>.tex / paper.tex.
+    2. Không ứng viên nào -> đúng một file .tex nhìn thấy được và là LaTeX thật
+       hoặc gốc Plain TeX (``\\bye``, ``\\magnification``, ``\\enddocument``,
+       ``\\end`` đơn độc ngoài comment), hoặc tên nằm trong
+       main.tex / <vdir>.tex / paper.tex.
     3. Vẫn không ra -> plain TeX nhiều file (2507.10483): chọn file \\input các
        file .tex còn lại mà không bị file nào \\input ngược lại. Nhiều hơn một
        ứng viên thì trả None, vì đoán sai root còn tệ hơn fail: nó cho ra bài
@@ -156,7 +171,7 @@ def find_root(vdir: Path, arxiv_id: str = "") -> Path | None:
         # Phải kiểm nội dung, vì có bài (2507.08666/08667/09585) đặt nguyên một
         # trang HTML dưới tên main.tex — nhận bừa thì thẻ HTML lọt vào elements.
         tex_files = _visible_tex(vdir)
-        if len(tex_files) == 1 and is_latex_file(tex_files[0]):
+        if len(tex_files) == 1 and (is_latex_file(tex_files[0]) or is_plain_tex_root(tex_files[0])):
             return tex_files[0].resolve()
         for cand in ["main.tex", f"{vdir.name}.tex", "paper.tex"]:
             p = vdir / cand

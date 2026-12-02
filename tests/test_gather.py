@@ -253,6 +253,32 @@ def test_plain_tex_ambiguous_or_disjoint_returns_no_root(tmp_path, files):
     assert (r.status, r.error_type) == ("fail", "no_root")
 
 
+@pytest.mark.parametrize(
+    "content",
+    [
+        "\\section{Intro}\nBody text.\n\\bye\n",
+        "% \\bye\n\\def\\close{\\par\\vfill\\supereject\\end}\n\\section{Intro}\nText.\n\\close\n",
+        "\\magnification 1200\n\\section{Intro}\nBody.\n",
+    ],
+    ids=["bye", "supereject_end", "magnification"],
+)
+def test_plain_tex_single_file_root_succeeds(tmp_path, content):
+    """Plain TeX một file (mô phỏng 2504.11639 v1-v3) chọn đúng file duy nhất làm root."""
+    v = make(tmp_path / "v1", {"main.tex": content})
+    assert find_root(v) == (v / "main.tex").resolve()
+    r = gather_detail(v)
+    assert r.status == "ok"
+    assert names(r.compile_path, v) == ["main.tex"]
+
+
+def test_commented_bye_or_env_end_is_not_plain_tex_root(tmp_path):
+    """\\bye trong comment hay \\end{env} của mảnh LaTeX không bị nhận nhầm là root."""
+    v = make(tmp_path / "v1", {"frag.tex": "% \\bye\n\\begin{itemize}\n\\item A\n\\end{itemize}\n"})
+    assert find_root(v) is None
+    r = gather_detail(v)
+    assert (r.status, r.error_type) == ("fail", "no_root")
+
+
 # run() và logs/gather.csv
 def test_run_writes_log_with_schema_columns(tmp_path, monkeypatch):
     import config  # pyrefly: ignore[missing-import]
