@@ -467,10 +467,10 @@ def first_author_matches(
     `docs/schema_m3.md` mục 5: họ tác giả đầu + năm chỉ để **lọc ứng viên**,
     không tự gán nhãn.
 
-    ⚠️ Hàm này vẫn CHẶT HƠN bộ lọc chỉ-so-họ: khi cả hai bên đều có chữ đầu tên
-    mà chữ đó khác nhau thì nó trả về False. Hửu Duy đo 27/11: so với bộ lọc
-    chỉ-so-họ, sau khi parse lại vẫn chênh khoảng 65 cặp (~0,9%). Nếu cần thiên
-    về bắt sót nữa thì so ``parse_author(x).surnames`` trực tiếp.
+    ⚠️ Hàm này chặt hơn bộ lọc chỉ-so-họ: khi cả hai bên đều có chữ đầu tên
+    mà chữ đó khác nhau thì nó trả về False. Đo lại trên 550 publication gán tự
+    động dải 24120177: còn 58/12.193 cặp (0,48%) bị loại thêm so với chỉ-so-họ. Nếu
+    cần thiên về bắt sót nữa thì so ``parse_author(x).surnames`` trực tiếp.
 
     Chỉ parse tác giả đầu, không parse cả danh sách — bài collaboration có hàng
     nghìn tên.
