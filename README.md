@@ -1,5 +1,10 @@
 # Đồ án Nhập môn Khoa học Dữ liệu — arXiv Crawling & Matching
 
+> ⚠️ **Quyển Jupyter Book chính thức nằm ở repo riêng:**
+> https://github.com/CattoMeowz/introds-arxiv-book
+> Bản dựng: https://cattomeowz.github.io/introds-arxiv-book/
+> Thư mục `book/` trong repo này là bản sao cũ, **không dùng để chấm**, sẽ gỡ sau khi nộp poster.
+
 Repo mã nguồn dùng chung cho cả 3 milestone. Lịch sử commit được tích lũy xuyên suốt.
 
 ---
@@ -275,8 +280,6 @@ ghi lại ở đây để không ai tưởng là bỏ sót.
 
 `AUC < 0,5` **không phải lỗi**: `year_diff` đo khoảng cách nên giá trị **nhỏ** mới là
 khớp. Sức phân biệt là `|AUC − 0,5|`, và model tự học hệ số âm cho nó.
-
-> Chạy lại script và dán bảng vào đây sau khi cả nhóm gán xong nhãn.
 
 #### Ba điều đã biết về dữ liệu, phải đọc kèm bảng trên
 
