@@ -202,16 +202,22 @@ python scripts/feature_report.py
 python src/match_main.py --model baseline --n-test 1 --n-valid 1
 
 # 3. Model
-python src/match_main.py --model logreg --n-test 1 --n-valid 1
+python src/match_main.py --model logreg
 
 # 4. Kết quả phụ: che định danh (thầy duyệt ở Q&A M3 câu 7)
-python src/match_main.py --model logreg --n-test 1 --n-valid 1 --mask-ids
+python src/match_main.py --model logreg --mask-ids
 ```
 
-`--n-test 1 --n-valid 1` là **con số đề quy định cho một thành viên**: đề mục Data
-Modeling ghi Test và Validation mỗi tập gồm 1 publication gán tay + 1 publication gán
-tự động, và *"the one-publication counts ... are per-member quantities"*. Nhóm 5 người
-gộp lại thành 5 + 5 mỗi tập. Bỏ hai cờ này khi chạy trên nhãn gộp của cả nhóm.
+Không cần truyền `--n-test` / `--n-valid`: mặc định đã là **1**, và đó là con số
+**mỗi thành viên**. Đề mục Data Modeling ghi Test và Validation mỗi tập gồm 1
+publication gán tay + 1 publication gán tự động, và *"the one-publication counts
+... are per-member quantities"*. `split_publications()` chia theo từng cặp (nguồn
+nhãn, thành viên), nên nhóm 5 người tự ra 5 + 5 mỗi tập như bảng `docs/schema_m3.md`
+mục 6, **và mỗi người đúng một bài mỗi loại**.
+
+Đừng gộp chung cả nhóm rồi bốc 5 bài: đo thật trên nhãn của cả 5 người, cách đó cho
+Test có **0 bài gán tay của 24120053 và 3 bài của 24120153** — tổng vẫn 5 nhưng sai
+yêu cầu "per-member" của đề.
 
 #### Bài toán được phát biểu thành dạng gì
 

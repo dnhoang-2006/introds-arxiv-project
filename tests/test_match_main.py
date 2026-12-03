@@ -16,7 +16,7 @@ from pathlib import Path
 import pytest
 
 from src.match_main import (
-    DEFAULT_N_TEST, K, PARTITIONS, Query, _print, _split_by_method,
+    DEFAULT_N_TEST, DEFAULT_N_VALID, K, PARTITIONS, Query, _print, _split_by_method,
     _split_warnings, collect_queries, mrr_at_k, prediction_rows, rank_query,
     reciprocal_rank, run, split_publications,
 )
@@ -270,7 +270,43 @@ def test_labels_without_parsed_data_is_a_clear_error(tmp_path, tree):
 
 
 def test_default_split_sizes_match_the_group_decision():
-    assert DEFAULT_N_TEST == 5, "schema_m3: Test = 5 pub tay + 5 pub tự động"
+    """Đề: 1 pub tay + 1 pub tự động MỖI THÀNH VIÊN cho Test và cho Valid.
+
+    "the one-publication counts ... are per-member quantities" — nhóm 5 người
+    nên tổng thành 5 + 5 như bảng schema_m3 mục 6, nhưng số cấu hình ở đây là
+    số mỗi người.
+    """
+    assert DEFAULT_N_TEST == 1
+    assert DEFAULT_N_VALID == 1
+
+
+def test_split_chia_deu_moi_thanh_vien_mot_publication():
+    """Mỗi thành viên phải có đúng 1 pub tay + 1 pub auto trong test, và 1+1 trong valid.
+
+    Hồi quy: bản cũ gộp chung cả nhóm rồi bốc 5 bài, đo thật trên nhãn 5 người
+    cho ra test có 0 bài gán tay của 24120053 và 3 bài của 24120153.
+    """
+    mssv = ["24120053", "24120144", "24120152", "24120153", "24120177"]
+    qs = []
+    for k, ms in enumerate(mssv):
+        for i in range(5):
+            qs.append(Query(arxiv_id=f"25{k}1.{i:05d}", citation_key="k", labeler=ms,
+                            method="manual", groundtruth=None, pairs=[]))
+        for i in range(40):
+            qs.append(Query(arxiv_id=f"25{k}2.{i:05d}", citation_key="k", labeler=ms,
+                            method="auto", groundtruth=None, pairs=[]))
+    part = split_publications(qs)
+    owner = {q.arxiv_id: (q.labeler, q.method) for q in qs}
+
+    for tap in ("test", "valid"):
+        for ms in mssv:
+            for nguon in ("manual", "auto"):
+                n = sum(1 for aid, p in part.items()
+                        if p == tap and owner[aid] == (ms, nguon))
+                assert n == 1, f"{tap}/{nguon}/{ms}: {n} publication, phải đúng 1"
+    # Tổng vẫn khớp bảng schema_m3 mục 6
+    assert sum(1 for p in part.values() if p == "test") == 10
+    assert sum(1 for p in part.values() if p == "valid") == 10
 
 
 # ---------------------------------------------------------------------------
@@ -395,10 +431,11 @@ def test_test_du_lon_thi_khong_canh_bao():
 
 
 def test_run_gan_canh_bao_vao_metrics_khi_chi_co_it_publication(tree):
-    """Chạy thật: 3 publication với n_test=5 mặc định -> train rỗng."""
+    """Chạy thật: 3 publication mà đòi n_test=5 -> cả 3 vào test, train rỗng."""
     root = tree(n_pub=3)
     res = run(model_name="baseline", labels_root=root / "labels",
-              parsed_root=root / "parsed", corpus_root=root / "corpus", write=False)
+              parsed_root=root / "parsed", corpus_root=root / "corpus", write=False,
+              n_test=5, n_valid=5)
     assert res["metrics"]["train"]["n_publications"] == 0
     assert any("TRAIN RỖNG" in w for w in res["metrics"]["split_warnings"])
 
@@ -406,7 +443,8 @@ def test_run_gan_canh_bao_vao_metrics_khi_chi_co_it_publication(tree):
 def test_print_in_canh_bao_ngay_duoi_bang(tree, capsys):
     root = tree(n_pub=3)
     res = run(model_name="baseline", labels_root=root / "labels",
-              parsed_root=root / "parsed", corpus_root=root / "corpus", write=False)
+              parsed_root=root / "parsed", corpus_root=root / "corpus", write=False,
+              n_test=5, n_valid=5)
     _print(res)
     out = capsys.readouterr().out
     assert "!! TRAIN RỖNG" in out
