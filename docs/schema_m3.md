@@ -244,6 +244,18 @@ Ghi vào đây để đưa lên poster, đừng giấu.
   lại MRR@5 trực tiếp từ năm file `predictions` (kết quả khớp sáu chữ số thập phân, xem
   README bước 7c). Muốn cờ này dùng được cho từng người thì `match_main.py` phải in
   thêm MRR tách theo thành viên.
+- **`_visible_tex()` phụ thuộc hệ điều hành vì phần mở rộng viết hoa.** `gather.py:81`
+  dùng `vdir.glob("**/*.tex")`, mà `Path.glob` phân biệt hoa thường theo hệ thống tệp
+  bên dưới: trên Windows nó bắt được cả `*.TEX`, trên Linux thì không. Đo thật trên
+  cùng commit `b75b977` và cùng corpus dải 24120053 — parse trên Windows cho
+  `ok=7335, empty=516, fail=0`, parse trên Google Colab (Linux) cho
+  `ok=7332, empty=518, fail=1`. Bài lỗi là `2507.08672` v1: file gốc tên
+  `Ackemann_review_VCSEL_PS.TEX` (đuôi viết hoa) là file duy nhất chứa
+  `\documentclass`, chín file `.tex` còn lại chỉ là chương rời, nên trên Linux
+  `find_root()` không thấy ứng viên nào và trả `no_root`. Trên Windows bài này parse
+  bình thường, ra 90 entry BibTeX, và đó là bản đã nộp lên Hugging Face. Bản vá là một
+  dòng — lọc theo `p.suffix.lower() == ".tex"` thay vì dựa vào `glob` — nhưng nó làm
+  đổi đầu ra parse nên nhóm hoãn lại sau hạn nộp.
 - **Hiệu năng `match_main.py`**: khoảng **5,63 triệu cặp** (entry, ứng viên) trên nhãn
   cả nhóm, trung bình 33,5 ứng viên mỗi entry. `features._ratio()` gọi
   `difflib.SequenceMatcher` một lần cho mỗi cặp, và cả 12 đặc trưng tốn ~227 µs mỗi
