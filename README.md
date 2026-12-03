@@ -254,8 +254,8 @@ thì model đã lưu đọc sai đặc trưng.
 | `year_match` | năm trùng khít | Rẻ, và loại nhanh các bản in lại |
 | `year_diff` | `min(\|Δ\|, 5) / 5` | Preprint và bản tạp chí thường lệch 1 năm; chặn ở 5 vì lệch hơn thế thì mức độ không còn ý nghĩa |
 | `year_missing` | cờ thiếu năm | như trên |
-| `arxiv_in_url` | arXiv ID của ứng viên nằm trong `url` của entry | Gần như chắc chắn khi có — hệ số **10,698**, cao nhất. Bị che khi `--mask-ids`. Xem ghi chú về vòng lặp bên dưới. |
-| `arxiv_in_doi` | tương tự với `doi` | Bị che khi `--mask-ids`. Thưa (chỉ 151/9.575 cặp dương khớp bằng luật `doi`) nhưng khi có thì gần như quyết định — hệ số 8,401. |
+| `arxiv_in_url` | arXiv ID của ứng viên nằm trong `url` của entry | Gần như chắc chắn khi có — hệ số **+11,872** trên nhãn cả nhóm (10,698 trên dải 24120053), cao nhất ở cả hai lần đo. Bị che khi `--mask-ids`. Xem ghi chú về vòng lặp bên dưới. |
+| `arxiv_in_doi` | tương tự với `doi` | Bị che khi `--mask-ids`. Thưa (chỉ 151/9.575 cặp dương khớp bằng luật `doi` ở dải 24120053) nhưng khi có thì gần như quyết định — hệ số **+4,220** trên nhãn cả nhóm (8,401 trên một dải). |
 
 Ba cờ `*_missing` tồn tại vì một lý do chung: nếu không có chúng, "hai tiêu đề không
 giống nhau" và "entry không có tiêu đề" cùng cho `title_sim = 0`, và model không phân
@@ -306,19 +306,29 @@ tạp chí truyền thống. Đây là lý do `scripts/pick_pubs.py check` kiể
 reference giữa 5 bài gán tay: chọn toàn bài cùng ngành thì đặc trưng định danh trông
 như vàng hoặc như vô dụng, tuỳ ngành nào.
 
-**Model học lại chính luật của matcher tự động.** 548/551 publication trong tập train
-là nhãn **tự động**, mà nhãn đó do luật `arxiv_url` → `doi` → `title similarity` sinh
-ra. Ba luật này trùng với ba đặc trưng mạnh nhất của model, nên hệ số cao của
-`arxiv_in_url` (10,698) và `arxiv_in_doi` (8,401) **một phần là model ghi nhớ luật gán
-nhãn**, không phải học về thế giới thật.
+**Model học lại chính luật của matcher tự động.** Trên nhãn gộp cả nhóm, 2.740/2.755
+publication trong tập train là nhãn **tự động**, mà nhãn đó do luật `arxiv_url` →
+`doi` → `title similarity` sinh ra. Ba luật này trùng đúng với **ba đặc trưng mạnh
+nhất** của model:
 
-Bằng chứng rõ nhất là `title_missing` mang hệ số **+4,443** — tức "entry thiếu tiêu đề"
+| hạng | đặc trưng | hệ số | luật sinh nhãn tương ứng |
+|---|---|---|---|
+| 1 | `arxiv_in_url` | **+11,872** | luật `arxiv_url` |
+| 2 | `title_jaccard` | **+8,361** | luật `title similarity` |
+| 4 | `arxiv_in_doi` | **+4,220** | luật `doi` |
+
+Nên hệ số cao của chúng **một phần là model ghi nhớ luật gán nhãn**, không phải học về
+thế giới thật.
+
+Bằng chứng rõ nhất là `title_missing` mang hệ số **+3,861** — tức "entry thiếu tiêu đề"
 *đẩy ứng viên lên hạng cao*. Vô lý nếu đọc theo nghĩa đen. Giải thích: entry không có
 tiêu đề thì matcher chỉ có thể khớp bằng `arxiv_url` hoặc `doi`, mà hai luật đó gần như
 không bao giờ sai — nên trong dữ liệu huấn luyện, **entry thiếu tiêu đề lại hay là
 entry được gán dương**. Model học đúng mối tương quan đó, nhưng mối tương quan ấy là
-đặc tính của **quy trình sinh nhãn**, không phải của bài toán. Khi che định danh, hệ số
-này còn tăng lên **+5,628**.
+đặc tính của **quy trình sinh nhãn**, không phải của bài toán. Đo trên dải 24120053 hồi
+29/11, hệ số này là +4,443 và khi che định danh còn tăng lên **+5,628**; trên nhãn gộp
+cả nhóm nó vẫn dương, +3,861. Mở rộng tập huấn luyện gấp năm lần không làm nó biến mất,
+vì nó không phải nhiễu thống kê mà là hệ quả có hệ thống của cách sinh nhãn.
 
 Đây là lý do bảng kết quả tách riêng dòng `manual` và `auto` (xem `_split_by_method`
 trong `src/match_main.py`), và là câu trả lời đo được cho câu hỏi circular evaluation ở
@@ -357,6 +367,40 @@ Lưu ý khi so sánh: logreg được **huấn luyện trên chính tập train*
 in-sample. Baseline không huấn luyện nên 0,9920 của nó là số trung thực. Muốn so công
 bằng thì phải so trên tập giữ riêng — mà tập đó hiện quá nhỏ. Ghi rõ điều này khi báo
 cáo thay vì tuyên bố model thắng baseline.
+
+#### Kết quả cuối, chạy 03/12 trên nhãn gộp của cả 5 thành viên
+
+2.775 publication, 140.930 entry có nhãn. Chia tập đúng yêu cầu *per-member* của đề —
+mỗi thành viên 1 publication gán tay + 1 publication gán tự động ở **cả** test lẫn valid
+(xem `split_publications()`):
+
+| | train | valid | test |
+|---|---|---|---|
+| publication | 2.755 (2.740 auto + 15 tay) | 10 (5 + 5) | 10 (5 + 5) |
+| entry tính điểm (`\|Q\|`) | 53.692 | 197 | 257 |
+| baseline | 0,9873 | 1,0000 | 0,9922 |
+| **logreg** | **0,9998** | 1,0000 | **0,9969** |
+| logreg Recall@5 | 1,0000 | 1,0000 | 1,0000 |
+
+**Baseline không học gì đã đạt 0,9873 trên train.** Toàn bộ 12 đặc trưng cộng hồi quy
+logistic chỉ mua thêm **1,25 điểm phần trăm**. Đây là kết luận chính của milestone, và
+nó là hiện tượng bão hoà thầy cảnh báo ở M3 câu 7 — phải nêu trước con số 0,9998.
+
+So `MRR@5` với `Recall@5` cho biết logreg cải thiện cái gì. Ở test, baseline có
+`MRR = Recall = 0,9922`: hai số bằng nhau nghĩa là mọi đáp án tìm được đều nằm ở hạng 1,
+phần thiếu là entry **trượt hẳn khỏi top-5**. Logreg kéo `Recall@5` lên **1,0000 ở cả ba
+tập** — đưa đáp án đúng vào top-5 cho *toàn bộ* entry — và phần MRR còn thiếu chỉ là
+một hai entry bị xếp hạng 2. Mô tả như vậy trung thực hơn "0,9969 so với 0,9922".
+
+**Valid không dùng để chọn model được**: cả hai model đều 1,0000, và `valid auto` chỉ có
+47 entry tính điểm trên 575 entry (8%, trong khi trung bình toàn bộ là 38%) — năm bài
+auto rơi vào valid tình cờ gần như không khớp được reference nào.
+
+**Đối chiếu chéo.** `scripts/`-độc-lập tính lại MRR@5 thẳng từ bảng `predictions` đã
+xuất, không dùng lại code của `match_main.py`, cho `train 0,999835 · valid 1,000000 ·
+test 0,996887` — khớp tới sáu chữ số thập phân với số `match_main` báo, và khớp cả ba
+số lượng query (53.692 / 197 / 257). Phép kiểm này soi được cả model lẫn khâu ghi file,
+vì nó đọc đúng thứ đem nộp.
 
 ### Bước 8 — Xuất và đẩy dataset lên Hugging Face (Milestone 3)
 
