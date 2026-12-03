@@ -48,7 +48,8 @@ class GatherResult:
     root: Path | None = None
     n_missing_includes: int = 0
     status: str = "ok"            # ok | fail | empty
-    error_type: str = ""          # "" | no_root | empty_version | read_error
+    error_type: str = ""          # "" | no_root | empty_version | not_tex_source
+                                  # | incomplete_source | read_error
 
 
 # Tiện ích
@@ -135,6 +136,33 @@ def looks_like_tex_source(vdir: Path) -> bool:
         if "\\begin{document}" in text or LATEX_MARKUP_PATTERN.search(text):
             return True
     return False
+
+
+def is_incomplete_source(vdir: Path) -> bool:
+    """Nguồn TeX bị upload THIẾU: chỉ còn mảnh con, gốc tài liệu đã mất.
+
+    Đúng khi đồng thời:
+      - không file nào có \\documentclass/\\documentstyle, \\begin{document}
+        hay dấu hiệu gốc Plain TeX (\\bye, \\magnification, \\end đơn độc), và
+      - có ít nhất một \\input/\\include trỏ tới file không tồn tại.
+
+    Điều kiện thứ hai là để KHÔNG nuốt plain TeX nhiều file mà find_root chọn
+    không ra (test_no_root, test_plain_tex_cycle_returns_no_root…): những bài
+    đó đủ file, chỉ là heuristic thiếu, nên vẫn phải giữ ``fail``/``no_root``.
+
+    Đo thật: 2505.00833 v4 (dải 24120144) — 8 file .tex con, không gốc, \\input
+    tới file không có trong source; v1–v3 có main.tex và parse ok.
+    """
+    dangling = False
+    for p in _visible_tex(vdir):
+        text = clean_tex_comments(read_text_safe(p))
+        if (DOC_CLASS_PATTERN.search(text) or "\\begin{document}" in text
+                or _PLAIN_TEX_ROOT_PATTERN.search(text)):
+            return False
+        if not dangling:
+            dangling = any(resolve_path(p.parent, raw, vdir, vdir) is None
+                           for raw in ordered_includes(text))
+    return dangling
 
 
 def find_root(vdir: Path, arxiv_id: str = "") -> Path | None:
@@ -263,6 +291,11 @@ def gather_detail(vdir: Path, arxiv_id: str = "") -> GatherResult:
         if not looks_like_tex_source(vdir):
             return GatherResult(unused=all_tex, status="empty",
                                 error_type="not_tex_source")
+        # Upload thiếu (mất root + mất file được \input): cũng vĩnh viễn, chạy lại
+        # không ra gì -> rỗng. Chỉ khi có include treo, xem is_incomplete_source().
+        if is_incomplete_source(vdir):
+            return GatherResult(unused=all_tex, status="empty",
+                                error_type="incomplete_source")
         return GatherResult(unused=all_tex, status="fail", error_type="no_root")
 
     # Duyệt sâu trước (DFS preorder) = đúng thứ tự LaTeX đọc file:

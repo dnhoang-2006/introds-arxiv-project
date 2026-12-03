@@ -226,6 +226,8 @@ Nhận biết version rỗng, ba trường hợp:
 1. Thư mục version có `_EMPTY.json` (do M1 ghi) → `error_type = empty_version`
 2. Thư mục không còn file `.tex` nào → `error_type = empty_version`
 3. Có file `.tex` nhưng **không file nào là nguồn TeX thật** → `error_type = not_tex_source`
+4. Là nguồn TeX nhưng **upload thiếu**: không file nào có `\documentclass`/`\documentstyle`/`\begin{document}`
+   hay dấu hiệu gốc Plain TeX, **và** có `\input`/`\include` trỏ tới file không tồn tại → `error_type = incomplete_source`
 
 **`[QUYẾT ĐỊNH]` Trường hợp 3** thêm ngày 27/11. "Nguồn TeX thật" nghĩa là file chứa
 `\begin{document}` hoặc ít nhất một lệnh trong `gather.LATEX_MARKUP_PATTERN`
@@ -237,6 +239,7 @@ Phải tách trường hợp 3 khỏi `fail`/`no_root`, vì hai thứ này cùng
 | | nghĩa là gì | xử lý |
 |---|---|---|
 | `not_tex_source` | nguồn vốn không phải TeX (trang HTML đặt tên `main.tex`, văn bản thuần). Vĩnh viễn, chạy lại bao nhiêu lần cũng vậy | ghi **version rỗng** |
+| `incomplete_source` | tác giả upload thiếu: mất root lẫn file được `\input` (vd `2505.00833` v4, dải 24120144). Vĩnh viễn | ghi **version rỗng** |
 | `no_root` | là TeX thật nhưng heuristic chọn root của nhóm còn thiếu. Nội dung vẫn còn, sửa heuristic là bóc được | giữ **`fail`**, không ghi file, để lần sau parse lại |
 
 Đo trên dải 24120053: `2507.08666`, `2507.08667`, `2507.09585` là HTML đội lốt `.tex`,

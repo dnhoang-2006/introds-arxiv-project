@@ -279,6 +279,40 @@ def test_commented_bye_or_env_end_is_not_plain_tex_root(tmp_path):
     assert (r.status, r.error_type) == ("fail", "no_root")
 
 
+def test_incomplete_source_is_empty(tmp_path):
+    """Upload thiếu (mô phỏng 2505.00833 v4): chỉ còn file con, không root,
+    \\input tới file không có -> version RỖNG `incomplete_source`, không fail."""
+    v = make(tmp_path / "v1", {
+        "sec/intro.tex": "\\section{Intro}\n\\input{sec/defs}\nText \\cite{a}.",
+        "sec/method.tex": "\\section{Method}\n\\begin{equation}x\\end{equation}",
+    })
+    assert find_root(v) is None
+    r = gather_detail(v)
+    assert r.compile_path == []
+    assert names(r.unused, v) == ["sec/intro.tex", "sec/method.tex"]
+    assert (r.status, r.error_type) == ("empty", "incomplete_source")
+
+
+def test_fragments_without_dangling_include_stay_no_root(tmp_path):
+    """Mảnh TeX đủ file (không include treo) -> vẫn fail/no_root như cũ."""
+    v = make(tmp_path / "v1", {
+        "a.tex": "\\section{A}\n\\input{c}",
+        "b.tex": "\\section{B}\n\\input{c}",
+        "c.tex": "\\section{C}",
+    })
+    assert gather_detail(v).error_type == "no_root"
+
+
+def test_plain_tex_root_marker_with_dangling_include_stays_no_root(tmp_path):
+    """Có \\bye (dấu hiệu gốc plain TeX) thì không coi là upload thiếu."""
+    v = make(tmp_path / "v1", {
+        "r1.tex": "\\input{gone}\n\\bye\n",
+        "r2.tex": "\\input{gone2}\n\\bye\n",
+    })
+    r = gather_detail(v)
+    assert r.status != "empty"
+
+
 # run() và logs/gather.csv
 def test_run_writes_log_with_schema_columns(tmp_path, monkeypatch):
     import config  # pyrefly: ignore[missing-import]
