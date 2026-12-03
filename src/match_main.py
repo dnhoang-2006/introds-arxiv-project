@@ -47,10 +47,13 @@ from matching.model import LogisticRanker, build_ranker  # noqa: E402
 K = 5                      # top-K của MRR@K và số cột cand_1..cand_5
 PARTITIONS = ("train", "valid", "test")
 
-#: Mặc định theo quyết định của nhóm: Test và Valid mỗi tập 5 publication gán tay
-#: + 5 publication gán tự động, phần còn lại là Train.
-DEFAULT_N_TEST = 5
-DEFAULT_N_VALID = 5
+#: Số publication MỖI THÀNH VIÊN cho Test và cho Valid, mỗi nguồn nhãn.
+#: Đề mục Data Modeling: Test và Validation mỗi tập gồm 1 publication gán tay +
+#: 1 publication gán tự động, và "the one-publication counts ... are per-member
+#: quantities". Nhóm 5 người nên tổng thành 5 + 5 mỗi tập, nhưng phải chia ĐỀU
+#: một bài mỗi người chứ không bốc 5 bài bất kỳ — xem split_publications().
+DEFAULT_N_TEST = 1
+DEFAULT_N_VALID = 1
 
 
 @dataclass
@@ -122,20 +125,35 @@ def split_publications(
 ) -> dict[str, str]:
     """publication -> train | valid | test.
 
-    Chia riêng nhóm gán tay và nhóm gán tự động, để Test và Valid đều có cả hai
-    loại nhãn. Nhãn tay đáng tin hơn nhiều nên Test thiếu nhãn tay thì con số
-    MRR chỉ đang đo lại chính matcher luật, không đo gì mới.
+    Chia riêng theo TỪNG CẶP (nguồn nhãn, thành viên), nên `n_test` và `n_valid`
+    là số publication **mỗi thành viên**, không phải tổng toàn nhóm.
+
+    Hai lý do, cả hai đều bắt buộc:
+
+    1. Tách nhãn tay khỏi nhãn tự động, để Test và Valid đều có cả hai loại.
+       Nhãn tay đáng tin hơn nhiều; Test thiếu nhãn tay thì MRR chỉ đang đo lại
+       chính matcher luật chứ không đo gì mới.
+    2. Tách theo thành viên. Đề mục Data Modeling ghi Test và Validation mỗi tập
+       gồm 1 publication gán tay + 1 publication gán tự động, và *"the
+       one-publication counts ... are per-member quantities"*. Gộp chung cả nhóm
+       rồi bốc 5 bài thì sai: đo thật trên nhãn của 5 người cho ra Test có 0 bài
+       gán tay của 24120053 và 3 bài của 24120153 — đúng tổng 5 nhưng sai yêu cầu.
     """
     methods: dict[str, Counter] = defaultdict(Counter)
+    owner: dict[str, str] = {}
     for q in queries:
         methods[q.arxiv_id][q.method] += 1
+        owner.setdefault(q.arxiv_id, q.labeler)
 
-    manual = sorted(a for a, c in methods.items() if c["manual"] >= c["auto"])
-    auto = sorted(a for a, c in methods.items() if c["manual"] < c["auto"])
+    # (nguồn nhãn, thành viên) -> danh sách publication
+    pools: dict[tuple[str, str], list[str]] = defaultdict(list)
+    for aid, c in methods.items():
+        kind = "manual" if c["manual"] >= c["auto"] else "auto"
+        pools[(kind, owner[aid])].append(aid)
 
     out: dict[str, str] = {}
-    for pool in (manual, auto):
-        pool = list(pool)
+    for key in sorted(pools):                    # sort để kết quả tất định
+        pool = sorted(pools[key])
         random.Random(seed).shuffle(pool)
         for i, aid in enumerate(pool):
             if i < n_test:
