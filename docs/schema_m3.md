@@ -124,7 +124,7 @@ Thầy, M3 câu 4 ý 3: *"Việc chia tập được thực hiện trên toàn n
 |---|---|---|
 | Test | 5 publication | 5 publication |
 | Validation | 5 publication | 5 publication |
-| Train | 15 còn lại | 2.490 còn lại |
+| Train | 15 còn lại | 2.740 còn lại |
 
 Nhóm chốt `partition` trước, mỗi người ghi đúng nhãn đó vào phần dữ liệu của mình.
 
@@ -185,12 +185,19 @@ Nhóm chốt **không dùng external**:
 
 Ghi vào đây để đưa lên poster, đừng giấu.
 
-- **4 publication không parse được ở M2**: `2507.10483` là plain TeX không có
-  `\documentclass` lẫn `\begin{document}`; `2507.08666`, `2507.08667`, `2507.09585`
-  có `main.tex` thực chất là trang HTML.
-- **449/4.996 publication không có entry BibTeX** sau khi khôi phục `.bbl` (9,0%,
-  giảm từ 23,8%). Trong đó 76% vốn không có source TeX, 11% không có mục tham khảo,
-  12% dùng `.bbl` sinh bởi biber với cú pháp `\entry` thay vì `\bibitem`.
+- **Không còn publication nào `fail` ở M2** (cập nhật sau PR #76 và #79). Trước đó
+  bốn bài không parse được: `2507.10483` là plain TeX nhiều file, không có
+  `\documentclass` lẫn `\begin{document}`, nên `find_root()` không nhận ra file gốc
+  — PR #76 thêm luật chọn file `\input` các file `.tex` còn lại mà không bị file nào
+  `\input` ngược lại, PR #79 phủ nốt trường hợp plain TeX chỉ có một file. Ba bài
+  `2507.08666`, `2507.08667`, `2507.09585` có `main.tex` thực chất là trang HTML;
+  chúng được ghi thành **bản ghi rỗng** theo mục 6 của `schema_m2` chứ không phải
+  `fail`, vì nội dung không phải TeX thì không có gì để bóc. Parse lại toàn dải
+  24120053 ngày 02/12: `ok=7.335, empty=516, fail=0` trên 7.851 version.
+- **453/5.000 publication không có entry BibTeX** sau khi khôi phục `.bbl` (9,1%,
+  giảm từ 23,8%). Phân rã nguyên nhân đo ở lần trước, trên mẫu 449 bài: 76% vốn
+  không có source TeX, 11% không có mục tham khảo, 12% dùng `.bbl` sinh bởi biber
+  với cú pháp `\entry` thay vì `\bibitem`.
 - **Entry bóc từ `.bbl` kém chính xác hơn từ `.bib`**, vì `.bbl` là bản đã dàn trang,
   không còn cấu trúc trường. Trường `title` và `authors` dễ thiếu hoặc lẫn.
 - **Bộ tách câu cắt nhầm** chữ ký tên tác giả (`J. A. Aguilar` thành ba câu) và hàng
@@ -205,6 +212,19 @@ Ghi vào đây để đưa lên poster, đừng giấu.
   trong danh sách candidate, matcher tự động khớp lại được 1.564 bằng tiêu đề và bỏ
   sót 204 entry (11,5%) thành `null`. Nhóm giữ nguyên `bibtex.jsonl` và
   `label_io.load_entries()` để bảo toàn schema M2 và dữ liệu nhãn đã gán.
+- **Năm lấy nhầm từ `YYMM` của ID arXiv** (đã vá ở PR #75; phần còn lại là giới hạn
+  thật). Nhánh `\bibitem` của `_pick_year()` quét toàn bộ văn bản thô của mục rồi lấy
+  số bốn chữ số đầu tiên trong khoảng 1900–2026, nên phần `YYMM` của ID arXiv kiểu
+  mới bị đọc thành năm: bài năm 2019 cho `1901`–`1912`, bài năm 2020 cho `2001`–`2012`;
+  từ 2021 trở đi `YYMM ≥ 2101` vượt ngưỡng nên không dính. Nhánh `.bib` chỉ đọc trường
+  `year` nên không ảnh hưởng. Đo bằng cách parse lại 300 publication dải 24120053 bằng
+  code mới rồi đối chiếu với bản cũ trên cùng tập entry: **14/13.213 entry (0,106%)**
+  đổi giá trị `year`, suy rộng ra toàn dải 5.000 publication là khoảng 250 entry.
+  Trong 14 entry đó, 10 entry được sửa về đúng năm (`1903 → 2019`, `2004 → 2020`…),
+  còn **4 entry thành `null`** vì mục `\bibitem` chỉ chứa ID arXiv mà không viết năm
+  ở dạng thường — cùng gốc với giới hạn `eprint` nêu trên, và đây là phần không khắc
+  phục được nếu không đọc trường `eprint`. `null` vẫn tốt hơn giá trị sai: đặc trưng
+  `year_missing` xử lý đúng, còn `year` lệch 15 năm thì đẩy `year_diff` sai hướng.
 - **Lệnh định dạng bị mất ngoặc nhọn trong `title` BibTeX**: một số entry còn
   `\emph`, `\textit`, `\textbf`, `\textsc` dính liền chữ hoa đứng sau (ví dụ
   `\emphGradient` thay vì `\emph{Gradient}`), khiến `clean.strip_latex()` xóa
