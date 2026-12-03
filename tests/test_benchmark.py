@@ -209,9 +209,26 @@ def test_kernel_peak_rss_unit(monkeypatch):
 def test_shell_command_execution():
     """Verify shell=True allows compound shell statements."""
     cmd = [sys.executable, "-c", "print('step1')", "&&", sys.executable, "-c", "print('step2')"]
-    result, proc = run_benchmark(command=cmd, shell=True, stage="test_shell")
+    result, proc = run_benchmark(command=cmd, shell=True, stage="test_shell",
+                                 capture_output=True)
     assert result.status == "success"
     assert result.exit_code == 0
+    # Cả hai vế của `&&` phải chạy: toán tử không được bị trích dẫn thành chuỗi.
+    assert proc is not None and "step1" in proc.stdout and "step2" in proc.stdout
+
+
+def test_shell_command_quotes_argument_with_space():
+    """Token chứa khoảng trắng phải tới chương trình nguyên vẹn, không bị tách.
+
+    `" ".join()` trần làm `D:/Introduction to DS/a.txt` thành ba đối số — hỏng
+    trên cả POSIX lẫn Windows, không chỉ là khác biệt nền tảng.
+    """
+    duong_dan = "D:/Introduction to DS/a.txt"
+    cmd = [sys.executable, "-c", "import sys; print(sys.argv[1])", duong_dan]
+    result, proc = run_benchmark(command=cmd, shell=True, stage="test_shell_space",
+                                 capture_output=True)
+    assert result.status == "success"
+    assert proc is not None and proc.stdout.strip() == duong_dan
 
 
 def test_timeout_tree_cleanup():
@@ -225,5 +242,3 @@ def test_timeout_tree_cleanup():
     result, _ = run_benchmark(command=cmd, timeout=0.3, stage="test_timeout_tree")
     assert result.status == "timeout"
     assert result.exit_code == -1
-
-

@@ -29,6 +29,7 @@ import csv
 import json
 import os
 import platform
+import shlex
 import subprocess
 import sys
 import threading
@@ -169,6 +170,31 @@ def get_kernel_peak_rss_mb() -> float | None:
         return None
 
 
+# Toán tử shell được giữ nguyên khi nối list thành chuỗi; mọi token khác đều
+# được trích dẫn. Không có danh sách này thì `&&` bị trích dẫn thành chuỗi
+# thường và câu lệnh ghép mất tác dụng.
+SHELL_OPERATORS = frozenset(
+    {"&&", "||", "|", ";", "&", ">", ">>", "<", "<<", "2>", "2>>", "2>&1"}
+)
+
+
+def _join_for_shell(command: Sequence[str]) -> str:
+    """Nối list token thành chuỗi cho ``shell=True``, có trích dẫn.
+
+    ``" ".join()`` trần là sai: token chứa khoảng trắng hoặc ký tự đặc biệt của
+    shell sẽ vỡ câu lệnh. Ví dụ ``print('step1')`` làm ``/bin/sh`` báo
+    ``Syntax error: "(" unexpected``, còn đường dẫn ``D:/Introduction to DS/x``
+    bị tách thành ba đối số. ``cmd.exe`` dễ tính với dấu ngoặc nên lỗi này chỉ
+    lộ ra trên POSIX, nhưng đường dẫn có khoảng trắng thì hỏng ở cả hai.
+
+    Token nằm trong :data:`SHELL_OPERATORS` được giữ nguyên để câu lệnh ghép
+    (``a && b``) vẫn chạy; mọi token còn lại được trích dẫn theo đúng quy tắc
+    của shell đang dùng.
+    """
+    quote = (lambda t: subprocess.list2cmdline([t])) if os.name == "nt" else shlex.quote
+    return " ".join(tok if tok in SHELL_OPERATORS else quote(tok) for tok in command)
+
+
 def run_benchmark(
     command: Sequence[str] | str,
     stage: str = "pipeline",
@@ -247,7 +273,8 @@ def run_benchmark(
     try:
         use_shell = shell or isinstance(command, str)
         cmd_to_run = (
-            " ".join(command) if (shell and isinstance(command, (list, tuple))) else command
+            _join_for_shell(command)
+            if (shell and isinstance(command, (list, tuple))) else command
         )
         proc = subprocess.Popen(
             cmd_to_run,
