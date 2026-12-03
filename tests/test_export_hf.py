@@ -15,6 +15,23 @@ import config  # noqa: E402
 import export_hf  # noqa: E402
 
 
+@pytest.fixture(autouse=True)
+def _cach_ly_project_root(tmp_path_factory, monkeypatch):
+    """Trỏ `config.PROJECT_ROOT` vào thư mục tạm cho MỌI test trong file này.
+
+    `export_hf.main()` tự tìm file predictions ở
+    `config.PROJECT_ROOT / "labels" / "predictions" / "<MSSV>.jsonl"` khi không
+    truyền `--predictions`. Đường dẫn đó là tuyệt đối, không theo `--corpus` hay
+    `--out` mà test đặt trong `tmp_path`. Nên sau khi ai đó chạy `match_main.py`
+    thật, test sẽ nhặt luôn predictions của repo: bảng này xuất ra 43 dòng dù
+    test không tạo dòng nào, và `predictions_included` thành True.
+
+    Hệ quả cũ là test chỉ xanh trên máy chưa từng chạy pipeline — đúng kiểu lỗi
+    chỉ lộ ra ở máy người chấm.
+    """
+    monkeypatch.setattr(config, "PROJECT_ROOT", tmp_path_factory.mktemp("root"))
+
+
 def _make_sample_tree(tmp_path: Path) -> tuple[Path, Path, Path]:
     corpus = tmp_path / "corpus"
     parsed = tmp_path / "parsed"

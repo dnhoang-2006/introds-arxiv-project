@@ -230,6 +230,26 @@ Ghi vào đây để đưa lên poster, đừng giấu.
   `\emphGradient` thay vì `\emph{Gradient}`), khiến `clean.strip_latex()` xóa
   nhầm cả từ đi liền hoặc để sót chữ dính lệnh khi tính `title_sim`. Đo trên
   bảng `bibtex` dải `24120177`: 95/243.680 tiêu đề (0,039%).
+- **`validator_m3.py` luôn cảnh báo P6 "2.220 publication không có mặt trong
+  predictions".** `labels/` được commit nên máy ai cũng có nhãn của cả năm thành viên
+  (2.775 publication), trong khi `export_hf.py --mssv <MSSV>` chỉ xuất 555 publication
+  thuộc dải của người đó. P6 đối chiếu hai phạm vi ấy nên luôn báo thiếu
+  `2.775 − 555 = 2.220` bài, giống hệt nhau ở cả năm người. Đây là hệ quả của việc chia
+  dải theo thành viên, không phải thiếu dữ liệu; hợp nhất năm export lại thì về 0.
+- **Cờ `--expected-mrr` của `validator_m3.py` không dùng được khi kiểm từng người.** Nó
+  so Test MRR@5 tính từ một `--hf-dir` (555 publication, 2 bài test) với con số
+  `match_main.py` báo (2.775 publication, 10 bài test). Hai phạm vi khác nhau nên luôn
+  lệch quá `--mrr-tol` và luôn FAIL — đo thật: 1,000000 so với 0,996887. Phép đối chiếu
+  chéo mà cờ này nhắm tới vẫn được thực hiện, nhưng ở phạm vi toàn nhóm, bằng cách tính
+  lại MRR@5 trực tiếp từ năm file `predictions` (kết quả khớp sáu chữ số thập phân, xem
+  README bước 7c). Muốn cờ này dùng được cho từng người thì `match_main.py` phải in
+  thêm MRR tách theo thành viên.
+- **Hiệu năng `match_main.py`**: khoảng **5,63 triệu cặp** (entry, ứng viên) trên nhãn
+  cả nhóm, trung bình 33,5 ứng viên mỗi entry. `features._ratio()` gọi
+  `difflib.SequenceMatcher` một lần cho mỗi cặp, và cả 12 đặc trưng tốn ~227 µs mỗi
+  cặp, nên một lần chạy mất 1,5–2 giờ trên một lõi. Chương trình không có cờ
+  `--workers`. Không phải lỗi, nhưng là lý do nên chạy `baseline` và `logreg` song song
+  bằng hai tiến trình với `--out-dir` khác nhau.
 
 ### Vì sao bỏ luật "họ tác giả đầu + năm" khỏi matcher (27/11)
 
