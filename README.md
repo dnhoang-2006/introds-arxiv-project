@@ -1,10 +1,10 @@
 # Đồ án Nhập môn Khoa học Dữ liệu — arXiv Crawling & Matching
 
 > ⚠️ **Quyển Jupyter Book chính thức nằm ở repo riêng:**
-> https://github.com/introds-arxiv-book/introds-arxiv-book
+> https://github.com/introds-arxiv-book/introds-arxiv-book  
 > Bản dựng: https://introds-arxiv-book.github.io/introds-arxiv-book/
 
-## Dataset Hugging Face (6 bảng Parquet, public)
+## Dataset Hugging Face
 
 | MSSV | Thành viên | Dataset |
 |---|---|---|
@@ -169,10 +169,7 @@ python src/benchmark.py --stage parse --paper-id all_5000_papers \
 `--overwrite` để parse lại cả publication đã parse trước đó; thiếu cờ này thì
 `parse_main.py` bỏ qua mọi publication đã có `elements.jsonl` (ghi `skipped`).
 
-Thầy chốt ở Q&A Milestone 1 câu 16: **final benchmark phải chạy trên trọn bộ dữ
-liệu của tất cả thành viên**, không phải trên mẫu. Câu 9 và câu 22.3: các số đo
-phải lấy trên **Google Colab**, không phải máy cá nhân. Nên mỗi người chạy lệnh
-trên cho dải của mình trên Colab rồi gộp `benchmark_runs.csv` lại.
+Mỗi người chạy lệnh trên cho dải của mình trên Colab rồi gộp `benchmark_runs.csv` lại.
 
 ### Bước 7b — Gán nhãn reference matching (Milestone 3)
 
@@ -231,10 +228,6 @@ publication gán tay + 1 publication gán tự động, và *"the one-publicatio
 ... are per-member quantities"*. `split_publications()` chia theo từng cặp (nguồn
 nhãn, thành viên), nên nhóm 5 người tự ra 5 + 5 mỗi tập như bảng `docs/schema_m3.md`
 mục 6, **và mỗi người đúng một bài mỗi loại**.
-
-Đừng gộp chung cả nhóm rồi bốc 5 bài: đo thật trên nhãn của cả 5 người, cách đó cho
-Test có **0 bài gán tay của 24120053 và 3 bài của 24120153** — tổng vẫn 5 nhưng sai
-yêu cầu "per-member" của đề.
 
 #### Bài toán được phát biểu thành dạng gì
 
@@ -369,8 +362,7 @@ cả nhóm nó vẫn dương, +3,861. Mở rộng tập huấn luyện gấp nă
 vì nó không phải nhiễu thống kê mà là hệ quả có hệ thống của cách sinh nhãn.
 
 Đây là lý do bảng kết quả tách riêng dòng `manual` và `auto` (xem `_split_by_method`
-trong `src/match_main.py`), và là câu trả lời đo được cho câu hỏi circular evaluation ở
-FAQ M3 câu 4.
+trong `src/match_main.py`)
 
 #### Vì sao luôn chạy baseline
 
@@ -459,8 +451,7 @@ python scripts/upload_hf.py --mssv <MSSV>
 `--shard-rows 500000` cho ra khoảng 10 file thay vì 200; mặc định 25.000 dòng
 mỗi shard chỉ nặng ~1,6 MB, quá vụn nên upload chậm vì phí gọi API.
 
-Mỗi thành viên **tự host dataset của mình và tự nộp link riêng** — thầy chốt ở
-Q&A Milestone 3 câu 2 và câu 5.
+Mỗi thành viên **tự host dataset của mình và tự nộp link riêng**
 
 Chạy lại lệnh không giải nén lại version đã dựng; dùng `--force` nếu cần dựng lại.
 

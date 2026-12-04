@@ -83,9 +83,6 @@ Con số 500 là 10% của 5.000 bài mỗi người. Thầy: *"10% của mỗi 
 
 ## 5. `[QUYẾT ĐỊNH]` Matcher tự động là luật, không phải model
 
-Thầy, M3 câu 4 ý 4: *"Thuật toán matching dùng để gắn nhãn tự động là thuật toán mà nhóm
-định ra trước, không phải mô hình matching mà nhóm huấn luyện."*
-
 Lý do: nhãn tự động phủ cả train, val lẫn test. Nếu dùng model đã huấn luyện để sinh nhãn
 thì nhãn train lấy đâu ra.
 
@@ -118,8 +115,6 @@ Hửu Duy đo lại trên 550 publication gán tự động dải 24120177: còn
 ---
 
 ## 6. Chia tập
-
-Thầy, M3 câu 4 ý 3: *"Việc chia tập được thực hiện trên toàn nhóm."*
 
 | Tập | Gán tay | Tự động |
 |---|---|---|
@@ -170,9 +165,6 @@ Candidate **phải nằm trong danh sách references của chính publication đ
 
 ## 8. External knowledge
 
-Thầy, M3 câu 4 ý 6: gọi API ngoài, hoặc tải pretrained model về chạy, đều tính là
-external knowledge — và **sinh viên dùng external bị chấm tách riêng**.
-
 Nhóm chốt **không dùng external**:
 
 - ✅ TF-IDF, Word2Vec, n-gram **tự huấn luyện trên corpus của nhóm**
@@ -184,7 +176,7 @@ Nhóm chốt **không dùng external**:
 
 ## 9. Giới hạn đã biết
 
-Ghi vào đây để đưa lên poster, đừng giấu.
+Ghi vào đây để đưa lên poster.
 
 - **Không còn publication nào `fail` ở M2** (cập nhật sau PR #76 và #79). Trước đó
   bốn bài không parse được: `2507.10483` là plain TeX nhiều file, không có
