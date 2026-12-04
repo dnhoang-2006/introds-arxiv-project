@@ -76,3 +76,4 @@ all_*.jsonl
 # labels/auto và code, nên không commit. Hai thư mục nhãn kia thì CÓ commit,
 # lý do ghi ở labels/README.md.
 labels/predictions/
+book/

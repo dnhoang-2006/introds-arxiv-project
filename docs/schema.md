@@ -48,7 +48,8 @@ corpus/
 
 **Quy tắc thư mục version:**
 - Tên là `v` + số, không zero-pad: `v1`, `v2`, … `v10`.
-- Chỉ chứa file `.tex` và `.bib`. Không `.bbl`, không `.sty`, không ảnh.
+- Chỉ chứa file `.tex`, `.bib` và `.bbl`. Không `.sty`, không ảnh. `.bbl` được giữ theo M1 Q&A câu 18: nhiều bài không kèm `.bib` lẫn `\bibitem`, bỏ `.bbl` thì mất
+  toàn bộ reference; thầy chấp nhận giữ `.bbl` kèm ghi chú.
 - Giữ nguyên đường dẫn tương đối bên trong archive (file trong thư mục con thì vẫn nằm trong thư mục con).
 - Version không có TeX source **vẫn phải có thư mục**, bên trong đặt `_EMPTY.json`.
 

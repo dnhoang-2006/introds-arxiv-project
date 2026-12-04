@@ -60,7 +60,7 @@ REF_STATUS_RERUN = {"rate_limited", "error"}      # lần crawl hỏng: phải c
 
 EMPTY_FIELDS = ("arxiv_id", "version", "reason", "detail", "http_status", "fetched_at")
 
-ALLOWED_EXT = {".tex", ".bib", ".json"}
+ALLOWED_EXT = {".tex", ".bib", ".bbl", ".json"}
 VERSION_DIR = re.compile(r"^v(\d+)$")
 NEW_ID = re.compile(r"^\d{4}\.\d{4,5}$")
 OLD_ID = re.compile(r"^[a-z]+(?:-[a-z]+)*(?:\.[A-Z]{2})?/\d{7}$")
@@ -71,8 +71,8 @@ CHECKS: dict[str, tuple[str, str, str]] = {
            "all available versions must be crawled"),
     "C2": ("version_content", "Mọi version có >=1 .tex hoặc _EMPTY.json hợp lệ có ghi lý do",
            "keep an empty record rather than dropping"),
-    "C3": ("stray_files", "Không có file lạ ngoài .tex/.bib/.json",
-           "extract only the .tex and .bib files"),
+    "C3": ("stray_files", "Không có file lạ ngoài .tex/.bib/.bbl/.json",
+           "extract only the .tex and .bib files (+ .bbl theo M1 Q&A câu 18)"),
     "C4": ("latex_intact", r"\includegraphics và \begin{figure} còn nguyên",
            "keep the LaTeX commands untouched"),
     "C5": ("paper_meta", "paper_meta.json đủ 6 trường bảng papers, đúng kiểu", "bảng `papers`"),
@@ -482,7 +482,7 @@ class Validator:
             for f in sorted(vdir.rglob("*")):
                 if f.is_file() and f.suffix.lower() not in ALLOWED_EXT:
                     rel = f.relative_to(vdir).as_posix()
-                    self.error(p, c, v, f"file lạ '{rel}' (chỉ cho phép .tex/.bib/.json)", f)
+                    self.error(p, c, v, f"file lạ '{rel}' (chỉ cho phép .tex/.bib/.bbl/.json)", f)
 
     # ---- C6 (+ phần ID của C7): references.json ---------------------------- #
     def check_references(self, p: Paper) -> None:
