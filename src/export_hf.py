@@ -5,7 +5,7 @@ Ví dụ:
     python src/export_hf.py --mssv 24120053 --shard-rows 25000 --overwrite
 
 Mỗi bảng là một Hugging Face config riêng: papers, references, elements,
-hierarchy và bibtex. Bản xuất hiện tại chưa có predictions.
+hierarchy, bibtex và predictions.
 """
 
 from __future__ import annotations

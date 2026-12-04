@@ -162,7 +162,7 @@ chạy lại lần nữa chỉ để đo:
 
 ```bash
 python src/benchmark.py --stage parse --paper-id all_5000_papers \
-  --disk-path parsed --csv book/data/benchmark_runs.csv \
+  --disk-path parsed --csv logs/benchmark_runs.csv \
   -- python src/parse_main.py --ids ids/<mssv>.txt --overwrite --workers 4
 ```
 
@@ -292,6 +292,29 @@ ghi lại ở đây để không ai tưởng là bỏ sót.
 
 `AUC < 0,5` **không phải lỗi**: `year_diff` đo khoảng cách nên giá trị **nhỏ** mới là
 khớp. Sức phân biệt là `|AUC − 0,5|`, và model tự học hệ số âm cho nó.
+
+140,930 entry có nhãn · 54,146 có reference đúng · 86,784 không khớp gì
+4,832,615 cặp (hàng ma trận ứng viên) · 54,146 dương (1.12%) · trung bình 34.3 ứng viên mỗi entry
+
+| Đặc trưng | TB(+) | TB(−) | cách biệt | AUC | phủ |
+|---|---|---|---|---|---|
+| `title_jaccard` | 0.977 | 0.043 | +0.934 | 0.991 | 35.8% |
+| `title_containment` | 0.984 | 0.090 | +0.894 | 0.991 | 35.8% |
+| `author_overlap` | 0.977 | 0.028 | +0.949 | 0.990 | 7.2% |
+| `title_sim` | 0.985 | 0.287 | +0.698 | 0.988 | 94.5% |
+| `first_author_match` | 0.981 | 0.010 | +0.971 | 0.986 | 2.1% |
+| `year_match` | 0.664 | 0.110 | +0.554 | 0.777 | 11.6% |
+| `arxiv_in_url` | 0.129 | 0.000 | +0.129 | 0.564 | 0.1% |
+| `arxiv_in_doi` | 0.020 | 0.000 | +0.020 | 0.510 | 0.0% |
+| `author_missing` | 0.002 | 0.004 | -0.002 | 0.499 | 0.3% |
+| `year_missing` | 0.008 | 0.012 | -0.003 | 0.498 | 1.2% |
+| `title_missing` | 0.011 | 0.056 | -0.045 | 0.478 | 5.5% |
+| `year_diff` | 0.067 | 0.617 | -0.549 | 0.110 | 87.3% |
+
+Phân biệt theo chiều NGƯỢC (AUC < 0,5, giá trị nhỏ mới là khớp): `title_missing`, `year_diff`. Đây là hành vi đúng của đặc trưng đo khoảng cách; sức phân biệt là |AUC − 0,5| và model học hệ số âm.
+Đặc trưng gần như không phân biệt (AUC ≈ 0,5): `author_missing`, `year_missing`, `arxiv_in_doi`.
+
+Tỉ lệ dương thấp là lý do LogisticRegression phải dùng class_weight="balanced": đoán 'không khớp' cho mọi hàng cũng đã đạt 98.9% accuracy mà MRR bằng 0.
 
 #### Ba điều đã biết về dữ liệu, phải đọc kèm bảng trên
 
@@ -545,7 +568,6 @@ Muốn đổi một trường → mở issue, cả nhóm duyệt, rồi mới s�
 ├── ids/                      # danh sách ID của từng người (được commit)
 ├── gold/                     # bộ gold chấm parser M2
 ├── labels/                   # nhãn ground truth M3 — xem labels/README.md
-├── book/                     # Jupyter Book: notebook M1/M2 + dữ liệu biểu đồ
 ├── tests/                    # test tự động (pytest)
 ├── scripts/                  # công cụ chạy tay, xem mục 8b
 └── src/
