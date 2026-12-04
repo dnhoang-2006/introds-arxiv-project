@@ -89,11 +89,12 @@ Thầy, M3 câu 4 ý 4: *"Thuật toán matching dùng để gắn nhãn tự đ
 Lý do: nhãn tự động phủ cả train, val lẫn test. Nếu dùng model đã huấn luyện để sinh nhãn
 thì nhãn train lấy đâu ra.
 
-Thứ tự ưu tiên trong matcher, dừng ở luật đầu tiên khớp:
+Thứ tự ưu tiên trong matcher (`src/matching/auto_label.py`), dừng ở luật đầu tiên khớp:
 
-1. `doi` trùng
-2. arXiv ID xuất hiện trong trường `url`
-3. Độ tương đồng tiêu đề vượt ngưỡng
+1. `arxiv_url` — arXiv ID xuất hiện trong trường `url` (host `arxiv.org` hoặc tiền tố `arXiv:`) hoặc trường `journal` (`arXiv preprint arXiv:<id>`)
+2. `doi` — arXiv ID dạng `10.48550/arXiv.<id>` trong trường `doi` (references từ Semantic Scholar không lưu DOI tổng quát nên chỉ đối sánh DOI arXiv)
+3. `arxiv_url` (fallback) — link `doi.org/10.48550/arXiv.<id>` nằm trong trường `url`
+4. `title` — lọc ứng viên theo họ tác giả đầu + năm, rồi so độ tương đồng tiêu đề vượt ngưỡng (kèm margin)
 
 Không luật nào khớp → `groundtruth_arxiv_id: null`.
 
