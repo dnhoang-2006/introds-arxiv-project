@@ -30,5 +30,4 @@ excludes data files"*. Thư mục này là **ngoại lệ có chủ ý**, vì ba
 Nhãn cuối cùng vẫn được công bố trong bảng `predictions` của Hugging Face
 dataset; bản trong repo là bản làm việc.
 
-Mỗi người khoảng 1 MB. `labels/predictions/<MSSV>.jsonl` do `match_main.py` sinh
-ra thì **không** commit — nó dựng lại được từ nhãn và code.
+Mỗi người khoảng 4,5 MB (nhãn tự động) cộng 25 KB (nhãn tay), cả thư mục 22 MB. `labels/predictions/<MSSV>.jsonl` do `match_main.py` sinh ra thì **không** commit — nó dựng lại được từ nhãn và code.

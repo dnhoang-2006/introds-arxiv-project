@@ -14,7 +14,8 @@
 | 24120153 | Nguyễn Lê Anh Tuấn | https://huggingface.co/datasets/CattoMeowz/introds-arxiv-group04-24120153 |
 | 24120177 | Cáp Hửu Duy | https://huggingface.co/datasets/Huu-Duy/introds-arxiv-24120177 |
 
-Định dạng nhãn: xem [`docs/schema_m3.md` mục 1](docs/schema_m3.md).
+Định dạng nhãn: xem [`docs/schema_m3.md` mục 1](docs/schema_m3.md).  
+Nhãn gốc nằm trong `labels/` — đây là ngoại lệ có chủ ý so với quy định "repo chỉ chứa source file" của đề, lý do ghi trong [`labels/README.md`](labels/README.md).
 
 Repo mã nguồn dùng chung cho cả 3 milestone. Lịch sử commit được tích lũy xuyên suốt.
 
