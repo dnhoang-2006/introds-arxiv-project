@@ -249,8 +249,10 @@ Ghi vào đây để đưa lên poster.
   bình thường, ra 90 entry BibTeX, và đó là bản đã nộp lên Hugging Face. Bản vá là một
   dòng — lọc theo `p.suffix.lower() == ".tex"` thay vì dựa vào `glob` — nhưng nó làm
   đổi đầu ra parse nên nhóm hoãn lại sau hạn nộp.
-- **Hiệu năng `match_main.py`**: khoảng **5,63 triệu cặp** (entry, ứng viên) trên nhãn
-  cả nhóm, trung bình 33,5 ứng viên mỗi entry. `features._ratio()` gọi
+- **Hiệu năng `match_main.py`**: khoảng **4,83 triệu cặp** (entry, ứng viên) trên nhãn
+  cả nhóm (4.832.615 cặp, 140.930 entry, 1,12% dương — cùng số với bảng AUC trong
+  README, do `scripts/feature_report.py` đo qua cùng hàm `collect_queries()`), trung
+  bình 34,3 ứng viên mỗi entry. `features._ratio()` gọi
   `difflib.SequenceMatcher` một lần cho mỗi cặp, và cả 12 đặc trưng tốn ~227 µs mỗi
   cặp, nên một lần chạy mất 1,5–2 giờ trên một lõi. Chương trình không có cờ
   `--workers`. Không phải lỗi, nhưng là lý do nên chạy `baseline` và `logreg` song song
