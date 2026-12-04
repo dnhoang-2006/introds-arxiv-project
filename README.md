@@ -1,9 +1,20 @@
 # Đồ án Nhập môn Khoa học Dữ liệu — arXiv Crawling & Matching
 
 > ⚠️ **Quyển Jupyter Book chính thức nằm ở repo riêng:**
-> https://github.com/CattoMeowz/introds-arxiv-book
-> Bản dựng: https://cattomeowz.github.io/introds-arxiv-book/
-> Thư mục `book/` trong repo này là bản sao cũ, **không dùng để chấm**, sẽ gỡ sau khi nộp poster.
+> https://github.com/introds-arxiv-book/introds-arxiv-book
+> Bản dựng: https://introds-arxiv-book.github.io/introds-arxiv-book/
+
+## Dataset Hugging Face (6 bảng Parquet, public)
+
+| MSSV | Thành viên | Dataset |
+|---|---|---|
+| 24120053 | Đặng Ngọc Hoàng | https://huggingface.co/datasets/dnhoang-2006/introds-arxiv-24120053 |
+| 24120144 | Dương Ngọc Minh Thư | https://huggingface.co/datasets/dnmthuw/introds-arxiv-24120144 |
+| 24120152 | Trần Ngọc Thanh Tú | https://huggingface.co/datasets/TusTran/introds-arxiv-24120152 |
+| 24120153 | Nguyễn Lê Anh Tuấn | https://huggingface.co/datasets/CattoMeowz/introds-arxiv-group04-24120153 |
+| 24120177 | Cáp Hửu Duy | https://huggingface.co/datasets/Huu-Duy/introds-arxiv-24120177 |
+
+Định dạng nhãn: xem [`docs/schema_m3.md` mục 1](docs/schema_m3.md).
 
 Repo mã nguồn dùng chung cho cả 3 milestone. Lịch sử commit được tích lũy xuyên suốt.
 
