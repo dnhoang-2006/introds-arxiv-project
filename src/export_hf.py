@@ -484,6 +484,8 @@ def _write_readme(root: Path, tables: tuple[str, ...] = TABLE_NAMES) -> None:
         f'        path: "data/{name}/*.parquet"'
         for name in tables
     )
+    table_list = ", ".join(f"`{n}`" for n in tables[:-1]) + f", and `{tables[-1]}`"
+    n_tables = {5: "five", 6: "six"}.get(len(tables), str(len(tables)))
     readme = (
         "---\n"
         "configs:\n"
@@ -496,14 +498,14 @@ def _write_readme(root: Path, tables: tuple[str, ...] = TABLE_NAMES) -> None:
            "This release contains the five Milestone 1 and Milestone 2 tables. "
            "Predictions will be added in a later release.\n\n")
         +
-        "Each table is a separate configuration: `papers`, `references`, "
-        "`elements`, `hierarchy`, and `bibtex`. List-valued columns contain "
+        f"Each table is a separate configuration: {table_list}. "
+        "List-valued columns contain "
         "one-level lists of strings; table rows contain no nested JSON objects. "
         "`kind` and `entry_type` are dictionary-encoded strings. "
         "The `references` table keeps only crawled references that carry an arXiv "
         "ID, as the matching pool keys on arXiv identifiers. "
         "A paper missing any required input — parsed output, `paper_meta.json`, or "
-        "usable `references.json` — or whose input fails validation is omitted from all five tables rather than "
+        f"usable `references.json` — or whose input fails validation is omitted from all {n_tables} tables rather than "
         "from just one, so the tables stay consistent with each other. The export "
         "manifest lists every skipped ID with its reason; read it before treating "
         "this dataset as complete.\n"
